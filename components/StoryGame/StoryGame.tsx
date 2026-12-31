@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo, useSyncExternalStore } from "react";
+import { useState, useCallback, useMemo, useSyncExternalStore, useEffect } from "react";
 import type { Scene, ShuffledOption } from "@/lib/types";
 import { StoryHeader } from "@/components/StoryHeader";
 import { SceneImage } from "@/components/SceneImage";
@@ -59,6 +59,31 @@ type ShuffleCache = {
   version: number;
 };
 
+function preloadImages(images: string[], onAllLoaded: () => void): () => void {
+  if (images.length === 0) {
+    onAllLoaded();
+    return () => {};
+  }
+
+  let cancelled = false;
+  let loaded = 0;
+
+  images.forEach((src) => {
+    const img = new window.Image();
+    img.onload = img.onerror = () => {
+      loaded++;
+      if (!cancelled && loaded === images.length) {
+        onAllLoaded();
+      }
+    };
+    img.src = src;
+  });
+
+  return () => {
+    cancelled = true;
+  };
+}
+
 export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
   const totalHearts = scenes.length * 2;
   const [sceneIndex, setSceneIndex] = useState(0);
@@ -72,9 +97,25 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     map: {},
     version: 0,
   }));
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const reducedMotion = useReducedMotion();
 
   const scene = scenes[sceneIndex];
+  const nextScene = sceneIndex < scenes.length - 1 ? scenes[sceneIndex + 1] : null;
+
+  useEffect(() => {
+    const imgs: string[] = [];
+    scene.wrongImages.forEach((img) => {
+      if (img) imgs.push(img);
+    });
+    if (nextScene) {
+      imgs.push(nextScene.image);
+      nextScene.wrongImages.forEach((img) => {
+        if (img) imgs.push(img);
+      });
+    }
+    return preloadImages(imgs, () => {});
+  }, [scene, nextScene]);
 
   const shuffledOptions = useMemo(() => {
     if (sceneIndex in shuffleCache.map) {
@@ -129,15 +170,32 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
 
   const handleContinue = useCallback(() => {
     if (sceneIndex < scenes.length - 1) {
-      setSceneIndex((prev) => prev + 1);
-      setGameState("playing");
-      setSelectedIndex(null);
-      setShowHint(false);
-      setIsLocked(false);
+      setIsTransitioning(true);
+      
+      const nextS = scenes[sceneIndex + 1];
+      const imgToPreload = nextS.image;
+      
+      const proceed = () => {
+        setSceneIndex((prev) => prev + 1);
+        setGameState("playing");
+        setSelectedIndex(null);
+        setShowHint(false);
+        setIsLocked(false);
+        setIsTransitioning(false);
+      };
+
+      const img = new window.Image();
+      img.onload = proceed;
+      img.onerror = proceed;
+      img.src = imgToPreload;
+      
+      setTimeout(() => {
+        if (isTransitioning) proceed();
+      }, 2000);
     } else {
       setGameState("complete");
     }
-  }, [sceneIndex, scenes.length]);
+  }, [sceneIndex, scenes, isTransitioning]);
 
   const handleTryAgain = useCallback(() => {
     setGameState("playing");
@@ -188,7 +246,7 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
             isWrong={gameState === "wrong"}
             reducedMotion={reducedMotion}
             allWrongImages={scene.wrongImages}
-            nextSceneMainImage={sceneIndex < scenes.length - 1 ? scenes[sceneIndex + 1].image : undefined}
+            nextSceneMainImage={nextScene?.image}
           />
           <div className={styles.mobilePrompt}>
             <div className={styles.mobileNarration}>{scene.description}</div>
@@ -239,6 +297,7 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
             heartsRemaining={hearts}
             onContinue={handleContinue}
             onTryAgain={handleTryAgain}
+            isLoading={isTransitioning}
           />
         </div>
       </main>

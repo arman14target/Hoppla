@@ -10,6 +10,7 @@ type FeedbackBarProps = {
   heartsRemaining: number;
   onContinue: () => void;
   onTryAgain: () => void;
+  isLoading?: boolean;
 };
 
 export function FeedbackBar({
@@ -19,6 +20,7 @@ export function FeedbackBar({
   heartsRemaining,
   onContinue,
   onTryAgain,
+  isLoading,
 }: FeedbackBarProps) {
   if (gameState === "playing") {
     return (
@@ -48,8 +50,17 @@ export function FeedbackBar({
             {feedback?.text && <p>{feedback.text}</p>}
           </div>
         </div>
-        <button type="button" className={styles.actionCorrect} onClick={onContinue}>
-          Continue
+        <button
+          type="button"
+          className={`${styles.actionCorrect} ${isLoading ? styles.loading : ""}`}
+          onClick={onContinue}
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <span className={styles.spinner} aria-label="Loading" />
+          ) : (
+            "Continue"
+          )}
         </button>
       </footer>
     );
