@@ -1,0 +1,15 @@
+---
+description: Hoppla frontend structure, styling, and backend deferral
+alwaysApply: true
+---
+
+# Hoppla frontend
+
+- Frontend only. No backend, API routes, database, or server persistence until a backend is chosen.
+- Keep data access in `lib/api/` so a Node API can plug in later.
+- Next.js App Router, TypeScript, React.
+- Tailwind CSS for layout and utilities. SCSS modules for component styles. Use both.
+- Every UI component lives in its own folder under `components/` with the component file, a matching SCSS module, and a barrel `index.ts`.
+- Do not dump UI into `app/` pages. Pages compose components.
+- No tests, no Docker, no extra local setup beyond `npm install` and `npm run dev`.
+- Do not invent a full curriculum. Figma and product details come later.
