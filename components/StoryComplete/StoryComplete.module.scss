@@ -14,7 +14,7 @@ $border: #efdfcd;
   align-items: center;
   justify-content: center;
   background: $cream;
-  font-family: 'Nunito', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   padding: 24px;
 }
 

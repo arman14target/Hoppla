@@ -4,6 +4,7 @@
     "title": "Hallo!",
     "description": "Sago and Sagi walk into a cozy Munich café. A friendly waiter waves from the counter.",
     "image": "/scenes/im-cafe/s1-main.png",
+    "correctImage": "/scenes/im-cafe/s1-correct.png",
     "wrongImages": [
       null,
       "/scenes/im-cafe/s1-wrong-gute-nacht.png",
@@ -45,6 +46,7 @@
     "title": "Der Tisch (The Table)",
     "description": "The waiter holds up two fingers.",
     "image": "/scenes/im-cafe/s2-main.png",
+    "correctImage": "/scenes/im-cafe/s2-correct.png",
     "wrongImages": [
       null,
       "/scenes/im-cafe/s2-wrong-zehn.png",

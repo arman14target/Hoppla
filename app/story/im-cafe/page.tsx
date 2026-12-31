@@ -17,7 +17,7 @@ function StoryLoader() {
       alignItems: "center",
       justifyContent: "center",
       background: "#fff7ec",
-      fontFamily: "Nunito, sans-serif",
+      fontFamily: "var(--font-nunito), sans-serif",
     }}>
       <p style={{ fontSize: 18, fontWeight: 700, color: "#6c5140" }}>
         Loading story...
@@ -30,6 +30,7 @@ function applyAssetVersions(scenes: Scene[]): Scene[] {
   return scenes.map((scene) => ({
     ...scene,
     image: versionedAsset(scene.image),
+    correctImage: scene.correctImage ? versionedAsset(scene.correctImage) : null,
     wrongImages: scene.wrongImages.map((img) =>
       img ? versionedAsset(img) : null
     ),

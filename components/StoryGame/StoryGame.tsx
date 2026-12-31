@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useMemo, useSyncExternalStore, useEffect } from "react";
 import type { Scene, ShuffledOption } from "@/lib/types";
+import { withBasePath } from "@/lib/public-asset";
 import { StoryHeader } from "@/components/StoryHeader";
 import { SceneImage } from "@/components/SceneImage";
 import { SpeechBubble } from "@/components/SpeechBubble";
@@ -76,7 +77,7 @@ function preloadImages(images: string[], onAllLoaded: () => void): () => void {
         onAllLoaded();
       }
     };
-    img.src = src;
+    img.src = withBasePath(src);
   });
 
   return () => {
@@ -108,11 +109,13 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
 
   useEffect(() => {
     const imgs: string[] = [];
+    if (scene.correctImage) imgs.push(scene.correctImage);
     scene.wrongImages.forEach((img) => {
       if (img) imgs.push(img);
     });
     if (nextScene) {
       imgs.push(nextScene.image);
+      if (nextScene.correctImage) imgs.push(nextScene.correctImage);
       nextScene.wrongImages.forEach((img) => {
         if (img) imgs.push(img);
       });
@@ -146,6 +149,9 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
   }, [sceneIndex, shuffleCache.map, shuffledOptions]);
 
   const currentImage = useMemo(() => {
+    if (gameState === "correct" && scene.correctImage) {
+      return scene.correctImage;
+    }
     if (gameState === "wrong" && selectedIndex !== null) {
       const originalIdx = shuffledOptions[selectedIndex].originalIndex;
       const wrongImg = scene.wrongImages[originalIdx];
@@ -200,7 +206,7 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
       const img = new window.Image();
       img.onload = proceed;
       img.onerror = proceed;
-      img.src = imgToPreload;
+      img.src = withBasePath(imgToPreload);
       
       setTimeout(() => {
         if (isTransitioning) proceed();
@@ -235,6 +241,13 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     return scene.feedback[originalIdx];
   }, [selectedIndex, shuffledOptions, scene.feedback]);
 
+  const overlayAltText = useMemo(() => {
+    if (gameState === "correct") {
+      return scene.feedback[scene.correctIndex]?.text || scene.description;
+    }
+    return selectedFeedback?.text;
+  }, [gameState, scene, selectedFeedback]);
+
   const correctOption = scene.options[scene.correctIndex];
 
   const header = (
@@ -267,11 +280,14 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
             mainImage={scene.image}
             currentImage={currentImage}
             altText={scene.description}
-            wrongAltText={selectedFeedback?.text}
+            overlayAltText={overlayAltText}
             isWrong={gameState === "wrong"}
+            isCorrect={gameState === "correct"}
             reducedMotion={reducedMotion}
             allWrongImages={scene.wrongImages}
+            correctImage={scene.correctImage}
             nextSceneMainImage={nextScene?.image}
+            nextSceneCorrectImage={nextScene?.correctImage}
           />
           <div className={styles.mobilePrompt}>
             <div className={styles.mobileNarration}>{scene.description}</div>

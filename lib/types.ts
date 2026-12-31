@@ -31,6 +31,7 @@ export type Scene = {
   title: string;
   description: string;
   image: string;
+  correctImage?: string | null;
   wrongImages: (string | null)[];
   speaker: string;
   germanLine: string;
