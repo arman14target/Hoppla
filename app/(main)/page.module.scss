@@ -1,0 +1,82 @@
+$cream: #fff7ec;
+$teal: #258f82;
+$ink: #49372d;
+$muted: #806958;
+
+.menu {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+  font-family: "Nunito", sans-serif;
+  background: $cream;
+  min-height: 100vh;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+}
+
+.intro {
+  padding: 22px 2px 18px;
+
+  h1 {
+    font-size: 31px;
+    line-height: 1.12;
+    font-weight: 900;
+    letter-spacing: -0.9px;
+    color: $ink;
+
+    span {
+      color: $teal;
+    }
+  }
+
+  p {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: $muted;
+  }
+}
+
+.stories {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .menu {
+    max-width: 1224px;
+    padding: 30px 32px 36px;
+  }
+
+  .intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 28px 2px 24px;
+
+    h1 {
+      font-size: 48px;
+      letter-spacing: -1.6px;
+    }
+
+    p {
+      margin: 0 0 5px;
+      font-size: 18px;
+      max-width: 440px;
+      text-align: right;
+    }
+  }
+
+  .stories {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+}

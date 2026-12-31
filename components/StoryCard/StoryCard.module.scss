@@ -1,0 +1,486 @@
+$cream: #fff7ec;
+$coral: #e07a5f;
+$teal: #258f82;
+$tealDark: #1b6e64;
+$ink: #49372d;
+$muted: #806958;
+$border: #efdfcd;
+$borderDark: #e8d1b9;
+$cardBg: #fffdf7;
+
+.card {
+  position: relative;
+  min-width: 0;
+  border-radius: 26px;
+  background: $cardBg;
+  border: 2px solid $border;
+  border-bottom: 5px solid $borderDark;
+  padding: 9px;
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f8dfc5;
+  flex: none;
+}
+
+.thumbnail {
+  object-fit: cover;
+  object-position: center;
+}
+
+.level {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  background: $cardBg;
+  color: #217f73;
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 900;
+  box-shadow: 0 3px 0 rgba(73, 55, 45, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.levelDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $teal;
+}
+
+.body {
+  padding: 14px 7px 7px;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 29px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.6px;
+  color: $ink;
+}
+
+.subtitle {
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: $muted;
+}
+
+.description {
+  display: none;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 11px;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 800;
+  color: #277f73;
+  background: #e0f1ec;
+  border-radius: 99px;
+  padding: 7px 11px;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.hearts {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0 15px;
+}
+
+.lifePairs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.lifePair {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.lifeHeart {
+  width: 14px;
+  height: 14px;
+  color: $coral;
+}
+
+.heartCount {
+  padding-left: 9px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #6c5140;
+  border-left: 2px solid $border;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 16px;
+  background: $coral;
+  box-shadow: 0 5px 0 #bd5e46;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  text-shadow: 0 1px 1px rgba(169, 79, 57, 0.6);
+  text-decoration: none;
+  transition: transform 0.1s;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  small {
+    font-size: 13px;
+    font-weight: 800;
+    border-left: 2px solid rgba(255, 255, 255, 0.4);
+    padding-left: 10px;
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #bd5e46;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $teal;
+    outline-offset: 4px;
+  }
+}
+
+// Locked / coming soon card
+.locked {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 9px;
+  background: #f7ecde;
+  border: 2px dashed #dfcdb9;
+  border-bottom: 4px solid #e7d6c3;
+  cursor: default;
+
+  .art {
+    width: 112px;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    background: #eadccb;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(247, 236, 223, 0.6);
+    }
+  }
+
+  .thumbnail {
+    filter: saturate(0.7);
+    opacity: 0.9;
+  }
+
+  .body {
+    padding: 0 5px 0 0;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .title {
+    font-size: 20px;
+    letter-spacing: -0.3px;
+    color: #725b4b;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #8b7463;
+  }
+}
+
+.lock {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  margin: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: #fffaf0;
+  color: #8c7563;
+  padding: 10px;
+  box-shadow: 0 3px 0 #dcc6af;
+}
+
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 99px;
+  background: #eadccb;
+  color: $muted;
+  padding: 4px 9px;
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.lockedNote {
+  display: none;
+}
+
+// Desktop styles
+@media (min-width: 900px) {
+  .card {
+    padding: 12px;
+    border-radius: 32px;
+    border-bottom-width: 6px;
+  }
+
+  .art {
+    border-radius: 22px;
+  }
+
+  .level {
+    left: 16px;
+    top: 16px;
+    font-size: 14px;
+    padding: 7px 13px;
+  }
+
+  .body {
+    padding: 20px 12px 8px;
+  }
+
+  .title {
+    font-size: 36px;
+    letter-spacing: -0.9px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    margin-top: 5px;
+  }
+
+  .meta {
+    font-size: 14px;
+    margin-top: 0;
+    padding: 8px 12px;
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  .hearts {
+    margin: 17px 0 0;
+    padding-top: 14px;
+    border-top: 2px solid #f3e6d6;
+  }
+
+  .lifePairs {
+    gap: 10px;
+  }
+
+  .lifePair {
+    gap: 2px;
+  }
+
+  .lifeHeart {
+    width: 19px;
+    height: 19px;
+  }
+
+  .heartCount {
+    padding-left: 14px;
+    font-size: 14px;
+  }
+
+  // Featured card: side-by-side layout
+  .featured {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+
+    .art {
+      width: 640px;
+      height: 480px;
+      flex: none;
+    }
+
+    .body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 32px 20px 40px;
+    }
+
+    .titleBlock {
+      order: 2;
+    }
+
+    .title {
+      font-size: 52px;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+    }
+
+    .subtitle {
+      font-size: 23px;
+      margin-top: 8px;
+    }
+
+    .description {
+      display: block;
+      margin-top: 22px;
+      max-width: 360px;
+      font-size: 17px;
+      line-height: 1.5;
+      font-weight: 700;
+      color: $muted;
+    }
+
+    .meta {
+      order: 1;
+      margin: 0 0 22px;
+    }
+
+    .hearts {
+      order: 3;
+      width: 100%;
+      margin: 30px 0 28px;
+      padding: 22px 0 0;
+      border-top: 2px solid #f3e6d6;
+    }
+
+    .lifePairs {
+      gap: 7px;
+    }
+
+    .lifeHeart {
+      width: 17px;
+      height: 17px;
+    }
+
+    .heartCount {
+      padding-left: 10px;
+    }
+
+    .start {
+      order: 4;
+      width: 100%;
+      height: 64px;
+    }
+  }
+
+  // Locked card desktop
+  .locked {
+    align-self: stretch;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    padding: 10px;
+    border-radius: 26px;
+    border-bottom: 5px solid #e7d6c3;
+
+    .art {
+      width: 128px;
+      height: 96px;
+      aspect-ratio: 4 / 3;
+      flex: none;
+      border-radius: 16px;
+    }
+
+    .thumbnail {
+      filter: saturate(0.7);
+    }
+
+    .body {
+      display: grid;
+      grid-template-columns: 250px 1fr auto;
+      grid-template-areas:
+        "title note soon"
+        "subtitle note soon";
+      align-items: center;
+      column-gap: 36px;
+      padding: 0 18px 0 0;
+    }
+
+    .title {
+      grid-area: title;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      grid-area: subtitle;
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+    .lockedNote {
+      grid-area: note;
+      display: block;
+      margin: 0;
+      padding: 0 0 0 36px;
+      border-left: 2px solid #e9dac7;
+      max-width: 380px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 700;
+      color: $muted;
+    }
+
+    .soon {
+      grid-area: soon;
+      justify-self: end;
+      margin: 0;
+      font-size: 12px;
+      padding: 8px 14px;
+    }
+  }
+}

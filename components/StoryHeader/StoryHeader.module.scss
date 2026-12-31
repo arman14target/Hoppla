@@ -20,6 +20,35 @@ $teal: #258f82;
   gap: 22px;
 }
 
+.close {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: #9a806e;
+  padding: 9px;
+  border-radius: 12px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:hover {
+    background: rgba(154, 128, 110, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $teal;
+    outline-offset: 2px;
+  }
+}
+
 .story {
   font-size: 16px;
   font-weight: 900;
@@ -70,9 +99,17 @@ $teal: #258f82;
 
   .top {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
     column-gap: 8px;
     row-gap: 5px;
+  }
+
+  .close {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 30px;
+    height: 34px;
+    padding: 4px;
   }
 
   .story {
@@ -80,7 +117,7 @@ $teal: #258f82;
   }
 
   .progress {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
     height: 12px;
     min-width: 0;
