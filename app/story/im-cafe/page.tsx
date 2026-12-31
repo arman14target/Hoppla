@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { StoryGame } from "@/components/StoryGame";
 import type { Scene } from "@/lib/types";
 import cafeStoryData from "@/lib/data/cafe-story.json";
+import { versionedAsset } from "@/lib/asset-versions";
 
 export const metadata = {
   title: "Im Café – Hoppla German Stories",
@@ -25,8 +26,18 @@ function StoryLoader() {
   );
 }
 
+function applyAssetVersions(scenes: Scene[]): Scene[] {
+  return scenes.map((scene) => ({
+    ...scene,
+    image: versionedAsset(scene.image),
+    wrongImages: scene.wrongImages.map((img) =>
+      img ? versionedAsset(img) : null
+    ),
+  }));
+}
+
 export default function ImCafePage() {
-  const scenes = cafeStoryData as Scene[];
+  const scenes = applyAssetVersions(cafeStoryData as Scene[]);
 
   return (
     <div data-app-shell>
