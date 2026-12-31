@@ -5,6 +5,7 @@ $teal: #258f82;
 $teal-dark: #1b6e64;
 $ink: #49372d;
 $muted: #6c5140;
+$border: #efdfcd;
 
 .container {
   flex: 1;
@@ -58,6 +59,13 @@ $muted: #6c5140;
   margin: 0 0 32px;
 }
 
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -93,6 +101,42 @@ $muted: #6c5140;
   }
 }
 
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 200px;
+  height: 50px;
+  border: 2px solid $border;
+  border-radius: 15px;
+  background: #fffdf7;
+  color: $muted;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.1s, background 0.15s;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  &:hover {
+    background: #faf4e8;
+  }
+
+  &:active {
+    transform: translateY(2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $teal;
+    outline-offset: 4px;
+  }
+}
+
 @media (max-width: 600px) {
   .icon {
     width: 64px;
@@ -115,9 +159,19 @@ $muted: #6c5140;
     margin-bottom: 28px;
   }
 
+  .buttons {
+    gap: 12px;
+  }
+
   .button {
     height: 52px;
     font-size: 16px;
+    min-width: 180px;
+  }
+
+  .backLink {
+    height: 46px;
+    font-size: 15px;
     min-width: 180px;
   }
 }

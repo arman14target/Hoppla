@@ -1,16 +1,42 @@
-import { Hero } from "@/components/Hero";
-import { LessonList } from "@/components/LessonList";
-import { StatsBar } from "@/components/StatsBar";
-import { getLearnerDashboard } from "@/lib/api/learner";
+import { MenuHeader } from "@/components/MenuHeader";
+import { StoryCard } from "@/components/StoryCard";
+import { stories } from "@/lib/data/stories";
+import styles from "./page.module.scss";
 
-export default async function HomePage() {
-  const dashboard = await getLearnerDashboard();
+export const metadata = {
+  title: "Hoppla! — Pick a story",
+  description: "Help Sago and Sagi find their way around Munich. Learn German through interactive stories.",
+};
+
+export default function MenuPage() {
+  const availableStories = stories.filter((s) => s.status === "available");
+  const comingSoonStories = stories.filter((s) => s.status === "comingSoon");
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-10 sm:px-6">
-      <Hero displayName={dashboard.stats.displayName} />
-      <StatsBar stats={dashboard.stats} />
-      <LessonList lessons={dashboard.lessons} />
+    <div className={styles.menu}>
+      <MenuHeader />
+
+      <main className={styles.main} role="main">
+        <section className={styles.intro}>
+          <h1>
+            <span lang="de">Hallo!</span> Pick a story.
+          </h1>
+          <p>Help Sago and Sagi find their way around Munich.</p>
+        </section>
+
+        <div className={styles.stories}>
+          {availableStories.map((story, index) => (
+            <StoryCard
+              key={story.id}
+              story={story}
+              featured={index === 0}
+            />
+          ))}
+          {comingSoonStories.map((story) => (
+            <StoryCard key={story.id} story={story} />
+          ))}
+        </div>
+      </main>
     </div>
   );
 }

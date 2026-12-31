@@ -1,3 +1,6 @@
+"use client";
+
+import Link from "next/link";
 import { HeartBar } from "@/components/HeartBar";
 import styles from "./StoryHeader.module.scss";
 
@@ -25,6 +28,18 @@ export function StoryHeader({
   return (
     <header className={styles.header}>
       <div className={styles.top}>
+        <Link href="/" className={styles.close} aria-label="Back to stories">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </Link>
         <span className={styles.story}>{storyTitle}</span>
         <div
           className={styles.progress}
