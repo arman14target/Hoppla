@@ -1,3 +1,5 @@
+import { publicPath } from "@/lib/public-path";
+
 /**
  * Asset version hashes for cache busting.
  * Update the hash when replacing an asset to force browser/CDN cache invalidation.
@@ -11,9 +13,6 @@ export const assetVersions: Record<string, string> = {
  * Returns asset path with cache-busting query param if version exists.
  */
 export function versionedAsset(path: string): string {
-  const version = assetVersions[path];
-  if (version) {
-    return `${path}?v=${version}`;
-  }
-  return path;
+  const versioned = assetVersions[path] ? `${path}?v=${assetVersions[path]}` : path;
+  return publicPath(versioned);
 }

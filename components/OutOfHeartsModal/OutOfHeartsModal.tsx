@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { publicPath } from "@/lib/public-path";
 import styles from "./OutOfHeartsModal.module.scss";
 
 type OutOfHeartsModalProps = {
@@ -72,7 +73,7 @@ export function OutOfHeartsModal({ totalHearts, onRestart }: OutOfHeartsModalPro
       >
         <div className={styles.art}>
           <Image
-            src="/scenes/im-cafe/s1-main.png"
+            src={publicPath("/scenes/im-cafe/s1-main.png")}
             alt="Sago worn out while Sagi cheers him on"
             fill
             sizes="480px"
