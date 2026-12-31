@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { HeartBar } from "@/components/HeartBar";
+import { MuteToggle } from "@/components/MuteToggle";
+import { audioController } from "@/lib/audio/controller";
 import styles from "./StoryHeader.module.scss";
 
 type StoryHeaderProps = {
@@ -24,7 +26,12 @@ export function StoryHeader({
   return (
     <header className={styles.header}>
       <div className={styles.top}>
-        <Link href="/" className={styles.close} aria-label="Back to stories">
+        <Link
+          href="/"
+          className={styles.close}
+          aria-label="Back to stories"
+          onClick={() => audioController.stop()}
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -48,6 +55,7 @@ export function StoryHeader({
           <span style={{ width: `${progress}%` }} />
         </div>
         <div className={styles.stats}>
+          <MuteToggle className={styles.mute} />
           <HeartBar hearts={hearts} totalHearts={totalHearts} numScenes={totalScenes} />
         </div>
       </div>

@@ -88,6 +88,25 @@ $chapter-color: #ad5e46;
   margin-bottom: 12px;
 }
 
+.tapToStart {
+  align-self: flex-start;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #258f82;
+  color: #fffdf7;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 8px 14px;
+  box-shadow: 0 3px 0 #1b6e64;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid #258f82;
+    outline-offset: 3px;
+  }
+}
+
 .mobileNarration {
   align-self: flex-start;
   background: rgba(255, 250, 240, 0.91);
@@ -141,5 +160,11 @@ $chapter-color: #ad5e46;
 
   .task {
     display: none;
+  }
+
+  .tapToStart {
+    margin-top: 0;
+    font-size: 12px;
+    padding: 6px 10px;
   }
 }

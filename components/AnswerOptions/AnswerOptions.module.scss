@@ -18,8 +18,17 @@ $correct-text: #2e7d32;
   gap: 11px;
 }
 
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
 .option {
   height: 59px;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 13px;
@@ -79,6 +88,33 @@ $correct-text: #2e7d32;
   line-height: 1.16;
 }
 
+.preview {
+  width: 44px;
+  flex: none;
+  border: 2px solid $border;
+  border-bottom: 5px solid $border-dark;
+  border-radius: 14px;
+  background: #e0f1ec;
+  color: #217f73;
+  padding: 10px;
+  cursor: pointer;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #258f82;
+    outline-offset: 2px;
+  }
+}
+
 .wrong {
   background: $wrong-bg;
   border-color: $wrong-border;
@@ -113,6 +149,10 @@ $correct-text: #2e7d32;
     gap: 8px;
   }
 
+  .row {
+    gap: 6px;
+  }
+
   .option {
     height: 59px;
     padding: 5px 7px 5px 11px;
@@ -122,6 +162,13 @@ $correct-text: #2e7d32;
     border-bottom-width: 4px;
     font-size: 14px;
     line-height: 1.12;
+  }
+
+  .preview {
+    width: 36px;
+    padding: 8px;
+    border-radius: 12px;
+    border-bottom-width: 4px;
   }
 
   .key {
