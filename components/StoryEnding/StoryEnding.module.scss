@@ -1,0 +1,289 @@
+@use "sass:color";
+
+$cream: #fff7ec;
+$teal: #258f82;
+$teal-dark: #1b6e64;
+$ink: #49372d;
+$muted: #6c5140;
+$border: #efdfcd;
+$card: #fffdf7;
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ending {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: $cream;
+  font-family: var(--font-nunito), sans-serif;
+  outline: none;
+}
+
+.layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 52px;
+  padding: 12px 40px 36px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.art {
+  position: relative;
+  width: 450px;
+  aspect-ratio: 9 / 16;
+  flex: none;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ead9c4;
+  box-shadow: 0 18px 40px rgba(73, 55, 45, 0.12);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.panel {
+  width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.replay {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(154, 128, 110, 0.08);
+  color: $muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $teal;
+    outline-offset: 2px;
+  }
+}
+
+.dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bubble {
+  background: $card;
+  border: 2px solid $border;
+  border-radius: 20px;
+  padding: 16px 18px;
+}
+
+.speakerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.who {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ad5e46;
+}
+
+.hintToggle {
+  border: 0;
+  background: transparent;
+  color: $teal;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 4px 0;
+
+  &:focus-visible {
+    outline: 3px solid $teal;
+    outline-offset: 2px;
+  }
+}
+
+.german {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: $ink;
+  line-height: 1.25;
+}
+
+.english {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: $muted;
+}
+
+.vocab {
+  background: $card;
+  border: 2px solid $border;
+  border-radius: 20px;
+  padding: 16px 18px;
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 900;
+    color: $ink;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  li {
+    font-size: 14px;
+    font-weight: 800;
+    color: $muted;
+    background: #f8e5d3;
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 12px;
+}
+
+.playAgain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 220px;
+  height: 58px;
+  border: 0;
+  border-radius: 17px;
+  background: $teal;
+  box-shadow: 0 5px 0 $teal-dark;
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 $teal-dark;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $teal-dark;
+    outline-offset: 4px;
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 220px;
+  height: 50px;
+  border: 2px solid $border;
+  border-radius: 15px;
+  background: $card;
+  color: $muted;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $teal;
+    outline-offset: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 4px 12px 28px;
+  }
+
+  .art {
+    width: min(100%, 324px);
+    border-radius: 22px;
+  }
+
+  .panel {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .german {
+    font-size: 18px;
+  }
+
+  .playAgain,
+  .backLink {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .playAgain {
+    height: 52px;
+    font-size: 16px;
+  }
+}

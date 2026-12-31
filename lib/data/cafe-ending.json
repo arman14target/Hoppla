@@ -1,0 +1,30 @@
+{
+  "image": "/scenes/im-cafe/ending.png",
+  "description": "Sago and Sagi wave goodbye at the door.",
+  "lines": [
+    {
+      "speaker": "Waiter",
+      "germanLine": "Danke! Tschüss!",
+      "englishHint": "Thank you! Bye!",
+      "audio": "/audio/im-cafe/ending-waiter.mp3"
+    },
+    {
+      "speaker": "Sago & Sagi",
+      "germanLine": "Tschüss!",
+      "englishHint": "Bye!",
+      "audio": "/audio/im-cafe/ending-sago-sagi.mp3"
+    }
+  ],
+  "vocabulary": [
+    "Hallo",
+    "Guten Tag",
+    "Tschüss",
+    "bitte",
+    "danke",
+    "für zwei",
+    "Ich hätte gern…",
+    "einen Kaffee / Tee / Kuchen",
+    "Ja, gern!",
+    "Die Rechnung, bitte."
+  ]
+}

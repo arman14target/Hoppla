@@ -21,10 +21,18 @@ export type LearnerDashboard = {
   lessons: LessonPreview[];
 };
 
+export type SceneFeedbackReply = {
+  speaker: string;
+  germanLine: string;
+  englishHint: string;
+  showOnScreen: boolean;
+};
+
 export type SceneFeedback = {
   translation: string;
   text: string;
   audio?: string | null;
+  reply?: SceneFeedbackReply;
 };
 
 export type SceneOption = {
@@ -50,6 +58,20 @@ export type Scene = {
   options: SceneOption[];
   correctIndex: number;
   feedback: SceneFeedback[];
+};
+
+export type StoryEndingLine = {
+  speaker: string;
+  germanLine: string;
+  englishHint: string;
+  audio?: string | null;
+};
+
+export type StoryEnding = {
+  image: string;
+  description: string;
+  lines: StoryEndingLine[];
+  vocabulary?: string[];
 };
 
 export type ShuffledOption = SceneOption & {
