@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { versionedAsset } from "@/lib/asset-versions";
 import { withBasePath } from "@/lib/public-asset";
@@ -61,7 +62,9 @@ export function OutOfHeartsModal({ totalHearts, onRestart }: OutOfHeartsModalPro
   const numPairs = totalHearts / 2;
   const pairs = Array.from({ length: numPairs }, () => [false, false]);
 
-  return (
+  // Portal outside [data-app-shell] so inert/aria-hidden on the shell
+  // does not hide the dialog from assistive tech and Playwright.
+  const modal = (
     <div className={styles.overlay} role="presentation">
       <section
         ref={cardRef}
@@ -142,4 +145,7 @@ export function OutOfHeartsModal({ totalHearts, onRestart }: OutOfHeartsModalPro
       </section>
     </div>
   );
+
+  if (typeof document === "undefined") return null;
+  return createPortal(modal, document.body);
 }

@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     unoptimized: isGitHubPages,
+    // Allow cache-busting query params on local scene/thumbnail assets.
     localPatterns: [
       { pathname: "/scenes/**" },
       { pathname: "/thumbnails/**" },
