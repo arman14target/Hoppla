@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   output: isGitHubPages ? "export" : undefined,
   basePath: pagesBasePath,
   assetPrefix: isGitHubPages ? "/Hoppla/" : "",
+  trailingSlash: isGitHubPages,
   env: {
     NEXT_PUBLIC_BASE_PATH: pagesBasePath,
   },
