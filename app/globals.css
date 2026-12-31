@@ -32,3 +32,17 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
+@media (max-width: 600px) {
+  html:has([data-story-locked]),
+  body:has([data-story-locked]) {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  [data-app-shell]:has([data-story-locked]) {
+    height: 100dvh;
+    overflow: hidden;
+  }
+}

@@ -108,20 +108,18 @@ $card-bg: #fffdf7;
 
 @media (max-width: 600px) {
   .bar {
-    grid-column: 2 / 4;
-    grid-row: 2;
     min-width: 0;
-    height: 27px;
-    padding: 2px 8px;
-    gap: 8px;
-    border-radius: 11px;
+    height: 28px;
+    padding: 1px 6px;
+    gap: 5px;
+    border-radius: 10px;
     border-width: 1.5px;
-    border-bottom-width: 2.5px;
+    border-bottom-width: 2px;
   }
 
   .pairs {
-    flex: 1;
-    gap: 7px;
+    flex: none;
+    gap: 4px;
     min-width: 0;
   }
 
@@ -130,28 +128,28 @@ $card-bg: #fffdf7;
   }
 
   .heart {
-    width: 16px;
-    height: 16px;
+    width: 12px;
+    height: 12px;
   }
 
   .compact {
     .pairs {
-      gap: 3px;
+      gap: 2px;
     }
 
     .heart {
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
     }
   }
 
   .count {
-    font-size: 12px;
-    padding-left: 7px;
+    font-size: 11px;
+    padding-left: 5px;
     border-left-width: 1.5px;
 
     small {
-      font-size: 10px;
+      font-size: 9px;
     }
   }
 }
