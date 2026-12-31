@@ -98,10 +98,13 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     version: 0,
   }));
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [heartJustLost, setHeartJustLost] = useState(false);
   const reducedMotion = useReducedMotion();
 
   const scene = scenes[sceneIndex];
   const nextScene = sceneIndex < scenes.length - 1 ? scenes[sceneIndex + 1] : null;
+  // Progress advances on Continue / story end — not while correct feedback is showing.
+  const completedScenes = gameState === "complete" ? scenes.length : sceneIndex;
 
   useEffect(() => {
     const imgs: string[] = [];
@@ -116,6 +119,15 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     }
     return preloadImages(imgs, () => {});
   }, [scene, nextScene]);
+
+  useEffect(() => {
+    if (!heartJustLost) return;
+    const timeout = window.setTimeout(
+      () => setHeartJustLost(false),
+      reducedMotion ? 0 : 400
+    );
+    return () => window.clearTimeout(timeout);
+  }, [heartJustLost, reducedMotion]);
 
   const shuffledOptions = useMemo(() => {
     if (sceneIndex in shuffleCache.map) {
@@ -158,6 +170,7 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
       } else {
         const newHearts = hearts - 1;
         setHearts(newHearts);
+        setHeartJustLost(true);
         setGameState("wrong");
 
         if (newHearts <= 0) {
@@ -211,6 +224,8 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     setShowHint(false);
     setShowModal(false);
     setIsLocked(false);
+    setHeartJustLost(false);
+    setIsTransitioning(false);
     setShuffleCache({ map: {}, version: Date.now() });
   }, [totalHearts]);
 
@@ -222,19 +237,29 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
 
   const correctOption = scene.options[scene.correctIndex];
 
+  const header = (
+    <StoryHeader
+      storyTitle={storyTitle}
+      completedScenes={completedScenes}
+      totalScenes={scenes.length}
+      hearts={hearts}
+      totalHearts={totalHearts}
+      heartJustLost={heartJustLost}
+    />
+  );
+
   if (gameState === "complete") {
-    return <StoryComplete onPlayAgain={handleRestart} />;
+    return (
+      <div className={styles.container}>
+        {header}
+        <StoryComplete onPlayAgain={handleRestart} />
+      </div>
+    );
   }
 
   return (
     <div className={styles.container}>
-      <StoryHeader
-        storyTitle={storyTitle}
-        currentScene={sceneIndex + 1}
-        totalScenes={scenes.length}
-        hearts={hearts}
-        totalHearts={totalHearts}
-      />
+      {header}
 
       <main className={styles.main}>
         <div className={styles.sceneColumn}>
