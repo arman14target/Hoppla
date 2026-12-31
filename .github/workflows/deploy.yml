@@ -32,6 +32,7 @@ jobs:
       - name: Build
         env:
           GITHUB_PAGES: "true"
+          NEXT_PUBLIC_BASE_PATH: "/Hoppla"
         run: npm run build
 
       - name: Upload artifact
