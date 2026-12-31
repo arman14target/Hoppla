@@ -134,6 +134,7 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
 
   const scene = scenes[sceneIndex];
   const nextScene = sceneIndex < scenes.length - 1 ? scenes[sceneIndex + 1] : null;
+  // Progress advances on Continue / story end — not while correct feedback is showing.
   const completedScenes = gameState === "complete" ? scenes.length : sceneIndex;
   const isLastScene = sceneIndex === scenes.length - 1;
 
