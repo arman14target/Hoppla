@@ -15,29 +15,36 @@
     "germanLine": "Hallo! Guten Tag!",
     "englishHint": "Hello! Good day!",
     "task": "Your task is to say hello back.",
+    "answerSpeaker": "sago",
+    "narratorAudio": "/audio/im-cafe/s1-narrator.mp3",
+    "lineAudio": "/audio/im-cafe/s1-waiter.mp3",
     "options": [
-      "Hallo! Guten Tag!",
-      "Gute Nacht!",
-      "Tschüss!",
-      "Danke schön!"
+      { "id": "opt1", "text": "Hallo! Guten Tag!", "audio": "/audio/im-cafe/s1-opt1.mp3" },
+      { "id": "opt2", "text": "Gute Nacht!", "audio": "/audio/im-cafe/s1-opt2.mp3" },
+      { "id": "opt3", "text": "Tschüss!", "audio": "/audio/im-cafe/s1-opt3.mp3" },
+      { "id": "opt4", "text": "Danke schön!", "audio": "/audio/im-cafe/s1-opt4.mp3" }
     ],
     "correctIndex": 0,
     "feedback": [
       {
         "translation": "",
-        "text": "The waiter smiles."
+        "text": "The waiter smiles.",
+        "audio": "/audio/im-cafe/cafe_s1_waiter_success.mp3"
       },
       {
         "translation": "Good night!",
-        "text": "The waiter looks out the window at the bright sun, and Sagi facepalms."
+        "text": "The waiter looks out the window at the bright sun, and Sagi facepalms.",
+        "audio": "/audio/im-cafe/cafe_s1_waiter_opt2.mp3"
       },
       {
         "translation": "Bye!",
-        "text": "Sago turns around and walks out, and Sagi pulls him back by the shirt."
+        "text": "Sago turns around and walks out, and Sagi pulls him back by the shirt.",
+        "audio": "/audio/im-cafe/cafe_s1_waiter_opt3.mp3"
       },
       {
         "translation": "Thank you!",
-        "text": "The waiter looks around confused, because he hasn't given them anything."
+        "text": "The waiter looks around confused, because he hasn't given them anything.",
+        "audio": "/audio/im-cafe/cafe_s1_waiter_opt4.mp3"
       }
     ]
   },
@@ -57,29 +64,36 @@
     "germanLine": "Für zwei Personen?",
     "englishHint": "For two people?",
     "task": "",
+    "answerSpeaker": "sago",
+    "narratorAudio": "/audio/im-cafe/s2-narrator.mp3",
+    "lineAudio": "/audio/im-cafe/s2-waiter.mp3",
     "options": [
-      "Ja, für zwei, bitte.",
-      "Nein, für zehn.",
-      "Ja, ich bin zwei.",
-      "Nein, danke."
+      { "id": "opt1", "text": "Ja, für zwei, bitte.", "audio": "/audio/im-cafe/s2-opt1.mp3" },
+      { "id": "opt2", "text": "Nein, für zehn.", "audio": "/audio/im-cafe/s2-opt2.mp3" },
+      { "id": "opt3", "text": "Ja, ich bin zwei.", "audio": "/audio/im-cafe/s2-opt3.mp3" },
+      { "id": "opt4", "text": "Nein, danke.", "audio": "/audio/im-cafe/s2-opt4.mp3" }
     ],
     "correctIndex": 0,
     "feedback": [
       {
         "translation": "Yes, for two, please.",
-        "text": "He leads them to a small table by the window."
+        "text": "He leads them to a small table by the window.",
+        "audio": "/audio/im-cafe/cafe_s2_waiter_success.mp3"
       },
       {
         "translation": "No, for ten.",
-        "text": "He pushes together a giant table, and Sago and Sagi sit alone at the end, looking tiny."
+        "text": "He pushes together a giant table, and Sago and Sagi sit alone at the end, looking tiny.",
+        "audio": "/audio/im-cafe/cafe_s2_waiter_opt2.mp3"
       },
       {
         "translation": "Yes, I am two.",
-        "text": "The waiter looks Sago up and down, and Sagi gives him a deadpan stare."
+        "text": "The waiter looks Sago up and down, and Sagi gives him a deadpan stare.",
+        "audio": "/audio/im-cafe/cafe_s2_waiter_opt3.mp3"
       },
       {
         "translation": "No, thanks.",
-        "text": "The waiter shrugs and walks away, leaving them standing awkwardly."
+        "text": "The waiter shrugs and walks away, leaving them standing awkwardly.",
+        "audio": "/audio/im-cafe/cafe_s2_waiter_opt4.mp3"
       }
     ]
   }

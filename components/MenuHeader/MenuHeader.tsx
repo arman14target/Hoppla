@@ -1,3 +1,4 @@
+import { MuteToggle } from "@/components/MuteToggle";
 import styles from "./MenuHeader.module.scss";
 
 export function MenuHeader() {
@@ -27,6 +28,7 @@ export function MenuHeader() {
           <span className={styles.working}>working title</span>
         </div>
       </div>
+      <MuteToggle />
     </header>
   );
 }

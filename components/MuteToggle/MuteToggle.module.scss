@@ -1,0 +1,37 @@
+$teal: #258f82;
+$ink: #6c5140;
+$border: #efdfcd;
+
+.toggle {
+  width: 40px;
+  height: 40px;
+  border: 2px solid $border;
+  background: #fffdf7;
+  color: $ink;
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  cursor: pointer;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $teal;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .toggle {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+}

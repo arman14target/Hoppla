@@ -132,4 +132,9 @@ $teal: #258f82;
   .stats {
     display: contents;
   }
+
+  .mute {
+    grid-column: 3;
+    grid-row: 1;
+  }
 }

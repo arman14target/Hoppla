@@ -1,8 +1,15 @@
 "use client";
 
-import { useState, useCallback, useMemo, useSyncExternalStore, useEffect } from "react";
+import { useState, useCallback, useMemo, useSyncExternalStore, useEffect, useRef } from "react";
 import type { Scene, ShuffledOption } from "@/lib/types";
 import { withBasePath } from "@/lib/public-asset";
+import { audioController } from "@/lib/audio/controller";
+import { sceneIntroQueue, scenePreloadPaths } from "@/lib/audio/scene-clips";
+import {
+  getMuteServerSnapshot,
+  getMuteSnapshot,
+  subscribeMute,
+} from "@/lib/audio/mute-store";
 import { StoryHeader } from "@/components/StoryHeader";
 import { SceneImage } from "@/components/SceneImage";
 import { SpeechBubble } from "@/components/SpeechBubble";
@@ -29,8 +36,8 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 function createShuffledOptions(scene: Scene): ShuffledOption[] {
-  const indexed = scene.options.map((text, originalIndex) => ({
-    text,
+  const indexed = scene.options.map((option, originalIndex) => ({
+    ...option,
     originalIndex,
   }));
   return shuffleArray(indexed);
@@ -53,6 +60,18 @@ function getMotionServerSnapshot(): boolean {
 
 function useReducedMotion(): boolean {
   return useSyncExternalStore(subscribeToMotion, getMotionSnapshot, getMotionServerSnapshot);
+}
+
+function subscribeAudio(cb: () => void): () => void {
+  return audioController.subscribe(cb);
+}
+
+function getAudioSnapshot(): string {
+  return `${audioController.isUnlocked() ? "1" : "0"}:${audioController.wasPlayBlocked() ? "1" : "0"}`;
+}
+
+function getAudioServerSnapshot(): string {
+  return "0:0";
 }
 
 type ShuffleCache = {
@@ -99,8 +118,13 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     version: 0,
   }));
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const introPlayedRef = useRef<number | null>(null);
   const [heartJustLost, setHeartJustLost] = useState(false);
   const reducedMotion = useReducedMotion();
+  const muted = useSyncExternalStore(subscribeMute, getMuteSnapshot, getMuteServerSnapshot);
+  const audioState = useSyncExternalStore(subscribeAudio, getAudioSnapshot, getAudioServerSnapshot);
+  const audioUnlocked = audioState.startsWith("1");
+  const playBlocked = audioState.endsWith("1");
 
   const scene = scenes[sceneIndex];
   const nextScene = sceneIndex < scenes.length - 1 ? scenes[sceneIndex + 1] : null;
@@ -122,6 +146,31 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     }
     return preloadImages(imgs, () => {});
   }, [scene, nextScene]);
+
+  useEffect(() => {
+    if (!muted) {
+      audioController.preload(scenePreloadPaths(scene));
+    }
+  }, [scene, muted]);
+
+  useEffect(() => {
+    if (gameState !== "playing" || muted) return;
+    if (introPlayedRef.current === sceneIndex) return;
+
+    if (audioUnlocked && !playBlocked) {
+      introPlayedRef.current = sceneIndex;
+      audioController.playQueue(sceneIntroQueue(scene));
+    }
+  }, [scene, sceneIndex, gameState, muted, audioUnlocked, playBlocked]);
+
+  useEffect(() => {
+    const stopAudio = () => audioController.stop();
+    window.addEventListener("popstate", stopAudio);
+    return () => {
+      window.removeEventListener("popstate", stopAudio);
+      audioController.stop();
+    };
+  }, []);
 
   useEffect(() => {
     if (!heartJustLost) return;
@@ -167,9 +216,20 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
       ensureShuffled();
       setIsLocked(true);
       setSelectedIndex(displayIndex);
+      introPlayedRef.current = sceneIndex;
 
-      const originalIndex = shuffledOptions[displayIndex].originalIndex;
+      const option = shuffledOptions[displayIndex];
+      const originalIndex = option.originalIndex;
       const isCorrect = originalIndex === scene.correctIndex;
+      const reply = scene.feedback[originalIndex]?.audio;
+
+      if (!audioController.isUnlocked()) {
+        audioController.unlock();
+      }
+      audioController.playQueue([
+        { src: option.audio, pauseAfterMs: 0 },
+        { src: reply, pauseAfterMs: 0 },
+      ]);
 
       if (isCorrect) {
         setGameState("correct");
@@ -180,20 +240,50 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
         setGameState("wrong");
 
         if (newHearts <= 0) {
+          audioController.stop();
           setTimeout(() => setShowModal(true), reducedMotion ? 50 : 300);
         }
       }
     },
-    [isLocked, gameState, shuffledOptions, scene.correctIndex, hearts, reducedMotion, ensureShuffled]
+    [isLocked, gameState, shuffledOptions, scene, hearts, reducedMotion, ensureShuffled, sceneIndex]
   );
 
+  const handlePreview = useCallback(
+    (displayIndex: number) => {
+      if (gameState !== "playing" || muted) return;
+      if (!audioController.isUnlocked()) {
+        audioController.unlock();
+      }
+      const option = shuffledOptions[displayIndex];
+      audioController.playOne(option.audio);
+      introPlayedRef.current = sceneIndex;
+    },
+    [gameState, muted, shuffledOptions, sceneIndex]
+  );
+
+  const handleReplay = useCallback(() => {
+    if (muted || showModal) return;
+    if (!audioController.isUnlocked()) {
+      audioController.unlock();
+    }
+    audioController.playOne(scene.lineAudio);
+    introPlayedRef.current = sceneIndex;
+  }, [muted, showModal, scene.lineAudio, sceneIndex]);
+
+  const handleTapToStart = useCallback(() => {
+    audioController.unlock();
+    audioController.playQueue(sceneIntroQueue(scene));
+    introPlayedRef.current = sceneIndex;
+  }, [scene, sceneIndex]);
+
   const handleContinue = useCallback(() => {
+    audioController.stop();
     if (sceneIndex < scenes.length - 1) {
       setIsTransitioning(true);
-      
+
       const nextS = scenes[sceneIndex + 1];
       const imgToPreload = nextS.image;
-      
+
       const proceed = () => {
         setSceneIndex((prev) => prev + 1);
         setGameState("playing");
@@ -207,7 +297,7 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
       img.onload = proceed;
       img.onerror = proceed;
       img.src = withBasePath(imgToPreload);
-      
+
       setTimeout(() => {
         if (isTransitioning) proceed();
       }, 2000);
@@ -217,12 +307,14 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
   }, [sceneIndex, scenes, isTransitioning]);
 
   const handleTryAgain = useCallback(() => {
+    audioController.stop();
     setGameState("playing");
     setSelectedIndex(null);
     setIsLocked(false);
   }, []);
 
   const handleRestart = useCallback(() => {
+    audioController.stop();
     setSceneIndex(0);
     setHearts(totalHearts);
     setGameState("playing");
@@ -230,6 +322,7 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     setShowHint(false);
     setShowModal(false);
     setIsLocked(false);
+    introPlayedRef.current = null;
     setHeartJustLost(false);
     setIsTransitioning(false);
     setShuffleCache({ map: {}, version: Date.now() });
@@ -248,7 +341,15 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     return selectedFeedback?.text;
   }, [gameState, scene, selectedFeedback]);
 
-  const correctOption = scene.options[scene.correctIndex];
+  const correctOption = scene.options[scene.correctIndex].text;
+  const showTapToStart =
+    gameState === "playing" && !muted && (!audioUnlocked || playBlocked);
+
+  useEffect(() => {
+    if (gameState === "complete") {
+      audioController.stop();
+    }
+  }, [gameState]);
 
   const header = (
     <StoryHeader
@@ -269,6 +370,18 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
       </div>
     );
   }
+
+  const speechProps = {
+    speaker: scene.speaker,
+    germanLine: scene.germanLine,
+    englishHint: scene.englishHint,
+    showHint,
+    onToggleHint: () => setShowHint(!showHint),
+    lineAudio: scene.lineAudio,
+    muted,
+    replayDisabled: showModal,
+    onReplay: handleReplay,
+  };
 
   return (
     <div className={styles.container}>
@@ -291,14 +404,12 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
           />
           <div className={styles.mobilePrompt}>
             <div className={styles.mobileNarration}>{scene.description}</div>
-            <SpeechBubble
-              speaker={scene.speaker}
-              germanLine={scene.germanLine}
-              englishHint={scene.englishHint}
-              showHint={showHint}
-              onToggleHint={() => setShowHint(!showHint)}
-              isMobile
-            />
+            <SpeechBubble {...speechProps} isMobile />
+            {showTapToStart && (
+              <button type="button" className={styles.tapToStart} onClick={handleTapToStart}>
+                Tap to start
+              </button>
+            )}
           </div>
         </div>
 
@@ -312,13 +423,12 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
               <span>Munich · Scene {sceneIndex + 1} of {scenes.length}</span>
             </div>
             <h1 className={styles.narration}>{scene.description}</h1>
-            <SpeechBubble
-              speaker={scene.speaker}
-              germanLine={scene.germanLine}
-              englishHint={scene.englishHint}
-              showHint={showHint}
-              onToggleHint={() => setShowHint(!showHint)}
-            />
+            <SpeechBubble {...speechProps} />
+            {showTapToStart && (
+              <button type="button" className={styles.tapToStart} onClick={handleTapToStart}>
+                Tap to start
+              </button>
+            )}
           </div>
 
           <div className={styles.answers}>
@@ -327,7 +437,9 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
               options={shuffledOptions}
               selectedIndex={selectedIndex}
               gameState={gameState}
+              muted={muted}
               onSelect={handleAnswer}
+              onPreview={handlePreview}
             />
           </div>
 

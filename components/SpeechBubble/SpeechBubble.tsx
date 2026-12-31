@@ -1,3 +1,4 @@
+import { isPlayableAudio } from "@/lib/types";
 import styles from "./SpeechBubble.module.scss";
 
 type SpeechBubbleProps = {
@@ -7,6 +8,10 @@ type SpeechBubbleProps = {
   showHint: boolean;
   onToggleHint: () => void;
   isMobile?: boolean;
+  lineAudio?: string | null;
+  muted?: boolean;
+  replayDisabled?: boolean;
+  onReplay?: () => void;
 };
 
 export function SpeechBubble({
@@ -16,10 +21,15 @@ export function SpeechBubble({
   showHint,
   onToggleHint,
   isMobile,
+  lineAudio,
+  muted,
+  replayDisabled,
+  onReplay,
 }: SpeechBubbleProps) {
   const bubbleClass = isMobile
     ? `${styles.speech} ${styles.mobile}`
     : styles.speech;
+  const canReplay = Boolean(onReplay && isPlayableAudio(lineAudio));
 
   return (
     <div className={bubbleClass}>
@@ -33,6 +43,20 @@ export function SpeechBubble({
         <span className={styles.who}>{speaker}</span>
       </div>
       <div className={styles.tools}>
+        {canReplay && (
+          <button
+            type="button"
+            className={styles.replay}
+            onClick={onReplay}
+            disabled={muted || replayDisabled}
+            aria-label="Replay waiter's line"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            </svg>
+          </button>
+        )}
         <button
           type="button"
           className={styles.hint}

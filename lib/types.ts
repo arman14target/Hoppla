@@ -24,6 +24,13 @@ export type LearnerDashboard = {
 export type SceneFeedback = {
   translation: string;
   text: string;
+  audio?: string | null;
+};
+
+export type SceneOption = {
+  id: string;
+  text: string;
+  audio?: string | null;
 };
 
 export type Scene = {
@@ -37,12 +44,18 @@ export type Scene = {
   germanLine: string;
   englishHint: string;
   task: string;
-  options: string[];
+  answerSpeaker?: string;
+  narratorAudio?: string | null;
+  lineAudio?: string | null;
+  options: SceneOption[];
   correctIndex: number;
   feedback: SceneFeedback[];
 };
 
-export type ShuffledOption = {
-  text: string;
+export type ShuffledOption = SceneOption & {
   originalIndex: number;
 };
+
+export function isPlayableAudio(path: string | null | undefined): path is string {
+  return Boolean(path && path !== "TODO");
+}

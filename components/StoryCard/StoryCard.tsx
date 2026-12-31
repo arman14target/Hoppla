@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import type { StoryMeta } from "@/lib/data/stories";
 import { getSceneCount, getHeartCount } from "@/lib/data/stories";
 import { withBasePath } from "@/lib/public-asset";
+import { audioController } from "@/lib/audio/controller";
 import styles from "./StoryCard.module.scss";
 
 type StoryCardProps = {
@@ -145,6 +148,7 @@ export function StoryCard({ story, featured = false }: StoryCardProps) {
         <Link
           href={`/story/${story.slug}`}
           className={styles.start}
+          onClick={() => audioController.unlock()}
         >
           <span lang="de">Los geht&apos;s</span>
           <small>Start</small>
