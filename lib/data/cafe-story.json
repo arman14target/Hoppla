@@ -1,0 +1,84 @@
+[
+  {
+    "id": "im-cafe-1",
+    "title": "Hallo!",
+    "description": "Sago and Sagi walk into a cozy Munich café. A friendly waiter waves from the counter.",
+    "image": "/scenes/im-cafe/s1-main.png",
+    "wrongImages": [
+      null,
+      "/scenes/im-cafe/s1-wrong-gute-nacht.png",
+      "/scenes/im-cafe/s1-wrong-tschuess.png",
+      "/scenes/im-cafe/s1-wrong-danke.png"
+    ],
+    "speaker": "Waiter",
+    "germanLine": "Hallo! Guten Tag!",
+    "englishHint": "Hello! Good day!",
+    "task": "Your task is to say hello back.",
+    "options": [
+      "Hallo! Guten Tag!",
+      "Gute Nacht!",
+      "Tschüss!",
+      "Danke schön!"
+    ],
+    "correctIndex": 0,
+    "feedback": [
+      {
+        "translation": "",
+        "text": "The waiter smiles."
+      },
+      {
+        "translation": "Good night!",
+        "text": "The waiter looks out the window at the bright sun, and Sagi facepalms."
+      },
+      {
+        "translation": "Bye!",
+        "text": "Sago turns around and walks out, and Sagi pulls him back by the shirt."
+      },
+      {
+        "translation": "Thank you!",
+        "text": "The waiter looks around confused, because he hasn't given them anything."
+      }
+    ]
+  },
+  {
+    "id": "im-cafe-2",
+    "title": "Der Tisch (The Table)",
+    "description": "The waiter holds up two fingers.",
+    "image": "/scenes/im-cafe/s2-main.png",
+    "wrongImages": [
+      null,
+      "/scenes/im-cafe/s2-wrong-zehn.png",
+      "/scenes/im-cafe/s2-wrong-ich-bin-zwei.png",
+      "/scenes/im-cafe/s2-wrong-nein-danke.png"
+    ],
+    "speaker": "Waiter",
+    "germanLine": "Für zwei Personen?",
+    "englishHint": "For two people?",
+    "task": "",
+    "options": [
+      "Ja, für zwei, bitte.",
+      "Nein, für zehn.",
+      "Ja, ich bin zwei.",
+      "Nein, danke."
+    ],
+    "correctIndex": 0,
+    "feedback": [
+      {
+        "translation": "Yes, for two, please.",
+        "text": "He leads them to a small table by the window."
+      },
+      {
+        "translation": "No, for ten.",
+        "text": "He pushes together a giant table, and Sago and Sagi sit alone at the end, looking tiny."
+      },
+      {
+        "translation": "Yes, I am two.",
+        "text": "The waiter looks Sago up and down, and Sagi gives him a deadpan stare."
+      },
+      {
+        "translation": "No, thanks.",
+        "text": "The waiter shrugs and walks away, leaving them standing awkwardly."
+      }
+    ]
+  }
+]

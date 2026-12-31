@@ -1,0 +1,252 @@
+"use client";
+
+import { useState, useCallback, useMemo, useSyncExternalStore } from "react";
+import type { Scene, ShuffledOption } from "@/lib/types";
+import { StoryHeader } from "@/components/StoryHeader";
+import { SceneImage } from "@/components/SceneImage";
+import { SpeechBubble } from "@/components/SpeechBubble";
+import { AnswerOptions } from "@/components/AnswerOptions";
+import { FeedbackBar } from "@/components/FeedbackBar";
+import { OutOfHeartsModal } from "@/components/OutOfHeartsModal";
+import { StoryComplete } from "@/components/StoryComplete";
+import styles from "./StoryGame.module.scss";
+
+type GameState = "playing" | "correct" | "wrong" | "complete";
+
+type StoryGameProps = {
+  scenes: Scene[];
+  storyTitle: string;
+};
+
+function shuffleArray<T>(arr: T[]): T[] {
+  const result = [...arr];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function createShuffledOptions(scene: Scene): ShuffledOption[] {
+  const indexed = scene.options.map((text, originalIndex) => ({
+    text,
+    originalIndex,
+  }));
+  return shuffleArray(indexed);
+}
+
+function subscribeToMotion(cb: () => void): () => void {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function getMotionSnapshot(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getMotionServerSnapshot(): boolean {
+  return false;
+}
+
+function useReducedMotion(): boolean {
+  return useSyncExternalStore(subscribeToMotion, getMotionSnapshot, getMotionServerSnapshot);
+}
+
+type ShuffleCache = {
+  map: Record<number, ShuffledOption[]>;
+  version: number;
+};
+
+export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
+  const totalHearts = scenes.length * 2;
+  const [sceneIndex, setSceneIndex] = useState(0);
+  const [hearts, setHearts] = useState(totalHearts);
+  const [gameState, setGameState] = useState<GameState>("playing");
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [showHint, setShowHint] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
+  const [shuffleCache, setShuffleCache] = useState<ShuffleCache>(() => ({
+    map: {},
+    version: 0,
+  }));
+  const reducedMotion = useReducedMotion();
+
+  const scene = scenes[sceneIndex];
+
+  const shuffledOptions = useMemo(() => {
+    if (sceneIndex in shuffleCache.map) {
+      return shuffleCache.map[sceneIndex];
+    }
+    return createShuffledOptions(scene);
+  }, [sceneIndex, scene, shuffleCache]);
+
+  const ensureShuffled = useCallback(() => {
+    if (!(sceneIndex in shuffleCache.map)) {
+      setShuffleCache((prev) => ({
+        ...prev,
+        map: { ...prev.map, [sceneIndex]: shuffledOptions },
+      }));
+    }
+  }, [sceneIndex, shuffleCache.map, shuffledOptions]);
+
+  const currentImage = useMemo(() => {
+    if (gameState === "wrong" && selectedIndex !== null) {
+      const originalIdx = shuffledOptions[selectedIndex].originalIndex;
+      const wrongImg = scene.wrongImages[originalIdx];
+      if (wrongImg) return wrongImg;
+    }
+    return scene.image;
+  }, [gameState, selectedIndex, shuffledOptions, scene]);
+
+  const handleAnswer = useCallback(
+    (displayIndex: number) => {
+      if (isLocked || gameState !== "playing") return;
+
+      ensureShuffled();
+      setIsLocked(true);
+      setSelectedIndex(displayIndex);
+
+      const originalIndex = shuffledOptions[displayIndex].originalIndex;
+      const isCorrect = originalIndex === scene.correctIndex;
+
+      if (isCorrect) {
+        setGameState("correct");
+      } else {
+        const newHearts = hearts - 1;
+        setHearts(newHearts);
+        setGameState("wrong");
+
+        if (newHearts <= 0) {
+          setTimeout(() => setShowModal(true), reducedMotion ? 50 : 300);
+        }
+      }
+    },
+    [isLocked, gameState, shuffledOptions, scene.correctIndex, hearts, reducedMotion, ensureShuffled]
+  );
+
+  const handleContinue = useCallback(() => {
+    if (sceneIndex < scenes.length - 1) {
+      setSceneIndex((prev) => prev + 1);
+      setGameState("playing");
+      setSelectedIndex(null);
+      setShowHint(false);
+      setIsLocked(false);
+    } else {
+      setGameState("complete");
+    }
+  }, [sceneIndex, scenes.length]);
+
+  const handleTryAgain = useCallback(() => {
+    setGameState("playing");
+    setSelectedIndex(null);
+    setIsLocked(false);
+  }, []);
+
+  const handleRestart = useCallback(() => {
+    setSceneIndex(0);
+    setHearts(totalHearts);
+    setGameState("playing");
+    setSelectedIndex(null);
+    setShowHint(false);
+    setShowModal(false);
+    setIsLocked(false);
+    setShuffleCache({ map: {}, version: Date.now() });
+  }, [totalHearts]);
+
+  const selectedFeedback = useMemo(() => {
+    if (selectedIndex === null) return null;
+    const originalIdx = shuffledOptions[selectedIndex].originalIndex;
+    return scene.feedback[originalIdx];
+  }, [selectedIndex, shuffledOptions, scene.feedback]);
+
+  const correctOption = scene.options[scene.correctIndex];
+
+  if (gameState === "complete") {
+    return <StoryComplete onPlayAgain={handleRestart} />;
+  }
+
+  return (
+    <div className={styles.container}>
+      <StoryHeader
+        storyTitle={storyTitle}
+        currentScene={sceneIndex + 1}
+        totalScenes={scenes.length}
+        hearts={hearts}
+        totalHearts={totalHearts}
+      />
+
+      <main className={styles.main}>
+        <div className={styles.sceneColumn}>
+          <SceneImage
+            mainImage={scene.image}
+            currentImage={currentImage}
+            altText={scene.description}
+            wrongAltText={selectedFeedback?.text}
+            isWrong={gameState === "wrong"}
+            reducedMotion={reducedMotion}
+          />
+          <div className={styles.mobilePrompt}>
+            <div className={styles.mobileNarration}>{scene.description}</div>
+            <SpeechBubble
+              speaker={scene.speaker}
+              germanLine={scene.germanLine}
+              englishHint={scene.englishHint}
+              showHint={showHint}
+              onToggleHint={() => setShowHint(!showHint)}
+              isMobile
+            />
+          </div>
+        </div>
+
+        <div className={styles.panel}>
+          <div className={styles.desktopIntro}>
+            <div className={styles.chapter}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>Munich · Scene {sceneIndex + 1} of {scenes.length}</span>
+            </div>
+            <h1 className={styles.narration}>{scene.description}</h1>
+            <SpeechBubble
+              speaker={scene.speaker}
+              germanLine={scene.germanLine}
+              englishHint={scene.englishHint}
+              showHint={showHint}
+              onToggleHint={() => setShowHint(!showHint)}
+            />
+          </div>
+
+          <div className={styles.answers}>
+            {scene.task && <p className={styles.task}>{scene.task}</p>}
+            <AnswerOptions
+              options={shuffledOptions}
+              selectedIndex={selectedIndex}
+              gameState={gameState}
+              onSelect={handleAnswer}
+            />
+          </div>
+
+          <FeedbackBar
+            gameState={gameState}
+            feedback={selectedFeedback}
+            correctOption={correctOption}
+            heartsRemaining={hearts}
+            onContinue={handleContinue}
+            onTryAgain={handleTryAgain}
+          />
+        </div>
+      </main>
+
+      {showModal && (
+        <OutOfHeartsModal
+          totalHearts={totalHearts}
+          onRestart={handleRestart}
+        />
+      )}
+    </div>
+  );
+}

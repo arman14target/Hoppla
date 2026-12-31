@@ -20,3 +20,28 @@ export type LearnerDashboard = {
   stats: LearnerStats;
   lessons: LessonPreview[];
 };
+
+export type SceneFeedback = {
+  translation: string;
+  text: string;
+};
+
+export type Scene = {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  wrongImages: (string | null)[];
+  speaker: string;
+  germanLine: string;
+  englishHint: string;
+  task: string;
+  options: string[];
+  correctIndex: number;
+  feedback: SceneFeedback[];
+};
+
+export type ShuffledOption = {
+  text: string;
+  originalIndex: number;
+};

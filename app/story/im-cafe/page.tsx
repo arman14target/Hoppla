@@ -1,0 +1,38 @@
+import { Suspense } from "react";
+import { StoryGame } from "@/components/StoryGame";
+import type { Scene } from "@/lib/types";
+import cafeStoryData from "@/lib/data/cafe-story.json";
+
+export const metadata = {
+  title: "Im Café – Hoppla German Stories",
+  description: "Help Sago and Sagi order at a Munich café. Learn German greetings and basic phrases.",
+};
+
+function StoryLoader() {
+  return (
+    <div style={{
+      minHeight: "100vh",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      background: "#fff7ec",
+      fontFamily: "Nunito, sans-serif",
+    }}>
+      <p style={{ fontSize: 18, fontWeight: 700, color: "#6c5140" }}>
+        Loading story...
+      </p>
+    </div>
+  );
+}
+
+export default function ImCafePage() {
+  const scenes = cafeStoryData as Scene[];
+
+  return (
+    <div data-app-shell>
+      <Suspense fallback={<StoryLoader />}>
+        <StoryGame scenes={scenes} storyTitle="Im Café" />
+      </Suspense>
+    </div>
+  );
+}
