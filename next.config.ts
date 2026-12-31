@@ -1,13 +1,21 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const pagesBasePath = isGitHubPages ? "/Hoppla" : "";
 
 const nextConfig: NextConfig = {
   output: isGitHubPages ? "export" : undefined,
-  basePath: isGitHubPages ? "/Hoppla" : "",
+  basePath: pagesBasePath,
   assetPrefix: isGitHubPages ? "/Hoppla/" : "",
+  env: {
+    NEXT_PUBLIC_BASE_PATH: pagesBasePath,
+  },
   images: {
     unoptimized: isGitHubPages,
+    localPatterns: [
+      { pathname: "/scenes/**" },
+      { pathname: "/thumbnails/**" },
+    ],
   },
   cacheComponents: !isGitHubPages,
   partialPrefetching: !isGitHubPages,

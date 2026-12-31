@@ -9,7 +9,7 @@ $chapter-color: #ad5e46;
   display: flex;
   flex-direction: column;
   background: $cream;
-  font-family: 'Nunito', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
 }
 
 .main {

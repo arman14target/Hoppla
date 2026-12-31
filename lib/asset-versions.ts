@@ -4,7 +4,10 @@
  * Hash is first 8 chars of MD5 of file content.
  */
 export const assetVersions: Record<string, string> = {
-  "/scenes/im-cafe/s2-main.png": "877c7672",
+  "/scenes/im-cafe/s1-main.png": "012687e1",
+  "/scenes/im-cafe/s1-correct.png": "abc3ba26",
+  "/scenes/im-cafe/s2-main.png": "c0cfd485",
+  "/scenes/im-cafe/s2-correct.png": "55ac7ffc",
 };
 
 /**

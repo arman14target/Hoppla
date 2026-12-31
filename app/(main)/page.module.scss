@@ -8,7 +8,7 @@ $muted: #806958;
   max-width: 480px;
   margin: 0 auto;
   padding: 16px 16px 28px;
-  font-family: "Nunito", sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   background: $cream;
   min-height: 100vh;
 }

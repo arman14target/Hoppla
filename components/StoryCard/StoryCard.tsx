@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { StoryMeta } from "@/lib/data/stories";
 import { getSceneCount, getHeartCount } from "@/lib/data/stories";
+import { withBasePath } from "@/lib/public-asset";
 import styles from "./StoryCard.module.scss";
 
 type StoryCardProps = {
@@ -57,7 +58,7 @@ export function StoryCard({ story, featured = false }: StoryCardProps) {
       >
         <div className={styles.art}>
           <Image
-            src={story.thumbnail}
+            src={withBasePath(story.thumbnail)}
             alt=""
             aria-hidden="true"
             fill
@@ -96,7 +97,7 @@ export function StoryCard({ story, featured = false }: StoryCardProps) {
     <article className={cardClass} aria-labelledby={`${story.id}-title`}>
       <div className={styles.art}>
         <Image
-          src={story.thumbnail}
+          src={withBasePath(story.thumbnail)}
           alt={`${story.title} - ${story.subtitle}`}
           fill
           sizes="(max-width: 600px) 100vw, 640px"
