@@ -1,0 +1,260 @@
+@use "sass:color";
+
+$cream: #fff7ec;
+$coral: #e07a5f;
+$coral-dark: #bd5e46;
+$teal: #258f82;
+$ink: #49372d;
+$muted: #6c5140;
+$border: #efdfcd;
+$border-dark: #e8d1b9;
+$card-bg: #fffdf7;
+$heart-empty: #aaa39c;
+$overlay: rgba(53, 37, 29, 0.62);
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: $overlay;
+}
+
+.card {
+  width: 480px;
+  max-width: 100%;
+  background: $cream;
+  border: 2px solid $card-bg;
+  border-radius: 32px;
+  padding: 12px 12px 22px;
+  box-shadow:
+    0 8px 0 color.adjust($border-dark, $lightness: -5%),
+    0 28px 70px rgba(38, 24, 15, 0.4);
+  text-align: center;
+  outline: none;
+}
+
+.art {
+  position: relative;
+  height: 246px;
+  overflow: hidden;
+  border-radius: 23px;
+  background: #f8dfc5;
+  flex: none;
+}
+
+.heartsFloat {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.7);
+
+  svg {
+    width: 20px;
+    height: 20px;
+    animation: floatUp 2s ease-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heartsFloat svg {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+.content {
+  padding: 22px 14px 0;
+}
+
+.card h2 {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.7px;
+  color: $ink;
+  margin: 0;
+}
+
+.text {
+  margin: 10px auto 0;
+  max-width: 390px;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: $muted;
+  text-wrap: balance;
+}
+
+.de {
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: $teal;
+}
+
+.hearts {
+  margin: 20px 0 24px;
+  padding: 12px 16px;
+  background: $card-bg;
+  border: 2px solid $border;
+  border-bottom: 4px solid $border-dark;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pairs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.heart {
+  width: 23px;
+  height: 23px;
+  color: $heart-empty;
+}
+
+.restart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 58px;
+  border: 0;
+  border-radius: 17px;
+  background: $coral;
+  box-shadow: 0 5px 0 $coral-dark;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  text-shadow: 0 1px 1px rgba(169, 79, 57, 0.6);
+  cursor: pointer;
+  transition: transform 0.1s;
+
+  svg {
+    width: 21px;
+    height: 21px;
+    flex: none;
+  }
+
+  small {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0;
+    border-left: 2px solid rgba(255, 255, 255, 0.4);
+    padding-left: 10px;
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 $coral-dark;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $teal;
+    outline-offset: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .card {
+    width: 100%;
+    border-bottom: 0;
+    border-radius: 30px 30px 0 0;
+    padding: 10px 10px 24px;
+    box-shadow: 0 -12px 40px rgba(38, 24, 15, 0.25);
+  }
+
+  .art {
+    height: 218px;
+    border-radius: 22px;
+  }
+
+  .content {
+    padding: 20px 10px 0;
+  }
+
+  .card h2 {
+    font-size: 30px;
+  }
+
+  .text {
+    font-size: 16px;
+    margin-top: 9px;
+  }
+
+  .hearts {
+    margin: 18px 0 22px;
+    padding: 11px 10px;
+    gap: 0;
+  }
+
+  .pairs {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .pair {
+    gap: 2px;
+  }
+
+  .heart {
+    width: 20px;
+    height: 20px;
+  }
+
+  .restart {
+    height: 56px;
+    font-size: 17px;
+    gap: 9px;
+
+    small {
+      font-size: 12px;
+      padding-left: 9px;
+    }
+  }
+}

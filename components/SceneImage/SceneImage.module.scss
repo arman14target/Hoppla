@@ -1,0 +1,39 @@
+$border-dark: #e8d1b9;
+$scene-bg: #f8dfc5;
+
+.scene {
+  position: relative;
+  width: 450px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 28px;
+  background: $scene-bg;
+  box-shadow:
+    0 0 0 4px #fffdf7,
+    0 6px 0 4px $border-dark,
+    0 18px 36px rgba(140, 87, 53, 0.12);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .scene {
+    width: 324px;
+    border-radius: 22px;
+    box-shadow: 0 2px 0 $border-dark;
+  }
+}
