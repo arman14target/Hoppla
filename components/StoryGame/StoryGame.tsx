@@ -187,6 +187,8 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
             wrongAltText={selectedFeedback?.text}
             isWrong={gameState === "wrong"}
             reducedMotion={reducedMotion}
+            allWrongImages={scene.wrongImages}
+            nextSceneMainImage={sceneIndex < scenes.length - 1 ? scenes[sceneIndex + 1].image : undefined}
           />
           <div className={styles.mobilePrompt}>
             <div className={styles.mobileNarration}>{scene.description}</div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 import styles from "./SceneImage.module.scss";
 
@@ -11,6 +11,8 @@ type SceneImageProps = {
   wrongAltText?: string;
   isWrong: boolean;
   reducedMotion: boolean;
+  allWrongImages: (string | null)[];
+  nextSceneMainImage?: string;
 };
 
 export function SceneImage({
@@ -20,15 +22,25 @@ export function SceneImage({
   wrongAltText,
   isWrong,
   reducedMotion,
+  allWrongImages,
+  nextSceneMainImage,
 }: SceneImageProps) {
-  const wrongRef = useRef<HTMLImageElement>(null);
-
   useEffect(() => {
-    if (currentImage !== mainImage) {
-      const img = new window.Image();
-      img.src = currentImage;
+    const imagesToPreload: string[] = [];
+
+    for (const img of allWrongImages) {
+      if (img) imagesToPreload.push(img);
     }
-  }, [currentImage, mainImage]);
+
+    if (nextSceneMainImage) {
+      imagesToPreload.push(nextSceneMainImage);
+    }
+
+    imagesToPreload.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, [allWrongImages, nextSceneMainImage]);
 
   const showWrong = isWrong && currentImage !== mainImage;
   const transitionStyle = reducedMotion ? { transition: "none" } : undefined;
@@ -49,7 +61,6 @@ export function SceneImage({
         aria-hidden={showWrong}
       />
       <Image
-        ref={wrongRef}
         src={currentImage}
         alt={wrongAltText || altText}
         fill
