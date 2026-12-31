@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   },
   images: {
     unoptimized: isGitHubPages,
+    localPatterns: [
+      { pathname: "/scenes/**" },
+      { pathname: "/Hoppla/scenes/**" },
+    ],
   },
   cacheComponents: !isGitHubPages,
   partialPrefetching: !isGitHubPages,

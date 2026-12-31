@@ -1,9 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { publicPath } from "@/lib/public-path";
 import styles from "./OutOfHeartsModal.module.scss";
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function getClientSnapshot() {
+  return true;
+}
+
+function getServerSnapshot() {
+  return false;
+}
 
 type OutOfHeartsModalProps = {
   totalHearts: number;
@@ -13,6 +26,7 @@ type OutOfHeartsModalProps = {
 const heartPath = "M12 21s-9.2-5.7-9.2-11.6A5.1 5.1 0 0 1 12 6.2a5.1 5.1 0 0 1 9.2 3.2C21.2 15.3 12 21 12 21Z";
 
 export function OutOfHeartsModal({ totalHearts, onRestart }: OutOfHeartsModalProps) {
+  const isClient = useSyncExternalStore(subscribeNoop, getClientSnapshot, getServerSnapshot);
   const cardRef = useRef<HTMLElement>(null);
   const restartRef = useRef<HTMLButtonElement>(null);
 
@@ -60,7 +74,9 @@ export function OutOfHeartsModal({ totalHearts, onRestart }: OutOfHeartsModalPro
   const numPairs = totalHearts / 2;
   const pairs = Array.from({ length: numPairs }, () => [false, false]);
 
-  return (
+  if (!isClient) return null;
+
+  return createPortal(
     <div className={styles.overlay} role="presentation">
       <section
         ref={cardRef}
@@ -139,6 +155,7 @@ export function OutOfHeartsModal({ totalHearts, onRestart }: OutOfHeartsModalPro
           </button>
         </div>
       </section>
-    </div>
+    </div>,
+    document.body
   );
 }

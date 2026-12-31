@@ -211,6 +211,7 @@ export function StoryGame({ scenes, storyTitle }: StoryGameProps) {
     setShowHint(false);
     setShowModal(false);
     setIsLocked(false);
+    setIsTransitioning(false);
     setShuffleCache({ map: {}, version: Date.now() });
   }, [totalHearts]);
 
