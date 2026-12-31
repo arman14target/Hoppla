@@ -83,6 +83,12 @@ $teal: #258f82;
       border-radius: 9px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    span {
+      transition: none;
+    }
+  }
 }
 
 .stats {
