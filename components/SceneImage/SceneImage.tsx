@@ -17,6 +17,8 @@ type SceneImageProps = {
   correctImage?: string | null;
   nextSceneMainImage?: string;
   nextSceneCorrectImage?: string | null;
+  focusX?: number;
+  focusY?: number;
 };
 
 type OverlayProbe = {
@@ -38,6 +40,8 @@ export function SceneImage({
   correctImage,
   nextSceneMainImage,
   nextSceneCorrectImage,
+  focusX = 50,
+  focusY = 45,
 }: SceneImageProps) {
   const [probe, setProbe] = useState<OverlayProbe>({
     forImage: mainImage,
@@ -112,6 +116,7 @@ export function SceneImage({
   const wantsOverlay = (isWrong || isCorrect) && overlaySrc !== mainImage;
   const showOverlay = wantsOverlay && overlayReady && !overlayFailed;
   const transitionStyle = reducedMotion ? { transition: "none" } : undefined;
+  const objectPosition = `${focusX}% ${focusY}%`;
 
   return (
     <div className={styles.scene} aria-label="Story scene">
@@ -120,11 +125,12 @@ export function SceneImage({
         alt={altText}
         fill
         priority
-        sizes="(max-width: 600px) 324px, 450px"
+        sizes="(max-width: 600px) 100vw, 450px"
         className={styles.image}
         style={{
           ...transitionStyle,
           opacity: showOverlay ? 0 : 1,
+          objectPosition,
         }}
         aria-hidden={showOverlay}
       />
@@ -132,11 +138,12 @@ export function SceneImage({
         src={withBasePath(overlaySrc)}
         alt={overlayAltText || altText}
         fill
-        sizes="(max-width: 600px) 324px, 450px"
+        sizes="(max-width: 600px) 100vw, 450px"
         className={styles.image}
         style={{
           ...transitionStyle,
           opacity: showOverlay ? 1 : 0,
+          objectPosition,
         }}
         aria-hidden={!showOverlay}
         onLoad={() => {

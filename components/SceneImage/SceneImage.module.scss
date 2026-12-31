@@ -32,8 +32,10 @@ $scene-bg: #f8dfc5;
 
 @media (max-width: 600px) {
   .scene {
-    width: 324px;
-    border-radius: 22px;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 18px;
     box-shadow: 0 2px 0 $border-dark;
   }
 }

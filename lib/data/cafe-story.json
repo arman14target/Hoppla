@@ -86,7 +86,11 @@
           "showOnScreen": false
         }
       }
-    ]
+    ],
+    "focus": {
+      "x": 50,
+      "y": 32
+    }
   },
   {
     "id": "im-cafe-2",
@@ -175,7 +179,11 @@
           "showOnScreen": false
         }
       }
-    ]
+    ],
+    "focus": {
+      "x": 52,
+      "y": 30
+    }
   },
   {
     "id": "im-cafe-3",
@@ -264,7 +272,11 @@
           "showOnScreen": false
         }
       }
-    ]
+    ],
+    "focus": {
+      "x": 50,
+      "y": 32
+    }
   },
   {
     "id": "im-cafe-4",
@@ -353,7 +365,11 @@
           "showOnScreen": false
         }
       }
-    ]
+    ],
+    "focus": {
+      "x": 50,
+      "y": 30
+    }
   },
   {
     "id": "im-cafe-5",
@@ -442,7 +458,11 @@
           "showOnScreen": false
         }
       }
-    ]
+    ],
+    "focus": {
+      "x": 48,
+      "y": 32
+    }
   },
   {
     "id": "im-cafe-6",
@@ -531,6 +551,10 @@
           "showOnScreen": true
         }
       }
-    ]
+    ],
+    "focus": {
+      "x": 50,
+      "y": 22
+    }
   }
 ]

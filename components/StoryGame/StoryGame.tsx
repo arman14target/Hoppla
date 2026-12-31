@@ -383,6 +383,9 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
     );
   }
 
+  const focusX = scene.focus?.x ?? 50;
+  const focusY = scene.focus?.y ?? 45;
+
   const speechProps = {
     speaker: scene.speaker,
     germanLine: scene.germanLine,
@@ -396,7 +399,7 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
   };
 
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} ${styles.locked}`} data-story-locked>
       {header}
 
       <main className={styles.main}>
@@ -413,9 +416,10 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
             correctImage={scene.correctImage}
             nextSceneMainImage={nextScene?.image}
             nextSceneCorrectImage={nextScene?.correctImage}
+            focusX={focusX}
+            focusY={focusY}
           />
           <div className={styles.mobilePrompt}>
-            <div className={styles.mobileNarration}>{scene.description}</div>
             <SpeechBubble {...speechProps} isMobile />
             {showTapToStart && (
               <button type="button" className={styles.tapToStart} onClick={handleTapToStart}>

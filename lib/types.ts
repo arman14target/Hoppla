@@ -41,6 +41,11 @@ export type SceneOption = {
   audio?: string | null;
 };
 
+export type SceneFocus = {
+  x: number;
+  y: number;
+};
+
 export type Scene = {
   id: string;
   title: string;
@@ -48,6 +53,7 @@ export type Scene = {
   image: string;
   correctImage?: string | null;
   wrongImages: (string | null)[];
+  focus?: SceneFocus;
   speaker: string;
   germanLine: string;
   englishHint: string;
