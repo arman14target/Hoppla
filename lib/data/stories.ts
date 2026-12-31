@@ -1,5 +1,6 @@
-import type { Scene } from "@/lib/types";
+import type { Scene, StoryEnding } from "@/lib/types";
 import cafeStoryData from "./cafe-story.json";
+import cafeEndingData from "./cafe-ending.json";
 
 export type StoryStatus = "available" | "comingSoon";
 
@@ -14,6 +15,7 @@ export type StoryMeta = {
   estimatedMinutes: number;
   description: string;
   scenes: Scene[];
+  ending?: StoryEnding;
 };
 
 export const stories: StoryMeta[] = [
@@ -28,6 +30,7 @@ export const stories: StoryMeta[] = [
     estimatedMinutes: 5,
     description: "Join Sago and Sagi for their first coffee in Munich. Help them order, chat and pay.",
     scenes: cafeStoryData as Scene[],
+    ending: cafeEndingData as StoryEnding,
   },
   {
     id: "in-der-u-bahn",

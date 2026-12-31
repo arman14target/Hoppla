@@ -36,6 +36,11 @@ export function FeedbackBar({
     );
   }
 
+  const reply =
+    feedback?.reply?.showOnScreen && feedback.reply.germanLine
+      ? feedback.reply
+      : null;
+
   if (gameState === "correct") {
     return (
       <footer className={`${styles.footer} ${styles.correct}`} role="status" aria-live="polite">
@@ -47,7 +52,16 @@ export function FeedbackBar({
           </span>
           <div>
             <h2>Correct!</h2>
-            {feedback?.text && <p>{feedback.text}</p>}
+            {feedback?.text ? <p>{feedback.text}</p> : null}
+            {reply ? (
+              <p className={styles.reply}>
+                <strong>{reply.speaker}:</strong>{" "}
+                <span lang="de">&ldquo;{reply.germanLine}&rdquo;</span>
+                {reply.englishHint ? (
+                  <span className={styles.replyHint}> {reply.englishHint}</span>
+                ) : null}
+              </p>
+            ) : null}
           </div>
         </div>
         <button
@@ -83,6 +97,15 @@ export function FeedbackBar({
               {feedback?.translation && `Oops! You just said '${feedback.translation}.' `}
               Try: <strong lang="de">{correctOption}</strong>
             </p>
+            {reply ? (
+              <p className={styles.reply}>
+                <strong>{reply.speaker}:</strong>{" "}
+                <span lang="de">&ldquo;{reply.germanLine}&rdquo;</span>
+                {reply.englishHint ? (
+                  <span className={styles.replyHint}> {reply.englishHint}</span>
+                ) : null}
+              </p>
+            ) : null}
           </div>
         </div>
         {showTryAgain ? (

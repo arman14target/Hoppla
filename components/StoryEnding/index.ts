@@ -1,0 +1,1 @@
+export { StoryEnding } from "./StoryEnding";

@@ -69,6 +69,17 @@ $card-bg: #fffdf7;
   }
 }
 
+.compact {
+  .pairs {
+    gap: 6px;
+  }
+
+  .heart {
+    width: 15px;
+    height: 15px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heart {
     transition: none;
@@ -121,6 +132,17 @@ $card-bg: #fffdf7;
   .heart {
     width: 16px;
     height: 16px;
+  }
+
+  .compact {
+    .pairs {
+      gap: 3px;
+    }
+
+    .heart {
+      width: 12px;
+      height: 12px;
+    }
   }
 
   .count {

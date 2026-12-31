@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { StoryGame } from "@/components/StoryGame";
-import type { Scene } from "@/lib/types";
+import type { Scene, StoryEnding } from "@/lib/types";
 import cafeStoryData from "@/lib/data/cafe-story.json";
+import cafeEndingData from "@/lib/data/cafe-ending.json";
 import { versionedAsset } from "@/lib/asset-versions";
 
 export const metadata = {
@@ -37,13 +38,21 @@ function applyAssetVersions(scenes: Scene[]): Scene[] {
   }));
 }
 
+function applyEndingVersions(ending: StoryEnding): StoryEnding {
+  return {
+    ...ending,
+    image: versionedAsset(ending.image),
+  };
+}
+
 export default function ImCafePage() {
   const scenes = applyAssetVersions(cafeStoryData as Scene[]);
+  const ending = applyEndingVersions(cafeEndingData as StoryEnding);
 
   return (
     <div data-app-shell>
       <Suspense fallback={<StoryLoader />}>
-        <StoryGame scenes={scenes} storyTitle="Im Café" />
+        <StoryGame scenes={scenes} storyTitle="Im Café" ending={ending} />
       </Suspense>
     </div>
   );

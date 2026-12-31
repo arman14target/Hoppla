@@ -29,7 +29,7 @@ export function HeartBar({
 
   return (
     <div
-      className={styles.bar}
+      className={[styles.bar, numScenes > 2 ? styles.compact : ""].filter(Boolean).join(" ")}
       role="img"
       aria-label={`${hearts} of ${totalHearts} hearts remaining`}
     >

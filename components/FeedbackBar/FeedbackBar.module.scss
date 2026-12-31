@@ -98,6 +98,15 @@ $muted: #806a59;
   line-height: 1.3;
 }
 
+.reply {
+  margin-top: 6px !important;
+}
+
+.replyHint {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
 .wrong {
   background: $wrong-feedback-bg;
   border: 2px solid $wrong-feedback-border;

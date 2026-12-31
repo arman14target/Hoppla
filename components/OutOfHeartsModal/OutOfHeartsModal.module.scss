@@ -134,20 +134,21 @@ $overlay: rgba(53, 37, 29, 0.62);
 
 .pairs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .pair {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
 }
 
 .heart {
-  width: 23px;
-  height: 23px;
+  width: 18px;
+  height: 18px;
   color: $heart-empty;
 }
 
