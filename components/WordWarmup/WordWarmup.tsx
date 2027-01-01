@@ -22,10 +22,8 @@ type WarmupWord = {
 
 type WordWarmupProps = {
   words: WarmupWord[];
-  skippable?: boolean;
   matchCorrectAudio?: string;
   matchWrongAudio?: string;
-  onSkip: () => void;
   onComplete: () => void;
 };
 
@@ -75,10 +73,8 @@ function WordCardImage({ entry, label }: { entry: GlossaryEntry; label: string }
 
 export function WordWarmup({
   words,
-  skippable = true,
   matchCorrectAudio,
   matchWrongAudio,
-  onSkip,
   onComplete,
 }: WordWarmupProps) {
   const muted = useSyncExternalStore(subscribeMute, getMuteSnapshot, getMuteServerSnapshot);
@@ -162,11 +158,6 @@ export function WordWarmup({
         </div>
         <div className={styles.tools}>
           <MuteToggle />
-          {skippable ? (
-            <button type="button" className={styles.skip} onClick={onSkip}>
-              Skip
-            </button>
-          ) : null}
         </div>
       </header>
 
