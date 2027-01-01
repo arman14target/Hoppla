@@ -44,12 +44,12 @@ export const imCafeMechanics = {
     s5bReplyBrezel: "/audio/im-cafe/s5b-reply-brezel.mp3",
     s5bReplyCroissant: "/audio/im-cafe/s5b-reply-croissant.mp3",
     s5bReplySchokoladenkuchen: "/audio/im-cafe/s5b-reply-schokoladenkuchen.mp3",
-    /** Table mini-game (2b) — Designer final art + Voice Studio clips. */
+    /** Table mini-game (2b) — first-style main art; no separate state images. */
     s2bMain: "/scenes/im-cafe/s2b-main.png",
-    s2bCorrect: "/scenes/im-cafe/s2b-correct.png",
-    s2bWrongBesetzt: "/scenes/im-cafe/s2b-wrong-besetzt.png",
-    s2bWrongKlein: "/scenes/im-cafe/s2b-wrong-klein.png",
-    s2bWrongGross: "/scenes/im-cafe/s2b-wrong-gross.png",
+    s2bCorrect: "/scenes/im-cafe/s2b-main.png",
+    s2bWrongBesetzt: "/scenes/im-cafe/s2b-main.png",
+    s2bWrongKlein: "/scenes/im-cafe/s2b-main.png",
+    s2bWrongGross: "/scenes/im-cafe/s2b-main.png",
     s2bPromptAudio: "/audio/im-cafe/s2b-prompt.mp3",
     s2bReplyFenster: "/audio/im-cafe/s2b-reply-fenster.mp3",
     s2bReplyBesetzt: "/audio/im-cafe/s2b-reply-besetzt.mp3",
