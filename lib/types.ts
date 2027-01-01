@@ -46,6 +46,11 @@ export type SceneFocus = {
   y: number;
 };
 
+export type SceneBonusPhrase = {
+  german: string;
+  english: string;
+};
+
 export type Scene = {
   id: string;
   title: string;
@@ -64,6 +69,8 @@ export type Scene = {
   options: SceneOption[];
   correctIndex: number;
   feedback: SceneFeedback[];
+  /** Optional polite phrase shown after a correct answer (no audio). */
+  bonusPhrase?: SceneBonusPhrase;
 };
 
 export type StoryEndingLine = {

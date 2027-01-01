@@ -207,7 +207,7 @@
     "options": [
       {
         "id": "opt1",
-        "text": "Ich hätte gern einen Kaffee, bitte.",
+        "text": "Einen Kaffee, bitte.",
         "audio": "/audio/im-cafe/s3-opt1.mp3"
       },
       {
@@ -217,19 +217,19 @@
       },
       {
         "id": "opt3",
-        "text": "Wo ist der Bahnhof?",
+        "text": "Einen Tee, bitte.",
         "audio": "/audio/im-cafe/s3-opt3.mp3"
       },
       {
         "id": "opt4",
-        "text": "Tschüss, danke!",
+        "text": "Einen Kuchen, bitte.",
         "audio": "/audio/im-cafe/s3-opt4.mp3"
       }
     ],
     "correctIndex": 0,
     "feedback": [
       {
-        "translation": "I'd like a coffee, please.",
+        "translation": "A coffee, please.",
         "text": "",
         "audio": "/audio/im-cafe/s3-reply-opt1.mp3",
         "reply": {
@@ -251,24 +251,24 @@
         }
       },
       {
-        "translation": "Where is the train station?",
-        "text": "The waiter points to the door, and Sago almost gets up.",
+        "translation": "A tea, please.",
+        "text": "The waiter brings Sago a cup of tea, and Sago looks surprised.",
         "audio": "/audio/im-cafe/s3-reply-opt3.mp3",
         "reply": {
           "speaker": "Waiter",
-          "germanLine": "Der Bahnhof? Da draußen!",
-          "englishHint": "The train station? Out there!",
+          "germanLine": "Ein Tee? Bitte schön!",
+          "englishHint": "A tea? Here you go!",
           "showOnScreen": false
         }
       },
       {
-        "translation": "Bye, thanks!",
-        "text": "The waiter closes his notepad and leaves.",
+        "translation": "A cake, please.",
+        "text": "The waiter brings Sago a slice of cake instead of a drink.",
         "audio": "/audio/im-cafe/s3-reply-opt4.mp3",
         "reply": {
           "speaker": "Waiter",
-          "germanLine": "Okay… Tschüss!",
-          "englishHint": "Okay… bye!",
+          "germanLine": "Ein Kuchen? Bitte schön!",
+          "englishHint": "A cake? Here you go!",
           "showOnScreen": false
         }
       }
@@ -276,6 +276,10 @@
     "focus": {
       "x": 50,
       "y": 32
+    },
+    "bonusPhrase": {
+      "german": "Ich hätte gern…",
+      "english": "I'd like…"
     }
   },
   {
@@ -386,7 +390,7 @@
     "speaker": "Waiter",
     "germanLine": "Möchtet ihr auch Kuchen?",
     "englishHint": "Would you also like cake?",
-    "task": "",
+    "task": "Sago wants apple cake.",
     "answerSpeaker": "sago",
     "narratorAudio": "/audio/im-cafe/s5-narrator.mp3",
     "lineAudio": "/audio/im-cafe/s5-waiter.mp3",
@@ -408,7 +412,7 @@
       },
       {
         "id": "opt4",
-        "text": "Der Kuchen ist kalt.",
+        "text": "Nein, danke.",
         "audio": "/audio/im-cafe/s5-opt4.mp3"
       }
     ],
@@ -448,13 +452,13 @@
         }
       },
       {
-        "translation": "The cake is cold.",
-        "text": "Sago does his freezing shiver face, and the waiter is offended.",
+        "translation": "No, thanks.",
+        "text": "The waiter puts the apple cake back, and Sago looks sadly at it.",
         "audio": "/audio/im-cafe/s5-reply-opt4.mp3",
         "reply": {
           "speaker": "Waiter",
-          "germanLine": "Kalt?! Der Kuchen ist frisch!",
-          "englishHint": "Cold?! The cake is fresh!",
+          "germanLine": "Okay, kein Kuchen.",
+          "englishHint": "Okay, no cake.",
           "showOnScreen": false
         }
       }
@@ -477,9 +481,9 @@
       "/scenes/im-cafe/s6-wrong-wie-heisst-du.png"
     ],
     "speaker": "Waiter",
-    "germanLine": "War alles gut?",
-    "englishHint": "Was everything good?",
-    "task": "Your task is to ask for the bill.",
+    "germanLine": "Möchtet ihr bezahlen?",
+    "englishHint": "Would you like to pay?",
+    "task": "Ask for the bill.",
     "answerSpeaker": "sago",
     "narratorAudio": "/audio/im-cafe/s6-narrator.mp3",
     "lineAudio": "/audio/im-cafe/s6-waiter.mp3",
@@ -501,7 +505,7 @@
       },
       {
         "id": "opt4",
-        "text": "Wie heißt du?",
+        "text": "Die Speisekarte, bitte.",
         "audio": "/audio/im-cafe/s6-opt4.mp3"
       }
     ],
@@ -541,13 +545,13 @@
         }
       },
       {
-        "translation": "What's your name?",
-        "text": "He smiles and leaves without bringing the bill.",
+        "translation": "The menu, please.",
+        "text": "The waiter hands Sago the menu instead of the bill.",
         "audio": "/audio/im-cafe/s6-reply-opt4.mp3",
         "reply": {
           "speaker": "Waiter",
-          "germanLine": "Ich heiße Max.",
-          "englishHint": "My name is Max.",
+          "germanLine": "Die Speisekarte? Bitte schön!",
+          "englishHint": "The menu? Here you go!",
           "showOnScreen": true
         }
       }
