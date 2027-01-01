@@ -421,6 +421,7 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
           />
           <div className={styles.mobilePrompt}>
             <SpeechBubble {...speechProps} isMobile />
+            {scene.task ? <p className={styles.mobileTask}>{scene.task}</p> : null}
             {showTapToStart && (
               <button type="button" className={styles.tapToStart} onClick={handleTapToStart}>
                 Tap to start
@@ -467,6 +468,9 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
             onContinue={handleContinue}
             onTryAgain={handleTryAgain}
             isLoading={isTransitioning}
+            bonusPhrase={
+              gameState === "correct" ? scene.bonusPhrase ?? null : null
+            }
           />
         </div>
       </main>

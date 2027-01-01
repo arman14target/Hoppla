@@ -107,6 +107,25 @@ $muted: #806a59;
   opacity: 0.85;
 }
 
+.bonusPhrase {
+  margin-top: 6px !important;
+}
+
+.bonusLabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 2px;
+}
+
+.bonusEnglish {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
 .wrong {
   background: $wrong-feedback-bg;
   border: 2px solid $wrong-feedback-border;

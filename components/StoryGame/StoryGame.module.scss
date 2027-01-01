@@ -92,6 +92,10 @@ $chapter-color: #ad5e46;
   margin-bottom: 12px;
 }
 
+.mobileTask {
+  display: none;
+}
+
 .tapToStart {
   align-self: flex-start;
   margin-top: 12px;
@@ -152,6 +156,22 @@ $chapter-color: #ad5e46;
     z-index: 3;
     flex-direction: column;
     gap: 5px;
+  }
+
+  .mobileTask {
+    display: block;
+    margin: 0;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 5px 10px;
+    border-radius: 12px;
+    background: rgba(255, 253, 247, 0.94);
+    border: 1.5px solid #efdfcd;
+    box-shadow: 0 2px 0 #e8d1b9;
+    color: $muted;
+    font-size: 12.5px;
+    font-weight: 900;
+    line-height: 1.25;
   }
 
   .panel {
