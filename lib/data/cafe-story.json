@@ -516,6 +516,144 @@
       }
     },
     {
+      "id": "im-cafe-5b",
+      "type": "tapObjects",
+      "parentSceneId": "im-cafe-5",
+      "title": "Choose your cake",
+      "description": "Sago and Sagi stand in front of the café's glass cake counter.",
+      "image": "/scenes/im-cafe/s5b-main.png",
+      "imageSize": {
+        "width": 720,
+        "height": 1280
+      },
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "intro": [
+        {
+          "speaker": "Waiter",
+          "germanLine": "Hier sind die Kuchen.",
+          "englishHint": "Here are the cakes.",
+          "audio": "/audio/im-cafe/s5b-waiter.mp3"
+        }
+      ],
+      "speaker": "Sago",
+      "germanLine": "Einen Apfelkuchen, bitte.",
+      "englishHint": "An apple cake, please.",
+      "lineAudio": "/audio/im-cafe/s5b-order.mp3",
+      "narratorAudio": null,
+      "task": "Tap what Sago ordered.",
+      "replay": {
+        "audioOnly": true,
+        "task": "Listen and tap the right item."
+      },
+      "hint": {
+        "effect": "glow",
+        "highlight": "apfelkuchen"
+      },
+      "correctImage": "/scenes/im-cafe/s5b-correct.png",
+      "slideTarget": {
+        "x": 47.8,
+        "y": 59.4
+      },
+      "hotspots": [
+        {
+          "id": "apfelkuchen",
+          "label": {
+            "de": "der Apfelkuchen",
+            "en": "apple cake"
+          },
+          "glossaryId": "apfelkuchen",
+          "shape": "rect",
+          "x": 10.3,
+          "y": 30.0,
+          "w": 39.4,
+          "h": 11.9,
+          "correct": true,
+          "reactionImage": "/scenes/im-cafe/s5b-correct.png",
+          "cutout": "/scenes/im-cafe/s5b-item-apfelkuchen.webp",
+          "audio": "/audio/im-cafe/s5b-reply-apfelkuchen.mp3",
+          "feedbackText": "Sago ordered \"Einen Apfelkuchen, bitte.\" (An apple cake, please.)",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ja! Du möchtest einen Apfelkuchen. Bitte schön!",
+            "englishHint": "Yes! You'd like an apple cake. Here you go!",
+            "showOnScreen": true
+          }
+        },
+        {
+          "id": "brezel",
+          "label": {
+            "de": "die Brezel",
+            "en": "pretzel"
+          },
+          "glossaryId": "brezel",
+          "shape": "rect",
+          "x": 53.6,
+          "y": 30.5,
+          "w": 37.5,
+          "h": 11.4,
+          "correct": false,
+          "reactionImage": "/scenes/im-cafe/s5b-wrong-brezel.png",
+          "audio": "/audio/im-cafe/s5b-reply-brezel.mp3",
+          "feedbackText": "to order one, say \"Eine Brezel, bitte.\" (A pretzel, please.)",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Eine Brezel? Das ist kein Kuchen!",
+            "englishHint": "A pretzel? That's not a cake!",
+            "showOnScreen": true
+          }
+        },
+        {
+          "id": "croissant",
+          "label": {
+            "de": "das Croissant",
+            "en": "croissant"
+          },
+          "glossaryId": "croissant",
+          "shape": "rect",
+          "x": 8.3,
+          "y": 44.4,
+          "w": 42.2,
+          "h": 13.3,
+          "correct": false,
+          "reactionImage": "/scenes/im-cafe/s5b-wrong-croissant.png",
+          "audio": "/audio/im-cafe/s5b-reply-croissant.mp3",
+          "feedbackText": "to order one, say \"Ein Croissant, bitte.\" (A croissant, please.)",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ein Croissant? Das ist auch kein Kuchen!",
+            "englishHint": "A croissant? That's not a cake either!",
+            "showOnScreen": true
+          }
+        },
+        {
+          "id": "schokoladenkuchen",
+          "label": {
+            "de": "der Schokoladenkuchen",
+            "en": "chocolate cake"
+          },
+          "glossaryId": "schokoladenkuchen",
+          "shape": "rect",
+          "x": 53.1,
+          "y": 43.6,
+          "w": 40.0,
+          "h": 14.2,
+          "correct": false,
+          "reactionImage": "/scenes/im-cafe/s5b-wrong-schokoladenkuchen.png",
+          "audio": "/audio/im-cafe/s5b-reply-schokoladenkuchen.mp3",
+          "feedbackText": "to order one, say \"Einen Schokoladenkuchen, bitte.\" (A chocolate cake, please.)",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Schokoladenkuchen? Nein, Sago möchte Apfelkuchen!",
+            "englishHint": "Chocolate cake? No, Sago wants apple cake!",
+            "showOnScreen": true
+          }
+        }
+      ]
+    },
+    {
       "id": "im-cafe-6",
       "title": "Bezahlen (Paying)",
       "description": "Empty cups and plates. Sago reaches for his wallet.",

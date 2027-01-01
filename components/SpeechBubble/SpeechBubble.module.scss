@@ -148,6 +148,20 @@ $teal-light: #e0f1ec;
   color: $muted;
 }
 
+.listenPrompt {
+  color: $muted !important;
+  font-style: italic;
+}
+
+.compact {
+  padding: 10px 12px 11px;
+
+  p {
+    margin-top: 6px;
+    font-size: 18px;
+  }
+}
+
 .mobile {
   padding: 7px 10px 9px;
   border-radius: 16px;

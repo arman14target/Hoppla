@@ -261,6 +261,76 @@
     "en": "menu",
     "audio": "/audio/im-cafe/words/speisekarte.mp3"
   },
+  "hier": {
+    "id": "hier",
+    "de": "hier",
+    "en": "here",
+    "audio": "/audio/im-cafe/words/hier.mp3"
+  },
+  "sind": {
+    "id": "sind",
+    "de": "sind",
+    "en": "are",
+    "audio": "/audio/im-cafe/words/sind.mp3"
+  },
+  "sago": {
+    "id": "sago",
+    "de": "Sago",
+    "en": "Sago (name)",
+    "audio": "/audio/im-cafe/words/sago.mp3"
+  },
+  "brezel": {
+    "id": "brezel",
+    "de": "Brezel",
+    "article": "die",
+    "en": "pretzel",
+    "audio": "/audio/im-cafe/words/brezel.mp3"
+  },
+  "eine": {
+    "id": "eine",
+    "de": "eine",
+    "en": "a / an",
+    "audio": "/audio/im-cafe/words/eine.mp3"
+  },
+  "croissant": {
+    "id": "croissant",
+    "de": "Croissant",
+    "article": "das",
+    "en": "croissant",
+    "audio": "/audio/im-cafe/words/croissant.mp3"
+  },
+  "ist": {
+    "id": "ist",
+    "de": "ist",
+    "en": "is",
+    "audio": "/audio/im-cafe/words/ist.mp3"
+  },
+  "das": {
+    "id": "das",
+    "de": "das",
+    "en": "the / that",
+    "audio": "/audio/im-cafe/words/das.mp3"
+  },
+  "schokoladenkuchen": {
+    "id": "schokoladenkuchen",
+    "de": "Schokoladenkuchen",
+    "article": "der",
+    "en": "chocolate cake",
+    "audio": "/audio/im-cafe/words/schokoladenkuchen.mp3"
+  },
+  "kein": {
+    "id": "kein",
+    "de": "kein",
+    "en": "no / not a",
+    "audio": "/audio/im-cafe/words/kein.mp3"
+  },
+  "moechte": {
+    "id": "moechte",
+    "de": "möchte",
+    "en": "would like (he / she / it)",
+    "note": "Third-person singular form, used here with Sago. Separate from möchtest (you, singular) and möchtet (you, plural).",
+    "audio": "/audio/im-cafe/words/moechte.mp3"
+  },
   "guten-tag": {
     "id": "guten-tag",
     "de": "Guten Tag",

@@ -68,13 +68,61 @@ export type SceneBonusPhrase = {
   english: string;
 };
 
-export type Scene = {
+export type SceneImageSize = {
+  width: number;
+  height: number;
+};
+
+export type SceneIntroLine = {
+  speaker: string;
+  germanLine: string;
+  englishHint: string;
+  audio?: string | null;
+};
+
+export type SceneReplayConfig = {
+  audioOnly?: boolean;
+  task?: string;
+};
+
+export type TapObjectsHint = {
+  effect?: "glow";
+  highlight?: string;
+};
+
+export type HotspotLabel = {
+  de: string;
+  en: string;
+};
+
+export type HotspotShape = "rect" | "ellipse";
+
+export type Hotspot = {
+  id: string;
+  label: HotspotLabel;
+  glossaryId?: string;
+  shape: HotspotShape;
+  /** Top-left of bounding box, percent of full image (0–100). */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  correct: boolean;
+  reactionImage?: string | null;
+  cutout?: string | null;
+  audio?: string | null;
+  /** Extra feedback copy after the item label (ordering tip, etc.). */
+  feedbackText?: string;
+  reply?: SceneFeedbackReply;
+};
+
+type SceneBase = {
   id: string;
   title: string;
   description: string;
   image: string;
+  imageSize?: SceneImageSize;
   correctImage?: string | null;
-  wrongImages: (string | null)[];
   focus?: SceneFocus;
   speaker: string;
   germanLine: string;
@@ -83,6 +131,13 @@ export type Scene = {
   answerSpeaker?: string;
   narratorAudio?: string | null;
   lineAudio?: string | null;
+  /** When set, this step is a child of another scene for menu/progress labeling. */
+  parentSceneId?: string;
+};
+
+export type ChoiceScene = SceneBase & {
+  type?: "choice";
+  wrongImages: (string | null)[];
   options: SceneOption[];
   correctIndex: number;
   feedback: SceneFeedback[];
@@ -92,6 +147,17 @@ export type Scene = {
   bonusPhrase?: SceneBonusPhrase;
 };
 
+export type TapObjectsScene = SceneBase & {
+  type: "tapObjects";
+  intro?: SceneIntroLine[];
+  replay?: SceneReplayConfig;
+  hint?: TapObjectsHint;
+  slideTarget?: SceneFocus;
+  hotspots: Hotspot[];
+};
+
+export type Scene = ChoiceScene | TapObjectsScene;
+
 export type StoryEndingLine = {
   speaker: string;
   germanLine: string;
@@ -99,11 +165,18 @@ export type StoryEndingLine = {
   audio?: string | null;
 };
 
+export type StoryVocabGroup = {
+  title: string;
+  words: string[];
+};
+
 export type StoryEnding = {
   image: string;
   description: string;
   lines: StoryEndingLine[];
   vocabulary?: string[];
+  /** Optional extra recap groups (e.g. cake-counter words). */
+  vocabularyGroups?: StoryVocabGroup[];
 };
 
 export type ShuffledOption = SceneOption & {
@@ -112,4 +185,12 @@ export type ShuffledOption = SceneOption & {
 
 export function isPlayableAudio(path: string | null | undefined): path is string {
   return Boolean(path && path !== "TODO");
+}
+
+export function isTapObjectsScene(scene: Scene): scene is TapObjectsScene {
+  return scene.type === "tapObjects";
+}
+
+export function isChoiceScene(scene: Scene): scene is ChoiceScene {
+  return !isTapObjectsScene(scene);
 }

@@ -44,6 +44,50 @@ export function StoryEnding({
   const [showHints, setShowHints] = useState(false);
   const muted = useSyncExternalStore(subscribeMute, getMuteSnapshot, getMuteServerSnapshot);
 
+  const renderVocabItem = (word: string) => {
+    const wordId = recapWordIds?.[word];
+    const entry = wordId && glossary ? glossary[wordId] : undefined;
+    const learned = Boolean(wordId && lookedUpWordIds?.has(wordId));
+    const english = entry?.en;
+    return (
+      <li key={word} className={styles.vocabItem}>
+        <div className={styles.vocabMain}>
+          <span lang="de" className={styles.vocabDe}>
+            {word}
+          </span>
+          {english ? (
+            <span lang="en" className={styles.vocabEn}>
+              {entry
+                ? formatGlossaryLabel(entry).split(" – ").slice(1).join(" – ")
+                : english}
+            </span>
+          ) : null}
+        </div>
+        <div className={styles.vocabMeta}>
+          {learned ? (
+            <span className={styles.learned} aria-label="Looked up or practiced">
+              ✓
+            </span>
+          ) : null}
+          {isPlayableAudio(entry?.audio) ? (
+            <button
+              type="button"
+              className={styles.vocabAudio}
+              aria-label={`Play ${word}`}
+              disabled={muted}
+              onClick={() => playVocabAudio(entry?.audio)}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              </svg>
+            </button>
+          ) : null}
+        </div>
+      </li>
+    );
+  };
+
   const playEnding = useCallback(() => {
     if (!audioController.isUnlocked()) {
       audioController.unlock();
@@ -158,50 +202,23 @@ export function StoryEnding({
             <section className={styles.vocab} aria-label="New words">
               <h2>New words</h2>
               <ul>
-                {ending.vocabulary.map((word) => {
-                  const wordId = recapWordIds?.[word];
-                  const entry = wordId && glossary ? glossary[wordId] : undefined;
-                  const learned = Boolean(wordId && lookedUpWordIds?.has(wordId));
-                  const english = entry?.en;
-                  return (
-                    <li key={word} className={styles.vocabItem}>
-                      <div className={styles.vocabMain}>
-                        <span lang="de" className={styles.vocabDe}>
-                          {word}
-                        </span>
-                        {english ? (
-                          <span lang="en" className={styles.vocabEn}>
-                            {entry ? formatGlossaryLabel(entry).split(" – ").slice(1).join(" – ") : english}
-                          </span>
-                        ) : null}
-                      </div>
-                      <div className={styles.vocabMeta}>
-                        {learned ? (
-                          <span className={styles.learned} aria-label="Looked up or practiced">
-                            ✓
-                          </span>
-                        ) : null}
-                        {isPlayableAudio(entry?.audio) ? (
-                          <button
-                            type="button"
-                            className={styles.vocabAudio}
-                            aria-label={`Play ${word}`}
-                            disabled={muted}
-                            onClick={() => playVocabAudio(entry?.audio)}
-                          >
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-                              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                            </svg>
-                          </button>
-                        ) : null}
-                      </div>
-                    </li>
-                  );
-                })}
+                {ending.vocabulary.map((word) => renderVocabItem(word))}
               </ul>
             </section>
           ) : null}
+
+          {ending.vocabularyGroups?.map((group) => (
+            <section
+              key={group.title}
+              className={styles.vocab}
+              aria-label={group.title}
+            >
+              <h2>{group.title}</h2>
+              <ul>
+                {group.words.map((word) => renderVocabItem(word))}
+              </ul>
+            </section>
+          ))}
 
           <div className={styles.buttons}>
             <button type="button" className={styles.playAgain} onClick={handlePlayAgain}>

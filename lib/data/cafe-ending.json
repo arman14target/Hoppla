@@ -26,5 +26,16 @@
     "einen Kaffee / Tee / Kuchen",
     "Ja, gern!",
     "Die Rechnung, bitte."
+  ],
+  "vocabularyGroups": [
+    {
+      "title": "From the cake counter",
+      "words": [
+        "die Brezel",
+        "das Croissant",
+        "der Schokoladenkuchen",
+        "Einen Apfelkuchen, bitte."
+      ]
+    }
   ]
 }

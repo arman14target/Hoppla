@@ -85,6 +85,14 @@ $chapter-color: #ad5e46;
   padding: 16px 0 20px;
 }
 
+.tapAnswers {
+  justify-content: flex-end;
+}
+
+.mobileTapTask {
+  display: none;
+}
+
 .task {
   font-size: 16px;
   font-weight: 900;
@@ -201,8 +209,24 @@ $chapter-color: #ad5e46;
     justify-content: flex-end;
   }
 
+  .tapAnswers {
+    height: 80px;
+    padding: 8px 12px 10px;
+    justify-content: center;
+  }
+
   .task {
     display: none;
+  }
+
+  .mobileTapTask {
+    display: block;
+    margin: 0;
+    color: $muted;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.25;
+    text-align: center;
   }
 
   .tapToStart {
@@ -216,6 +240,11 @@ $chapter-color: #ad5e46;
   .answers {
     height: 122px;
     padding: 4px 8px 6px;
+  }
+
+  .tapAnswers {
+    height: 72px;
+    padding: 6px 10px 8px;
   }
 
   .sceneColumn {

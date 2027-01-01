@@ -1,4 +1,8 @@
 import type { Scene, StoryEnding } from "@/lib/types";
+import {
+  getHeartCountFromScenes,
+  getMainSceneCount,
+} from "@/lib/story-progress";
 import { cafeScenes } from "./cafe-story";
 import cafeEndingData from "./cafe-ending.json";
 
@@ -51,9 +55,9 @@ export function getStoryBySlug(slug: string): StoryMeta | undefined {
 }
 
 export function getSceneCount(story: StoryMeta): number {
-  return story.scenes.length;
+  return getMainSceneCount(story.scenes);
 }
 
 export function getHeartCount(story: StoryMeta): number {
-  return story.scenes.length * 2;
+  return getHeartCountFromScenes(story.scenes);
 }
