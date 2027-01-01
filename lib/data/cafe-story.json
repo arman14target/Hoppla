@@ -227,8 +227,8 @@
         "y": 50
       },
       "speaker": "Sagi",
-      "germanLine": "Sago, ist ein Tisch für zwei am Fenster frei?",
-      "englishHint": "Sago, is there a free table for two by the window?",
+      "germanLine": "Sago, ist der Tisch am Fenster frei?",
+      "englishHint": "Sago, is the table by the window free?",
       "lineAudio": null,
       "narratorAudio": null,
       "task": "Tap the table Sagi wants.",
@@ -257,7 +257,7 @@
           "correct": true,
           "reactionImage": null,
           "audio": null,
-          "feedbackText": "frei means free; das Fenster means window",
+          "feedbackText": "frei means free; am Fenster means by the window; das Fenster means window",
           "reply": {
             "speaker": "Waiter",
             "germanLine": "Ja! Der Tisch am Fenster ist frei. Bitte schön!",
