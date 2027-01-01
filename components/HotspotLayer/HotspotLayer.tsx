@@ -1,6 +1,9 @@
 "use client";
 
-import type { Hotspot } from "@/lib/types";
+import type { CSSProperties } from "react";
+import Image from "next/image";
+import type { Hotspot, SceneFocus } from "@/lib/types";
+import { withBasePath } from "@/lib/public-asset";
 import styles from "./HotspotLayer.module.scss";
 
 export type HotspotLayerProps = {
@@ -12,6 +15,12 @@ export type HotspotLayerProps = {
   pulse?: boolean;
   reducedMotion?: boolean;
   onSelect: (hotspotId: string) => void;
+  /** Optional sliding cut-out after a correct tap. */
+  slidingCutout?: {
+    src: string;
+    from: Hotspot;
+    to: SceneFocus;
+  } | null;
 };
 
 function positionLabel(index: number): string {
@@ -49,58 +58,86 @@ export function HotspotLayer({
   pulse = false,
   reducedMotion = false,
   onSelect,
+  slidingCutout = null,
 }: HotspotLayerProps) {
-  if (!showHotspots) return null;
-
   const disabledSet = toDisabledSet(disabledIds);
 
   return (
     <div className={styles.layer} role="group" aria-label="Choose an item">
-      {hotspots.map((hotspot, index) => {
-        const isDisabled = Boolean(disabled) || disabledSet.has(hotspot.id);
-        const isGlow = glowId === hotspot.id;
-        const isEllipse = hotspot.shape === "ellipse";
-        const minHit = Math.max(hotspot.w, (44 / 720) * 100);
-        const minHitH = Math.max(hotspot.h, (44 / 1280) * 100);
-        const expandW = Math.max(0, minHit - hotspot.w);
-        const expandH = Math.max(0, minHitH - hotspot.h);
-        const left = hotspot.x - expandW / 2;
-        const top = hotspot.y - expandH / 2;
-        const width = hotspot.w + expandW;
-        const height = hotspot.h + expandH;
+      {showHotspots
+        ? hotspots.map((hotspot, index) => {
+            const isDisabled = Boolean(disabled) || disabledSet.has(hotspot.id);
+            const isGlow = glowId === hotspot.id;
+            const isEllipse = hotspot.shape === "ellipse";
+            const minHit = Math.max(hotspot.w, (44 / 720) * 100);
+            const minHitH = Math.max(hotspot.h, (44 / 1280) * 100);
+            const expandW = Math.max(0, minHit - hotspot.w);
+            const expandH = Math.max(0, minHitH - hotspot.h);
+            const left = hotspot.x - expandW / 2;
+            const top = hotspot.y - expandH / 2;
+            const width = hotspot.w + expandW;
+            const height = hotspot.h + expandH;
 
-        const className = [
-          styles.hotspot,
-          isEllipse ? styles.ellipse : styles.rect,
-          isGlow ? styles.glow : "",
-          disabledSet.has(hotspot.id) ? styles.tried : "",
-          pulse && !reducedMotion ? styles.pulse : "",
-          reducedMotion ? styles.reduced : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
+            const className = [
+              styles.hotspot,
+              isEllipse ? styles.ellipse : styles.rect,
+              isGlow ? styles.glow : "",
+              disabledSet.has(hotspot.id) ? styles.tried : "",
+              pulse && !reducedMotion ? styles.pulse : "",
+              reducedMotion ? styles.reduced : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
 
-        return (
-          <button
-            key={hotspot.id}
-            type="button"
-            className={className}
-            style={{
-              left: `${left}%`,
-              top: `${top}%`,
-              width: `${width}%`,
-              height: `${height}%`,
-            }}
-            disabled={isDisabled}
-            tabIndex={isDisabled ? -1 : 0}
-            aria-label={`${hotspot.label.de}, ${positionLabel(index)}`}
-            onClick={() => {
-              if (isDisabled) return;
-              onSelect(hotspot.id);
-            }}
+            return (
+              <button
+                key={hotspot.id}
+                type="button"
+                className={className}
+                style={{
+                  left: `${left}%`,
+                  top: `${top}%`,
+                  width: `${width}%`,
+                  height: `${height}%`,
+                }}
+                disabled={isDisabled}
+                tabIndex={isDisabled ? -1 : 0}
+                aria-label={`${hotspot.label.de}, ${positionLabel(index)}`}
+                onClick={() => {
+                  if (isDisabled) return;
+                  onSelect(hotspot.id);
+                }}
+              />
+            );
+          })
+        : null}
+
+      {slidingCutout ? (
+        <div
+          key={`${slidingCutout.src}-${slidingCutout.to.x}-${slidingCutout.to.y}`}
+          className={`${styles.cutout} ${reducedMotion ? styles.cutoutInstant : styles.cutoutSlide}`}
+          style={
+            {
+              "--cutout-from-x": `${slidingCutout.from.x + slidingCutout.from.w / 2}%`,
+              "--cutout-from-y": `${slidingCutout.from.y + slidingCutout.from.h / 2}%`,
+              "--cutout-to-x": `${slidingCutout.to.x}%`,
+              "--cutout-to-y": `${slidingCutout.to.y}%`,
+              width: `${slidingCutout.from.w}%`,
+              height: `${slidingCutout.from.h}%`,
+            } as CSSProperties
+          }
+          aria-hidden="true"
+        >
+          <Image
+            src={withBasePath(slidingCutout.src)}
+            alt=""
+            fill
+            sizes="120px"
+            className={styles.cutoutImage}
+            unoptimized
           />
-        );
-      })}
+        </div>
+      ) : null}
     </div>
   );
 }

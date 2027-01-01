@@ -58,7 +58,7 @@ export const imCafeMechanics = {
     "die Brezel": "brezel",
     "das Croissant": "croissant",
     "der Schokoladenkuchen": "schokoladenkuchen",
-    "Einen … bitte.": "einen-bitte",
+    "Einen Apfelkuchen, bitte.": "apfelkuchen",
   } as Record<string, string>,
 } as const;
 

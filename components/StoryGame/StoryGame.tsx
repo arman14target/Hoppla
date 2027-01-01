@@ -185,7 +185,8 @@ function sceneWrongImages(scene: Scene): (string | null)[] {
 }
 
 function hotspotLabelText(hotspot: Hotspot): string {
-  return `${hotspot.label.de} – ${hotspot.label.en}`;
+  const base = `${hotspot.label.de} – ${hotspot.label.en}`;
+  return hotspot.feedbackText ? `${base}; ${hotspot.feedbackText}` : base;
 }
 
 export function StoryGame({
@@ -231,6 +232,7 @@ export function StoryGame({
   const [gameState, setGameState] = useState<GameState>("playing");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [selectedHotspotId, setSelectedHotspotId] = useState<string | null>(null);
+  const [cutoutSlideDone, setCutoutSlideDone] = useState(true);
   const [disabledHotspotIds, setDisabledHotspotIds] = useState<Record<string, string[]>>({});
   const [hotspotPulseDone, setHotspotPulseDone] = useState<Record<string, true>>({});
   const [textRevealedByScene, setTextRevealedByScene] = useState<Record<string, true>>({});
@@ -380,6 +382,9 @@ export function StoryGame({
   const currentImage = useMemo(() => {
     if (tapScene) {
       if (gameState === "correct") {
+        const hasCutout =
+          Boolean(selectedHotspot?.cutout) && !reducedMotion && !cutoutSlideDone;
+        if (hasCutout) return tapScene.image;
         return (
           selectedHotspot?.reactionImage ||
           tapScene.correctImage ||
@@ -411,6 +416,8 @@ export function StoryGame({
     selectedHotspot,
     selectedIndex,
     shuffledOptions,
+    reducedMotion,
+    cutoutSlideDone,
   ]);
 
   const removedOptionIds = useMemo(() => {
@@ -521,7 +528,12 @@ export function StoryGame({
       }
 
       if (hotspot.correct) {
+        const shouldSlide = Boolean(hotspot.cutout) && !reducedMotion;
+        setCutoutSlideDone(!shouldSlide);
         setGameState("correct");
+        if (shouldSlide) {
+          window.setTimeout(() => setCutoutSlideDone(true), 680);
+        }
       } else {
         setDisabledHotspotIds((prev) => {
           const existing = prev[tapScene.id] ?? [];
@@ -622,6 +634,7 @@ export function StoryGame({
         setGameState("playing");
         setSelectedIndex(null);
         setSelectedHotspotId(null);
+        setCutoutSlideDone(true);
         setShowHint(false);
         setIsLocked(false);
         setIsTransitioning(false);
@@ -646,6 +659,7 @@ export function StoryGame({
     setGameState("playing");
     setSelectedIndex(null);
     setSelectedHotspotId(null);
+    setCutoutSlideDone(true);
     setIsLocked(false);
   }, []);
 
@@ -823,6 +837,20 @@ export function StoryGame({
   const showHotspots = Boolean(tapScene) && gameState === "playing";
   const pulseHotspots =
     Boolean(tapScene) && !hotspotPulseDone[scene.id] && gameState === "playing";
+  const slidingCutout =
+    tapScene &&
+    gameState === "correct" &&
+    selectedHotspot?.cutout &&
+    !cutoutSlideDone &&
+    !reducedMotion &&
+    tapScene.slideTarget
+      ? {
+          src: selectedHotspot.cutout,
+          from: selectedHotspot,
+          to: tapScene.slideTarget,
+        }
+      : null;
+  const showTapOverlay = showHotspots || Boolean(slidingCutout);
 
   return (
     <div className={`${styles.container} ${styles.locked}`} data-story-locked>
@@ -836,7 +864,7 @@ export function StoryGame({
             altText={scene.description}
             overlayAltText={overlayAltText}
             isWrong={gameState === "wrong"}
-            isCorrect={gameState === "correct"}
+            isCorrect={gameState === "correct" && cutoutSlideDone}
             reducedMotion={reducedMotion}
             allWrongImages={sceneWrongImages(scene)}
             correctImage={scene.correctImage}
@@ -845,7 +873,7 @@ export function StoryGame({
             focusX={focusX}
             focusY={focusY}
             imageSize={scene.imageSize ?? { width: 720, height: 1280 }}
-            showOverlayContent={showHotspots}
+            showOverlayContent={showTapOverlay}
             overlayContent={
               tapScene ? (
                 <HotspotLayer
@@ -857,6 +885,7 @@ export function StoryGame({
                   pulse={pulseHotspots}
                   reducedMotion={reducedMotion}
                   onSelect={handleHotspotSelect}
+                  slidingCutout={slidingCutout}
                 />
               ) : null
             }

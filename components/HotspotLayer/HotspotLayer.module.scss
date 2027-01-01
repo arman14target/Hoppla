@@ -89,6 +89,39 @@ $outline: rgba(255, 253, 247, 0.55);
   }
 }
 
+.cutout {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  left: var(--cutout-to-x);
+  top: var(--cutout-to-y);
+  transform: translate(-50%, -50%);
+}
+
+.cutoutSlide {
+  animation: cutoutSlide 0.65s ease forwards;
+}
+
+.cutoutInstant {
+  left: var(--cutout-to-x);
+  top: var(--cutout-to-y);
+}
+
+.cutoutImage {
+  object-fit: contain;
+}
+
+@keyframes cutoutSlide {
+  from {
+    left: var(--cutout-from-x);
+    top: var(--cutout-from-y);
+  }
+  to {
+    left: var(--cutout-to-x);
+    top: var(--cutout-to-y);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulse {
     animation: none;

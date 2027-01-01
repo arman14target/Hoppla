@@ -554,8 +554,8 @@
       },
       "correctImage": "/scenes/im-cafe/s5b-correct.png",
       "slideTarget": {
-        "x": 50,
-        "y": 78
+        "x": 47.8,
+        "y": 59.4
       },
       "hotspots": [
         {
@@ -566,18 +566,19 @@
           },
           "glossaryId": "apfelkuchen",
           "shape": "rect",
-          "x": 11,
-          "y": 32,
-          "w": 40,
-          "h": 14,
+          "x": 10.3,
+          "y": 30.0,
+          "w": 39.4,
+          "h": 11.9,
           "correct": true,
           "reactionImage": "/scenes/im-cafe/s5b-correct.png",
           "cutout": "/scenes/im-cafe/s5b-item-apfelkuchen.webp",
           "audio": "/audio/im-cafe/s5b-reply-apfelkuchen.mp3",
+          "feedbackText": "Sago ordered \"Einen Apfelkuchen, bitte.\" (An apple cake, please.)",
           "reply": {
             "speaker": "Waiter",
-            "germanLine": "Ein Apfelkuchen. Bitte schön!",
-            "englishHint": "An apple cake. Here you go!",
+            "germanLine": "Ja! Du möchtest einen Apfelkuchen. Bitte schön!",
+            "englishHint": "Yes! You'd like an apple cake. Here you go!",
             "showOnScreen": true
           }
         },
@@ -588,18 +589,19 @@
             "en": "pretzel"
           },
           "glossaryId": "brezel",
-          "shape": "ellipse",
-          "x": 53,
-          "y": 31,
-          "w": 37,
-          "h": 14,
+          "shape": "rect",
+          "x": 53.6,
+          "y": 30.5,
+          "w": 37.5,
+          "h": 11.4,
           "correct": false,
           "reactionImage": "/scenes/im-cafe/s5b-wrong-brezel.png",
           "audio": "/audio/im-cafe/s5b-reply-brezel.mp3",
+          "feedbackText": "to order one, say \"Eine Brezel, bitte.\" (A pretzel, please.)",
           "reply": {
             "speaker": "Waiter",
-            "germanLine": "Eine Brezel? Bitte schön!",
-            "englishHint": "A pretzel? Here you go!",
+            "germanLine": "Eine Brezel? Das ist kein Kuchen!",
+            "englishHint": "A pretzel? That's not a cake!",
             "showOnScreen": true
           }
         },
@@ -610,18 +612,19 @@
             "en": "croissant"
           },
           "glossaryId": "croissant",
-          "shape": "ellipse",
-          "x": 10,
-          "y": 50,
-          "w": 40,
-          "h": 14,
+          "shape": "rect",
+          "x": 8.3,
+          "y": 44.4,
+          "w": 42.2,
+          "h": 13.3,
           "correct": false,
           "reactionImage": "/scenes/im-cafe/s5b-wrong-croissant.png",
           "audio": "/audio/im-cafe/s5b-reply-croissant.mp3",
+          "feedbackText": "to order one, say \"Ein Croissant, bitte.\" (A croissant, please.)",
           "reply": {
             "speaker": "Waiter",
-            "germanLine": "Ein Croissant? Bitte schön!",
-            "englishHint": "A croissant? Here you go!",
+            "germanLine": "Ein Croissant? Das ist auch kein Kuchen!",
+            "englishHint": "A croissant? That's not a cake either!",
             "showOnScreen": true
           }
         },
@@ -633,17 +636,18 @@
           },
           "glossaryId": "schokoladenkuchen",
           "shape": "rect",
-          "x": 53,
-          "y": 50,
-          "w": 38,
-          "h": 14,
+          "x": 53.1,
+          "y": 43.6,
+          "w": 40.0,
+          "h": 14.2,
           "correct": false,
           "reactionImage": "/scenes/im-cafe/s5b-wrong-schokoladenkuchen.png",
           "audio": "/audio/im-cafe/s5b-reply-schokoladenkuchen.mp3",
+          "feedbackText": "to order one, say \"Einen Schokoladenkuchen, bitte.\" (A chocolate cake, please.)",
           "reply": {
             "speaker": "Waiter",
-            "germanLine": "Ein Schokoladenkuchen? Bitte schön!",
-            "englishHint": "A chocolate cake? Here you go!",
+            "germanLine": "Schokoladenkuchen? Nein, Sago möchte Apfelkuchen!",
+            "englishHint": "Chocolate cake? No, Sago wants apple cake!",
             "showOnScreen": true
           }
         }

@@ -111,6 +111,8 @@ export type Hotspot = {
   reactionImage?: string | null;
   cutout?: string | null;
   audio?: string | null;
+  /** Extra feedback copy after the item label (ordering tip, etc.). */
+  feedbackText?: string;
   reply?: SceneFeedbackReply;
 };
 
