@@ -4,13 +4,25 @@
  * Components read asset paths from here — no hard-coded URLs in UI.
  */
 
+import { versionedAsset } from "@/lib/asset-versions";
+
 export const IM_CAFE_STORY_ID = "im-cafe";
+
+/** Word ids Voice Studio may re-record later; keep paths + cache-bust hashes. */
+export const pendingWordRerecords = [
+  "12",
+  "zehn",
+  "ihr",
+  "sagi",
+  "muede",
+  "euro",
+] as const;
 
 export const imCafeMechanics = {
   storageKey: "hoppla:warmup-seen:im-cafe",
   assets: {
     sagiHintIcon: "/ui/sagi-hint.webp",
-    sagiPsst: "/audio/ui/sagi-psst.mp3",
+    sagiPsst: versionedAsset("/audio/ui/sagi-psst.mp3"),
     wordAudioDir: "/audio/im-cafe/words",
     wordImageDir: "/scenes/im-cafe/words",
     matchCorrect: "/audio/ui/match-correct.mp3",
@@ -32,7 +44,7 @@ export const imCafeMechanics = {
 } as const;
 
 export function wordAudioPath(wordId: string): string {
-  return `${imCafeMechanics.assets.wordAudioDir}/${wordId}.mp3`;
+  return versionedAsset(`${imCafeMechanics.assets.wordAudioDir}/${wordId}.mp3`);
 }
 
 export function wordImagePath(wordId: string): string {

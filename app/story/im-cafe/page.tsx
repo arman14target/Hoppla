@@ -6,6 +6,7 @@ import cafeEndingData from "@/lib/data/cafe-ending.json";
 import glossaryData from "@/lib/data/im-cafe/glossary.json";
 import { versionedAsset } from "@/lib/asset-versions";
 import { normalizeGlossary } from "@/lib/glossary/load-glossary";
+import type { Glossary } from "@/lib/glossary/types";
 
 export const metadata = {
   title: "Im Café – Hoppla German Stories",
@@ -47,10 +48,22 @@ function applyEndingVersions(ending: StoryEnding): StoryEnding {
   };
 }
 
+function applyGlossaryVersions(glossary: Glossary): Glossary {
+  const next: Glossary = {};
+  for (const [id, entry] of Object.entries(glossary)) {
+    next[id] = {
+      ...entry,
+      audio: entry.audio ? versionedAsset(entry.audio) : entry.audio,
+      image: entry.image ? versionedAsset(entry.image) : entry.image,
+    };
+  }
+  return next;
+}
+
 export default function ImCafePage() {
   const scenes = applyAssetVersions(cafeStory.scenes);
   const ending = applyEndingVersions(cafeEndingData as StoryEnding);
-  const glossary = normalizeGlossary(glossaryData);
+  const glossary = applyGlossaryVersions(normalizeGlossary(glossaryData));
   const warmup: StoryWarmup | undefined = cafeStory.warmup;
 
   return (
