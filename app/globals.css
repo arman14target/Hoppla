@@ -42,7 +42,9 @@ body {
   }
 
   [data-app-shell]:has([data-story-locked]) {
+    height: 100vh;
     height: 100dvh;
+    max-height: 100svh;
     overflow: hidden;
   }
 }

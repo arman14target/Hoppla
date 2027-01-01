@@ -65,7 +65,7 @@ function WordCardImage({ entry, label }: { entry: GlossaryEntry; label: string }
       src={withBasePath(entry.image)}
       alt={label}
       fill
-      sizes="(max-width: 600px) 42vw, 180px"
+      sizes="(max-width: 600px) 36vw, 180px"
       className={styles.image}
       onError={() => setFailed(true)}
       unoptimized
