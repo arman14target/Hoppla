@@ -30,6 +30,11 @@ function StoryLoader() {
   );
 }
 
+function versionOptionalAudio(path: string | null | undefined): string | null | undefined {
+  if (path == null) return path;
+  return versionedAsset(path);
+}
+
 function applyAssetVersions(scenes: Scene[]): Scene[] {
   return scenes.map((scene) => ({
     ...scene,
@@ -38,6 +43,16 @@ function applyAssetVersions(scenes: Scene[]): Scene[] {
     wrongImages: scene.wrongImages.map((img) =>
       img ? versionedAsset(img) : null
     ),
+    narratorAudio: versionOptionalAudio(scene.narratorAudio),
+    lineAudio: versionOptionalAudio(scene.lineAudio),
+    options: scene.options.map((option) => ({
+      ...option,
+      audio: versionOptionalAudio(option.audio),
+    })),
+    feedback: scene.feedback.map((item) => ({
+      ...item,
+      audio: versionOptionalAudio(item.audio),
+    })),
   }));
 }
 
@@ -45,6 +60,10 @@ function applyEndingVersions(ending: StoryEnding): StoryEnding {
   return {
     ...ending,
     image: versionedAsset(ending.image),
+    lines: ending.lines.map((line) => ({
+      ...line,
+      audio: versionOptionalAudio(line.audio),
+    })),
   };
 }
 

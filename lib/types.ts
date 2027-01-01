@@ -63,6 +63,11 @@ export type CafeStoryData = {
   scenes: Scene[];
 };
 
+export type SceneBonusPhrase = {
+  german: string;
+  english: string;
+};
+
 export type Scene = {
   id: string;
   title: string;
@@ -83,6 +88,8 @@ export type Scene = {
   feedback: SceneFeedback[];
   /** Optional Sagi hint; missing → any two wrong answers, no highlight. */
   hint?: SceneHint;
+  /** Optional polite phrase shown after a correct answer (no audio). */
+  bonusPhrase?: SceneBonusPhrase;
 };
 
 export type StoryEndingLine = {

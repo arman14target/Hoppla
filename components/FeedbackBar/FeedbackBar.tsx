@@ -1,6 +1,6 @@
 "use client";
 
-import type { SceneFeedback } from "@/lib/types";
+import type { SceneBonusPhrase, SceneFeedback } from "@/lib/types";
 import type { Glossary } from "@/lib/glossary/types";
 import { TappableText } from "@/components/TappableText";
 import styles from "./FeedbackBar.module.scss";
@@ -18,6 +18,7 @@ type FeedbackBarProps = {
   glossary?: Glossary | null;
   muted?: boolean;
   onWordLookedUp?: (wordId: string) => void;
+  bonusPhrase?: SceneBonusPhrase | null;
 };
 
 export function FeedbackBar({
@@ -31,6 +32,7 @@ export function FeedbackBar({
   glossary = null,
   muted,
   onWordLookedUp,
+  bonusPhrase,
 }: FeedbackBarProps) {
   if (gameState === "playing") {
     return (
@@ -63,6 +65,15 @@ export function FeedbackBar({
           <div>
             <h2>Correct!</h2>
             {feedback?.text ? <p>{feedback.text}</p> : null}
+            {bonusPhrase ? (
+              <p className={styles.bonusPhrase}>
+                <span className={styles.bonusLabel}>Bonus phrase</span>
+                <span lang="de">{bonusPhrase.german}</span>
+                {bonusPhrase.english ? (
+                  <span className={styles.bonusEnglish}> — {bonusPhrase.english}</span>
+                ) : null}
+              </p>
+            ) : null}
             {reply ? (
               <p className={styles.reply}>
                 <strong>{reply.speaker}:</strong>{" "}
