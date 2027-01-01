@@ -18,6 +18,10 @@ $coral: #e07a5f;
     $cream;
   font-family: var(--font-nunito), sans-serif;
   padding: 12px 20px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .header {
@@ -94,19 +98,23 @@ $coral: #e07a5f;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  min-height: 0;
+  flex: 0 1 auto;
 }
 
 .art {
   position: relative;
   width: min(220px, 58vw);
+  max-height: min(42vh, 42svh, 220px);
   aspect-ratio: 1;
   border-radius: 18px;
   overflow: hidden;
   background: #f3e4d2;
+  flex: none;
 }
 
 .image {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .imageFallback {
@@ -172,6 +180,7 @@ $coral: #e07a5f;
 .dots {
   display: flex;
   gap: 8px;
+  flex: none;
 }
 
 .dot {
@@ -196,6 +205,7 @@ $coral: #e07a5f;
   padding: 12px 22px;
   box-shadow: 0 4px 0 $teal-dark;
   cursor: pointer;
+  flex: none;
 
   &:active {
     transform: translateY(2px);
@@ -214,14 +224,19 @@ $coral: #e07a5f;
   font-weight: 800;
   color: $muted;
   text-align: center;
+  flex: none;
 }
 
 .matchGrid {
   width: min(560px, 100%);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 12px;
   min-height: 0;
+  flex: 1 1 0;
+  align-items: stretch;
+  align-self: stretch;
 }
 
 .wordList,
@@ -233,6 +248,13 @@ $coral: #e07a5f;
   flex-direction: column;
   gap: 8px;
   min-height: 0;
+  height: 100%;
+
+  > li {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+  }
 }
 
 .wordBtn,
@@ -246,17 +268,26 @@ $coral: #e07a5f;
 }
 
 .wordBtn {
-  min-height: 48px;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 44px;
+  height: 100%;
   padding: 10px 12px;
   text-align: left;
   font-size: 16px;
   font-weight: 900;
   color: $ink;
+  display: flex;
+  align-items: center;
 }
 
 .pictureBtn {
   position: relative;
-  aspect-ratio: 1.35;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 44px;
+  height: 100%;
+  max-height: min(18vh, 18svh, 120px);
   overflow: hidden;
   padding: 0;
 }
@@ -300,63 +331,118 @@ $coral: #e07a5f;
   font-size: 14px;
   font-weight: 800;
   color: $muted;
+  flex: none;
 }
 
 @media (max-width: 600px) {
   .warmup {
     height: 100%;
-    max-height: 100dvh;
-    overflow: hidden;
-    padding: 8px 12px 12px;
+    max-height: 100%;
+    padding: 6px 12px max(10px, env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   .title {
-    font-size: 22px;
+    font-size: 20px;
+  }
+
+  .kicker {
+    font-size: 11px;
+  }
+
+  .header {
+    gap: 8px;
+  }
+
+  .skip {
+    padding: 6px 8px;
+  }
+
+  .cards,
+  .match {
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    overflow: visible;
   }
 
   .card {
-    padding: 10px;
+    padding: 8px;
     box-shadow: 0 6px 0 rgba(232, 209, 185, 0.85);
+    gap: 4px;
+    border-radius: 18px;
   }
 
   .art {
-    width: min(150px, 42vw);
+    width: min(132px, 36vw, 28svh);
+    max-height: min(28svh, 28dvh, 132px);
   }
 
   .german {
-    font-size: 22px;
+    font-size: 20px;
+    margin-top: 2px;
   }
 
   .english {
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .speaker {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .matchPrompt {
+    font-size: 13px;
   }
 
   .matchGrid {
     gap: 8px;
+    width: 100%;
+  }
+
+  .wordList,
+  .pictureList {
+    gap: 6px;
   }
 
   .wordBtn {
     min-height: 40px;
     font-size: 13px;
-    padding: 8px 10px;
+    padding: 6px 10px;
   }
 
   .pictureBtn {
-    aspect-ratio: 1.2;
+    min-height: 44px;
+    max-height: none;
+    border-radius: 12px;
+  }
+
+  .wordList,
+  .pictureList {
+    > li {
+      min-height: 44px;
+    }
   }
 
   .primary {
     font-size: 15px;
     padding: 10px 18px;
   }
+
+  .matchProgress {
+    font-size: 13px;
+  }
 }
 
-@media (max-width: 600px) and (max-height: 600px) {
+@media (max-width: 600px) and (max-height: 700px) {
   .art {
-    width: min(120px, 34vw);
+    width: min(112px, 30vw, 22svh);
+    max-height: min(22svh, 22dvh, 112px);
   }
 
-  .german {
+  .title {
     font-size: 18px;
   }
 
@@ -365,8 +451,75 @@ $coral: #e07a5f;
     gap: 8px;
   }
 
-  .wordBtn {
-    min-height: 34px;
+  .matchPrompt {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 600px) {
+  .warmup {
+    padding-top: 4px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .kicker {
+    font-size: 10px;
+  }
+
+  .art {
+    width: min(96px, 26vw, 18svh);
+    max-height: min(18svh, 18dvh, 96px);
+  }
+
+  .german {
+    font-size: 16px;
+  }
+
+  .english {
+    font-size: 12px;
+  }
+
+  .speaker {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .cards,
+  .match {
+    gap: 6px;
+  }
+
+  .wordBtn {
+    min-height: 36px;
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .pictureBtn {
+    min-height: 40px;
+  }
+
+  .primary {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: landscape) {
+  .cards,
+  .match {
+    justify-content: flex-start;
+  }
+
+  .art {
+    width: min(88px, 18vw, 40svh);
+    max-height: min(40svh, 88px);
+  }
+
+  .matchGrid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
 }
