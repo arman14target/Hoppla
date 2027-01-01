@@ -8,11 +8,11 @@ export const assetVersions: Record<string, string> = {
   "/scenes/im-cafe/s1-correct.png": "abc3ba26",
   "/scenes/im-cafe/s2-main.png": "c0cfd485",
   "/scenes/im-cafe/s2-correct.png": "55ac7ffc",
-  // Wrong-answer images still pending Designer swap (same paths; keep fallbacks).
-  "/scenes/im-cafe/s3-wrong-bahnhof.png": "0db8018a",
-  "/scenes/im-cafe/s3-wrong-tschuess.png": "6342d6ac",
-  "/scenes/im-cafe/s5-wrong-kalt.png": "4d4ff741",
-  "/scenes/im-cafe/s6-wrong-wie-heisst-du.png": "4db80878",
+  // Designer wrong-answer images for café v3 dialogue.
+  "/scenes/im-cafe/s3-wrong-bahnhof.png": "375e8d5a",
+  "/scenes/im-cafe/s3-wrong-tschuess.png": "c9b91456",
+  "/scenes/im-cafe/s5-wrong-kalt.png": "6f75aa0d",
+  "/scenes/im-cafe/s6-wrong-wie-heisst-du.png": "a407fb7c",
   // Re-recorded café v3 clips (cafe-s3-s6 voices handoff).
   "/audio/im-cafe/s3-opt1.mp3": "dbe2c4de",
   "/audio/im-cafe/s3-opt3.mp3": "badec25d",
