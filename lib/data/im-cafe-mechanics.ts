@@ -21,7 +21,7 @@ export const pendingWordRerecords = [
 export const imCafeMechanics = {
   storageKey: "hoppla:warmup-seen:im-cafe",
   assets: {
-    sagiHintIcon: "/ui/sagi-hint.webp",
+    sagiHintIcon: versionedAsset("/ui/sagi-hint.webp"),
     sagiPsst: versionedAsset("/audio/ui/sagi-psst.mp3"),
     wordAudioDir: "/audio/im-cafe/words",
     wordImageDir: "/scenes/im-cafe/words",

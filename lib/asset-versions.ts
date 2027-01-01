@@ -8,11 +8,16 @@ export const assetVersions: Record<string, string> = {
   "/scenes/im-cafe/s1-correct.png": "abc3ba26",
   "/scenes/im-cafe/s2-main.png": "c0cfd485",
   "/scenes/im-cafe/s2-correct.png": "55ac7ffc",
-  // Designer wrong-answer images for café v3 dialogue.
-  "/scenes/im-cafe/s3-wrong-bahnhof.png": "375e8d5a",
-  "/scenes/im-cafe/s3-wrong-tschuess.png": "c9b91456",
-  "/scenes/im-cafe/s5-wrong-kalt.png": "6f75aa0d",
-  "/scenes/im-cafe/s6-wrong-wie-heisst-du.png": "a407fb7c",
+  // Designer art fixes (eye corrections + scene 5 waiter walk-away).
+  "/scenes/im-cafe/s3-correct.png": "1ce10d0a",
+  "/scenes/im-cafe/s4-correct.png": "ee7ecfa4",
+  "/scenes/im-cafe/s5-correct.png": "95b11211",
+  "/scenes/im-cafe/s3-wrong-bahnhof.png": "c3418829",
+  "/scenes/im-cafe/s3-wrong-tschuess.png": "d0df9fec",
+  "/scenes/im-cafe/s5-wrong-kalt.png": "8701f00e",
+  "/scenes/im-cafe/s6-wrong-wie-heisst-du.png": "220bb1fa",
+  "/scenes/im-cafe/words/hallo.webp": "cf0220fe",
+  "/ui/sagi-hint.webp": "184d0ad1",
   // Re-recorded café v3 clips (cafe-s3-s6 voices handoff).
   "/audio/im-cafe/s3-opt1.mp3": "dbe2c4de",
   "/audio/im-cafe/s3-opt3.mp3": "badec25d",
