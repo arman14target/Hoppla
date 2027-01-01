@@ -14,7 +14,7 @@ export const assetVersions: Record<string, string> = {
   "/scenes/im-cafe/s5-correct.png": "95b11211",
   "/scenes/im-cafe/s3-wrong-bahnhof.png": "c3418829",
   "/scenes/im-cafe/s3-wrong-tschuess.png": "d0df9fec",
-  "/scenes/im-cafe/s5-wrong-kalt.png": "8701f00e",
+  "/scenes/im-cafe/s5-wrong-kalt.png": "06f35eee",
   "/scenes/im-cafe/s6-wrong-wie-heisst-du.png": "220bb1fa",
   "/scenes/im-cafe/words/hallo.webp": "cf0220fe",
   "/ui/sagi-hint.webp": "184d0ad1",
