@@ -29,21 +29,22 @@ export function AnswerOptions({
         const isSelected = selectedIndex === displayIndex;
         const showCorrect = gameState === "correct" && isSelected;
         const showWrong = gameState === "wrong" && isSelected;
-
-        let optionClass = styles.option;
-        if (showCorrect) optionClass += ` ${styles.correct}`;
-        if (showWrong) optionClass += ` ${styles.wrong}`;
-
-        const isDisabled = gameState !== "playing";
+        const isLocked = gameState !== "playing";
         const canPreview = Boolean(onPreview && isPlayableAudio(option.audio));
 
+        let cardClass = styles.card;
+        if (showCorrect) cardClass += ` ${styles.correct}`;
+        if (showWrong) cardClass += ` ${styles.wrong}`;
+        if (isLocked) cardClass += ` ${styles.locked}`;
+        if (canPreview) cardClass += ` ${styles.withPreview}`;
+
         return (
-          <div key={option.id} className={styles.row}>
+          <div key={option.id} className={cardClass}>
             <button
               type="button"
-              className={optionClass}
+              className={styles.option}
               onClick={() => onSelect(displayIndex)}
-              disabled={isDisabled}
+              disabled={isLocked}
               aria-pressed={isSelected}
               lang="de"
             >
@@ -62,23 +63,26 @@ export function AnswerOptions({
               </span>
               <span className={styles.text}>{option.text}</span>
             </button>
-            {canPreview && (
+            {canPreview ? (
               <button
                 type="button"
                 className={styles.preview}
-                aria-label={`Listen to: ${option.text}`}
-                disabled={isDisabled || muted}
+                aria-label={`Play audio: ${option.text}`}
+                disabled={isLocked || muted}
                 onClick={(event) => {
                   event.stopPropagation();
                   onPreview?.(displayIndex);
                 }}
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                </svg>
+                <span className={styles.previewIcon} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" />
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                    <path d="M18.5 6a8.5 8.5 0 0 1 0 12" />
+                  </svg>
+                </span>
               </button>
-            )}
+            ) : null}
           </div>
         );
       })}
