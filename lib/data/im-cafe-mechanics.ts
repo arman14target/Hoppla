@@ -16,6 +16,9 @@ export const pendingWordRerecords = [
   "sagi",
   "muede",
   "euro",
+  "sago",
+  "brezel",
+  "croissant",
 ] as const;
 
 export const imCafeMechanics = {
