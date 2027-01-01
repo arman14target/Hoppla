@@ -400,5 +400,48 @@
     "en": "here you go",
     "phrase": true,
     "audio": "/audio/im-cafe/words/bitte-schoen.mp3"
+  },
+  "frei": {
+    "id": "frei",
+    "de": "frei",
+    "en": "free / available",
+    "audio": "/audio/im-cafe/words/frei.mp3"
+  },
+  "besetzt": {
+    "id": "besetzt",
+    "de": "besetzt",
+    "en": "occupied",
+    "audio": "/audio/im-cafe/words/besetzt.mp3"
+  },
+  "nur": {
+    "id": "nur",
+    "de": "nur",
+    "en": "only",
+    "audio": "/audio/im-cafe/words/nur.mp3"
+  },
+  "stuhl": {
+    "id": "stuhl",
+    "de": "Stuhl",
+    "article": "der",
+    "en": "chair",
+    "audio": "/audio/im-cafe/words/stuhl.mp3"
+  },
+  "zu": {
+    "id": "zu",
+    "de": "zu",
+    "en": "too",
+    "audio": "/audio/im-cafe/words/zu.mp3"
+  },
+  "klein": {
+    "id": "klein",
+    "de": "klein",
+    "en": "small",
+    "audio": "/audio/im-cafe/words/klein.mp3"
+  },
+  "gross": {
+    "id": "gross",
+    "de": "groß",
+    "en": "big",
+    "audio": "/audio/im-cafe/words/gross.mp3"
   }
 }

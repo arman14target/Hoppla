@@ -18,6 +18,10 @@ export const assetVersions: Record<string, string> = {
   "/scenes/im-cafe/s6-wrong-wie-heisst-du.png": "220bb1fa",
   "/scenes/im-cafe/words/hallo.webp": "cf0220fe",
   "/ui/sagi-hint.webp": "184d0ad1",
+  // Table mini-game 2b first-style main art (no state images).
+  "/scenes/im-cafe/s2b-main.png": "44e52154",
+  // Scene 2 giant-table wrong image (still used by choice scene 2).
+  "/scenes/im-cafe/s2-wrong-zehn.png": "3dfdec40",
   // Cake mini-game final art (Designer s5b handoff).
   "/scenes/im-cafe/s5b-main.png": "251252bf",
   "/scenes/im-cafe/s5b-correct.png": "b12ee618",
