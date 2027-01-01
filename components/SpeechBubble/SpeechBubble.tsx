@@ -24,6 +24,12 @@ type SpeechBubbleProps = {
   sagiHintUsed?: boolean;
   sagiHintDisabled?: boolean;
   onSagiHint?: () => void;
+  /** Replay listening mode: hide German until revealed / fallback. */
+  audioOnly?: boolean;
+  textRevealed?: boolean;
+  onShowText?: () => void;
+  hideEnglishHint?: boolean;
+  compact?: boolean;
 };
 
 export function SpeechBubble({
@@ -44,12 +50,22 @@ export function SpeechBubble({
   sagiHintUsed,
   sagiHintDisabled,
   onSagiHint,
+  audioOnly = false,
+  textRevealed = false,
+  onShowText,
+  hideEnglishHint = false,
+  compact = false,
 }: SpeechBubbleProps) {
-  const bubbleClass = isMobile
-    ? `${styles.speech} ${styles.mobile}`
-    : styles.speech;
+  const bubbleClass = [
+    isMobile ? `${styles.speech} ${styles.mobile}` : styles.speech,
+    compact ? styles.compact : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const canReplay = Boolean(onReplay && isPlayableAudio(lineAudio));
   const showSagiHint = Boolean(onSagiHint && sagiHintIcon);
+  const listening = audioOnly && !textRevealed;
+  const showEnglishToggle = !hideEnglishHint && !listening;
 
   return (
     <div className={bubbleClass}>
@@ -69,7 +85,7 @@ export function SpeechBubble({
             className={styles.replay}
             onClick={onReplay}
             disabled={muted || replayDisabled}
-            aria-label="Replay waiter's line"
+            aria-label={listening ? "Play the order" : "Replay line"}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M11 5 6 9H3v6h3l5 4V5Z" />
@@ -86,28 +102,39 @@ export function SpeechBubble({
             compact={isMobile}
           />
         ) : null}
-        <button
-          type="button"
-          className={styles.hint}
-          onClick={onToggleHint}
-          aria-pressed={showHint}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 5h9M8.5 3v2M6 5c.4 3.3 2.2 5.6 5.5 7M11.5 5c-.8 3.7-3.3 6.3-7.5 8M13 21l4-10 4 10M14.5 17.5h5" />
-          </svg>
-          <span>English hint</span>
-        </button>
+        {listening && onShowText ? (
+          <button type="button" className={styles.hint} onClick={onShowText}>
+            <span>Show text</span>
+          </button>
+        ) : null}
+        {showEnglishToggle ? (
+          <button
+            type="button"
+            className={styles.hint}
+            onClick={onToggleHint}
+            aria-pressed={showHint}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 5h9M8.5 3v2M6 5c.4 3.3 2.2 5.6 5.5 7M11.5 5c-.8 3.7-3.3 6.3-7.5 8M13 21l4-10 4 10M14.5 17.5h5" />
+            </svg>
+            <span>English hint</span>
+          </button>
+        ) : null}
       </div>
-      <p lang="de">
-        <TappableText
-          text={germanLine}
-          glossary={glossary}
-          muted={muted}
-          onWordLookedUp={onWordLookedUp}
-          highlightWordId={highlightWordId}
-        />
-      </p>
-      {showHint && englishHint && (
+      {listening ? (
+        <p className={styles.listenPrompt}>Listen</p>
+      ) : (
+        <p lang="de">
+          <TappableText
+            text={germanLine}
+            glossary={glossary}
+            muted={muted}
+            onWordLookedUp={onWordLookedUp}
+            highlightWordId={highlightWordId}
+          />
+        </p>
+      )}
+      {!listening && showHint && englishHint && (
         <div className={styles.translation} lang="en">
           {englishHint}
         </div>

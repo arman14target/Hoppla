@@ -10,10 +10,18 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import type {
+  ChoiceScene,
+  Hotspot,
   Scene,
+  SceneFeedback,
   ShuffledOption,
   StoryEnding as StoryEndingData,
   StoryWarmup,
+} from "@/lib/types";
+import {
+  isChoiceScene,
+  isPlayableAudio,
+  isTapObjectsScene,
 } from "@/lib/types";
 import type { Glossary } from "@/lib/glossary/types";
 import { withBasePath } from "@/lib/public-asset";
@@ -35,6 +43,17 @@ import {
   markWarmupSeen,
   subscribeWarmup,
 } from "@/lib/warmup-storage";
+import {
+  getStoryCompletedServerSnapshot,
+  getStoryCompletedSnapshot,
+  markStoryCompleted,
+  subscribeStoryCompleted,
+} from "@/lib/story-completed-storage";
+import {
+  getHeartCountFromScenes,
+  getProgressUnits,
+  getSceneLabel,
+} from "@/lib/story-progress";
 import { StoryHeader } from "@/components/StoryHeader";
 import { SceneImage } from "@/components/SceneImage";
 import { SpeechBubble } from "@/components/SpeechBubble";
@@ -44,6 +63,7 @@ import { OutOfHeartsModal } from "@/components/OutOfHeartsModal";
 import { StoryComplete } from "@/components/StoryComplete";
 import { StoryEnding } from "@/components/StoryEnding";
 import { WordWarmup, buildWarmupWords } from "@/components/WordWarmup";
+import { HotspotLayer } from "@/components/HotspotLayer";
 import styles from "./StoryGame.module.scss";
 
 type GameState = "playing" | "correct" | "wrong" | "complete";
@@ -68,7 +88,7 @@ function shuffleArray<T>(arr: T[]): T[] {
   return result;
 }
 
-function createShuffledOptions(scene: Scene): ShuffledOption[] {
+function createShuffledOptions(scene: ChoiceScene): ShuffledOption[] {
   const indexed = scene.options.map((option, originalIndex) => ({
     ...option,
     originalIndex,
@@ -138,7 +158,7 @@ function preloadImages(images: string[], onAllLoaded: () => void): () => void {
 }
 
 function pickHintRemovals(
-  scene: Scene,
+  scene: ChoiceScene,
   shuffled: ShuffledOption[],
   configuredIds?: string[]
 ): string[] {
@@ -156,6 +176,18 @@ function pickHintRemovals(
   return wrong.slice(0, 2).map((option) => option.id);
 }
 
+function sceneWrongImages(scene: Scene): (string | null)[] {
+  if (isChoiceScene(scene)) return scene.wrongImages;
+  if (isTapObjectsScene(scene)) {
+    return scene.hotspots.map((hotspot) => hotspot.reactionImage ?? null);
+  }
+  return [];
+}
+
+function hotspotLabelText(hotspot: Hotspot): string {
+  return `${hotspot.label.de} – ${hotspot.label.en}`;
+}
+
 export function StoryGame({
   scenes,
   storyTitle,
@@ -166,8 +198,9 @@ export function StoryGame({
   storySlug = "im-cafe",
 }: StoryGameProps) {
   const router = useRouter();
-  const totalHearts = scenes.length * 2;
+  const totalHearts = getHeartCountFromScenes(scenes);
   const warmupStorageKey = imCafeMechanics.storageKey;
+  const completedStorageKey = imCafeMechanics.completedStorageKey;
   const warmupEnabled = Boolean(warmup?.words?.length);
   const warmupSkippable = warmup?.skippable !== false;
   const persistedWarmupSeen =
@@ -176,9 +209,15 @@ export function StoryGame({
       () => getWarmupSeenSnapshot(warmupStorageKey),
       getWarmupSeenServerSnapshot
     ) === "1";
+  const persistedStoryCompleted =
+    useSyncExternalStore(
+      subscribeStoryCompleted,
+      () => getStoryCompletedSnapshot(completedStorageKey),
+      getStoryCompletedServerSnapshot
+    ) === "1";
   const [sessionWarmupDone, setSessionWarmupDone] = useState(false);
   const [practiceMode, setPracticeMode] = useState(forceWarmup);
-  // Re-enter practice only when URL asks and this session has not just finished warm-up.
+  const [audioOnlyMode] = useState(persistedStoryCompleted);
   if (forceWarmup && !practiceMode && !sessionWarmupDone) {
     setPracticeMode(true);
   }
@@ -191,6 +230,10 @@ export function StoryGame({
   const [hearts, setHearts] = useState(totalHearts);
   const [gameState, setGameState] = useState<GameState>("playing");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [selectedHotspotId, setSelectedHotspotId] = useState<string | null>(null);
+  const [disabledHotspotIds, setDisabledHotspotIds] = useState<Record<string, string[]>>({});
+  const [hotspotPulseDone, setHotspotPulseDone] = useState<Record<string, true>>({});
+  const [textRevealedByScene, setTextRevealedByScene] = useState<Record<string, true>>({});
   const [showHint, setShowHint] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
@@ -212,8 +255,10 @@ export function StoryGame({
 
   const scene = scenes[sceneIndex];
   const nextScene = sceneIndex < scenes.length - 1 ? scenes[sceneIndex + 1] : null;
-  const completedScenes = gameState === "complete" ? scenes.length : sceneIndex;
   const isLastScene = sceneIndex === scenes.length - 1;
+  const tapScene = isTapObjectsScene(scene) ? scene : null;
+  const choiceScene = isChoiceScene(scene) ? scene : null;
+  const progress = getProgressUnits(scenes, sceneIndex, gameState === "complete");
 
   const warmupWords = useMemo(
     () => buildWarmupWords(glossary, warmup?.words ?? []),
@@ -223,13 +268,18 @@ export function StoryGame({
   useEffect(() => {
     const imgs: string[] = [];
     if (scene.correctImage) imgs.push(scene.correctImage);
-    scene.wrongImages.forEach((img) => {
+    sceneWrongImages(scene).forEach((img) => {
       if (img) imgs.push(img);
     });
+    if (isTapObjectsScene(scene)) {
+      scene.hotspots.forEach((hotspot) => {
+        if (hotspot.cutout) imgs.push(hotspot.cutout);
+      });
+    }
     if (nextScene) {
       imgs.push(nextScene.image);
       if (nextScene.correctImage) imgs.push(nextScene.correctImage);
-      nextScene.wrongImages.forEach((img) => {
+      sceneWrongImages(nextScene).forEach((img) => {
         if (img) imgs.push(img);
       });
     }
@@ -279,38 +329,99 @@ export function StoryGame({
     };
   }, []);
 
+  useEffect(() => {
+    if (!tapScene || hotspotPulseDone[tapScene.id] || reducedMotion) return;
+    const timeout = window.setTimeout(() => {
+      setHotspotPulseDone((prev) => ({ ...prev, [tapScene.id]: true }));
+    }, 1800);
+    return () => window.clearTimeout(timeout);
+  }, [tapScene, hotspotPulseDone, reducedMotion]);
+
+  const listeningMode = Boolean(
+    tapScene?.replay?.audioOnly &&
+      audioOnlyMode &&
+      !textRevealedByScene[scene.id]
+  );
+
+  const needsAudioFallback =
+    Boolean(tapScene && audioOnlyMode) &&
+    (muted || playBlocked || !isPlayableAudio(tapScene?.lineAudio));
+  if (
+    tapScene &&
+    needsAudioFallback &&
+    !textRevealedByScene[tapScene.id]
+  ) {
+    setTextRevealedByScene((prev) => ({ ...prev, [tapScene.id]: true }));
+  }
+
   const shuffledOptions = useMemo(() => {
+    if (!choiceScene) return [] as ShuffledOption[];
     if (sceneIndex in shuffleCache.map) {
       return shuffleCache.map[sceneIndex];
     }
-    return createShuffledOptions(scene);
-  }, [sceneIndex, scene, shuffleCache]);
+    return createShuffledOptions(choiceScene);
+  }, [sceneIndex, choiceScene, shuffleCache]);
 
   const ensureShuffled = useCallback(() => {
+    if (!choiceScene) return;
     if (!(sceneIndex in shuffleCache.map)) {
       setShuffleCache((prev) => ({
         ...prev,
         map: { ...prev.map, [sceneIndex]: shuffledOptions },
       }));
     }
-  }, [sceneIndex, shuffleCache.map, shuffledOptions]);
+  }, [choiceScene, sceneIndex, shuffleCache.map, shuffledOptions]);
+
+  const selectedHotspot = useMemo(() => {
+    if (!tapScene || !selectedHotspotId) return null;
+    return tapScene.hotspots.find((hotspot) => hotspot.id === selectedHotspotId) ?? null;
+  }, [tapScene, selectedHotspotId]);
 
   const currentImage = useMemo(() => {
-    if (gameState === "correct" && scene.correctImage) {
-      return scene.correctImage;
+    if (tapScene) {
+      if (gameState === "correct") {
+        return (
+          selectedHotspot?.reactionImage ||
+          tapScene.correctImage ||
+          tapScene.image
+        );
+      }
+      if (gameState === "wrong") {
+        return selectedHotspot?.reactionImage || tapScene.image;
+      }
+      return tapScene.image;
+    }
+
+    if (!choiceScene) return scene.image;
+    if (gameState === "correct" && choiceScene.correctImage) {
+      return choiceScene.correctImage;
     }
     if (gameState === "wrong" && selectedIndex !== null) {
-      const originalIdx = shuffledOptions[selectedIndex].originalIndex;
-      const wrongImg = scene.wrongImages[originalIdx];
+      const originalIdx = shuffledOptions[selectedIndex]?.originalIndex;
+      const wrongImg =
+        originalIdx != null ? choiceScene.wrongImages[originalIdx] : null;
       if (wrongImg) return wrongImg;
     }
-    return scene.image;
-  }, [gameState, selectedIndex, shuffledOptions, scene]);
+    return choiceScene.image;
+  }, [
+    tapScene,
+    choiceScene,
+    scene.image,
+    gameState,
+    selectedHotspot,
+    selectedIndex,
+    shuffledOptions,
+  ]);
 
   const removedOptionIds = useMemo(() => {
     const ids = removedByScene[scene.id];
     return ids ? new Set(ids) : undefined;
   }, [removedByScene, scene.id]);
+
+  const triedHotspotIds = useMemo(() => {
+    const ids = disabledHotspotIds[scene.id];
+    return ids ? new Set(ids) : undefined;
+  }, [disabledHotspotIds, scene.id]);
 
   const markWordLookedUp = useCallback((wordId: string) => {
     setLookedUpWords((prev) => {
@@ -334,9 +445,9 @@ export function StoryGame({
 
   const handleAnswer = useCallback(
     (displayIndex: number) => {
-      if (isLocked || gameState !== "playing") return;
+      if (!choiceScene || isLocked || gameState !== "playing") return;
       const option = shuffledOptions[displayIndex];
-      if (removedOptionIds?.has(option.id)) return;
+      if (!option || removedOptionIds?.has(option.id)) return;
 
       ensureShuffled();
       setIsLocked(true);
@@ -344,8 +455,8 @@ export function StoryGame({
       introPlayedRef.current = sceneIndex;
 
       const originalIndex = option.originalIndex;
-      const isCorrect = originalIndex === scene.correctIndex;
-      const reply = scene.feedback[originalIndex]?.audio;
+      const isCorrect = originalIndex === choiceScene.correctIndex;
+      const reply = choiceScene.feedback[originalIndex]?.audio;
 
       if (!audioController.isUnlocked()) {
         audioController.unlock();
@@ -370,10 +481,10 @@ export function StoryGame({
       }
     },
     [
+      choiceScene,
       isLocked,
       gameState,
       shuffledOptions,
-      scene,
       hearts,
       reducedMotion,
       ensureShuffled,
@@ -382,18 +493,75 @@ export function StoryGame({
     ]
   );
 
+  const handleHotspotSelect = useCallback(
+    (hotspotId: string) => {
+      if (!tapScene || isLocked || gameState !== "playing") return;
+      if (triedHotspotIds?.has(hotspotId)) return;
+      const hotspot = tapScene.hotspots.find((item) => item.id === hotspotId);
+      if (!hotspot) return;
+
+      setIsLocked(true);
+      setSelectedHotspotId(hotspotId);
+      introPlayedRef.current = sceneIndex;
+
+      if (!audioController.isUnlocked()) {
+        audioController.unlock();
+      }
+
+      const sfx = hotspot.correct
+        ? imCafeMechanics.assets.matchCorrect
+        : imCafeMechanics.assets.matchWrong;
+      audioController.playQueue([
+        { src: sfx, pauseAfterMs: 0 },
+        { src: hotspot.audio, pauseAfterMs: 0 },
+      ]);
+
+      if (hotspot.glossaryId) {
+        markWordLookedUp(hotspot.glossaryId);
+      }
+
+      if (hotspot.correct) {
+        setGameState("correct");
+      } else {
+        setDisabledHotspotIds((prev) => {
+          const existing = prev[tapScene.id] ?? [];
+          if (existing.includes(hotspotId)) return prev;
+          return { ...prev, [tapScene.id]: [...existing, hotspotId] };
+        });
+        const newHearts = hearts - 1;
+        setHearts(newHearts);
+        setHeartJustLost(true);
+        setGameState("wrong");
+        if (newHearts <= 0) {
+          audioController.stop();
+          setTimeout(() => setShowModal(true), reducedMotion ? 50 : 300);
+        }
+      }
+    },
+    [
+      tapScene,
+      isLocked,
+      gameState,
+      triedHotspotIds,
+      sceneIndex,
+      markWordLookedUp,
+      hearts,
+      reducedMotion,
+    ]
+  );
+
   const handlePreview = useCallback(
     (displayIndex: number) => {
-      if (gameState !== "playing" || muted) return;
+      if (!choiceScene || gameState !== "playing" || muted) return;
       const option = shuffledOptions[displayIndex];
-      if (removedOptionIds?.has(option.id)) return;
+      if (!option || removedOptionIds?.has(option.id)) return;
       if (!audioController.isUnlocked()) {
         audioController.unlock();
       }
       audioController.playOne(option.audio);
       introPlayedRef.current = sceneIndex;
     },
-    [gameState, muted, shuffledOptions, sceneIndex, removedOptionIds]
+    [choiceScene, gameState, muted, shuffledOptions, sceneIndex, removedOptionIds]
   );
 
   const handleReplay = useCallback(() => {
@@ -401,9 +569,13 @@ export function StoryGame({
     if (!audioController.isUnlocked()) {
       audioController.unlock();
     }
-    audioController.playOne(scene.lineAudio);
+    if (tapScene) {
+      audioController.playOne(tapScene.lineAudio);
+    } else {
+      audioController.playOne(scene.lineAudio);
+    }
     introPlayedRef.current = sceneIndex;
-  }, [muted, showModal, scene.lineAudio, sceneIndex]);
+  }, [muted, showModal, tapScene, scene.lineAudio, sceneIndex]);
 
   const handleTapToStart = useCallback(() => {
     audioController.unlock();
@@ -413,13 +585,15 @@ export function StoryGame({
 
   const handleSagiHint = useCallback(() => {
     if (hintUsedByScene[scene.id] || gameState !== "playing") return;
-    ensureShuffled();
 
-    const configured = scene.hint?.removeOptionIds;
-    const removals = pickHintRemovals(scene, shuffledOptions, configured);
+    if (choiceScene) {
+      ensureShuffled();
+      const configured = choiceScene.hint?.removeOptionIds;
+      const removals = pickHintRemovals(choiceScene, shuffledOptions, configured);
+      setRemovedByScene((prev) => ({ ...prev, [scene.id]: removals }));
+    }
 
     setHintUsedByScene((prev) => ({ ...prev, [scene.id]: true }));
-    setRemovedByScene((prev) => ({ ...prev, [scene.id]: removals }));
 
     if (!muted) {
       if (!audioController.isUnlocked()) audioController.unlock();
@@ -427,8 +601,9 @@ export function StoryGame({
     }
   }, [
     hintUsedByScene,
-    scene,
+    scene.id,
     gameState,
+    choiceScene,
     ensureShuffled,
     shuffledOptions,
     muted,
@@ -446,6 +621,7 @@ export function StoryGame({
         setSceneIndex((prev) => prev + 1);
         setGameState("playing");
         setSelectedIndex(null);
+        setSelectedHotspotId(null);
         setShowHint(false);
         setIsLocked(false);
         setIsTransitioning(false);
@@ -460,14 +636,16 @@ export function StoryGame({
         if (isTransitioning) proceed();
       }, 2000);
     } else {
+      markStoryCompleted(completedStorageKey);
       setGameState("complete");
     }
-  }, [sceneIndex, scenes, isTransitioning]);
+  }, [sceneIndex, scenes, isTransitioning, completedStorageKey]);
 
   const handleTryAgain = useCallback(() => {
     audioController.stop();
     setGameState("playing");
     setSelectedIndex(null);
+    setSelectedHotspotId(null);
     setIsLocked(false);
   }, []);
 
@@ -477,6 +655,7 @@ export function StoryGame({
     setHearts(totalHearts);
     setGameState("playing");
     setSelectedIndex(null);
+    setSelectedHotspotId(null);
     setShowHint(false);
     setShowModal(false);
     setIsLocked(false);
@@ -486,6 +665,7 @@ export function StoryGame({
     setShuffleCache({ map: {}, version: Date.now() });
     setHintUsedByScene({});
     setRemovedByScene({});
+    setDisabledHotspotIds({});
     setLookedUpWords(new Set());
     setSessionWarmupDone(false);
     setPracticeMode(false);
@@ -496,10 +676,12 @@ export function StoryGame({
     setGameState("playing");
     setSceneIndex(0);
     setSelectedIndex(null);
+    setSelectedHotspotId(null);
     setShowHint(false);
     setIsLocked(false);
     setHintUsedByScene({});
     setRemovedByScene({});
+    setDisabledHotspotIds({});
     setShuffleCache({ map: {}, version: Date.now() });
     introPlayedRef.current = null;
     setSessionWarmupDone(false);
@@ -507,31 +689,62 @@ export function StoryGame({
     router.replace(`/story/${storySlug}?practice=1`);
   }, [router, storySlug]);
 
-  const selectedFeedback = useMemo(() => {
-    if (selectedIndex === null) return null;
-    const originalIdx = shuffledOptions[selectedIndex].originalIndex;
-    return scene.feedback[originalIdx];
-  }, [selectedIndex, shuffledOptions, scene.feedback]);
+  const selectedFeedback = useMemo((): SceneFeedback | null => {
+    if (tapScene && selectedHotspot) {
+      return {
+        translation: "",
+        text: hotspotLabelText(selectedHotspot),
+        audio: selectedHotspot.audio,
+        reply: selectedHotspot.reply,
+      };
+    }
+    if (!choiceScene || selectedIndex === null) return null;
+    const originalIdx = shuffledOptions[selectedIndex]?.originalIndex;
+    if (originalIdx == null) return null;
+    return choiceScene.feedback[originalIdx];
+  }, [tapScene, selectedHotspot, choiceScene, selectedIndex, shuffledOptions]);
 
   const overlayAltText = useMemo(() => {
+    if (tapScene) {
+      if (gameState === "correct") {
+        return selectedHotspot?.reply?.englishHint || tapScene.description;
+      }
+      return selectedHotspot?.reply?.englishHint || selectedFeedback?.text;
+    }
+    if (!choiceScene) return scene.description;
     if (gameState === "correct") {
-      return scene.feedback[scene.correctIndex]?.text || scene.description;
+      return choiceScene.feedback[choiceScene.correctIndex]?.text || choiceScene.description;
     }
     return selectedFeedback?.text;
-  }, [gameState, scene, selectedFeedback]);
+  }, [tapScene, choiceScene, scene.description, gameState, selectedHotspot, selectedFeedback]);
 
-  const correctOption = scene.options[scene.correctIndex].text;
+  const correctOption = tapScene
+    ? tapScene.hotspots.find((hotspot) => hotspot.correct)?.label.de ?? ""
+    : choiceScene
+      ? choiceScene.options[choiceScene.correctIndex].text
+      : "";
+
   const showTapToStart =
     screen === "story" &&
     gameState === "playing" &&
     !muted &&
     (!audioUnlocked || playBlocked);
 
+  const taskText =
+    tapScene && audioOnlyMode && tapScene.replay?.task
+      ? tapScene.replay.task
+      : scene.task;
+
+  const glowId =
+    tapScene && hintUsedByScene[scene.id]
+      ? tapScene.hotspots.find((hotspot) => hotspot.correct)?.id ?? null
+      : null;
+
   const header = (
     <StoryHeader
       storyTitle={storyTitle}
-      completedScenes={screen === "warmup" ? 0 : completedScenes}
-      totalScenes={scenes.length}
+      completedScenes={screen === "warmup" ? 0 : progress.completed}
+      totalScenes={progress.total}
       hearts={hearts}
       totalHearts={totalHearts}
       heartJustLost={heartJustLost}
@@ -577,6 +790,10 @@ export function StoryGame({
 
   const focusX = scene.focus?.x ?? 50;
   const focusY = scene.focus?.y ?? 45;
+  const highlightWordId =
+    hintUsedByScene[scene.id] && !listeningMode
+      ? (tapScene?.hint?.highlight ?? choiceScene?.hint?.highlight ?? null)
+      : null;
 
   const speechProps = {
     speaker: scene.speaker,
@@ -590,14 +807,22 @@ export function StoryGame({
     onReplay: handleReplay,
     glossary,
     onWordLookedUp: markWordLookedUp,
-    highlightWordId: hintUsedByScene[scene.id]
-      ? scene.hint?.highlight ?? null
-      : null,
+    highlightWordId,
     sagiHintIcon: imCafeMechanics.assets.sagiHintIcon,
     sagiHintUsed: Boolean(hintUsedByScene[scene.id]),
     sagiHintDisabled: gameState !== "playing" || showModal,
     onSagiHint: handleSagiHint,
+    audioOnly: Boolean(tapScene && audioOnlyMode),
+    textRevealed: Boolean(textRevealedByScene[scene.id] || !audioOnlyMode),
+    onShowText: () =>
+      setTextRevealedByScene((prev) => ({ ...prev, [scene.id]: true })),
+    hideEnglishHint: Boolean(tapScene && audioOnlyMode && listeningMode),
+    compact: Boolean(tapScene),
   };
+
+  const showHotspots = Boolean(tapScene) && gameState === "playing";
+  const pulseHotspots =
+    Boolean(tapScene) && !hotspotPulseDone[scene.id] && gameState === "playing";
 
   return (
     <div className={`${styles.container} ${styles.locked}`} data-story-locked>
@@ -613,16 +838,34 @@ export function StoryGame({
             isWrong={gameState === "wrong"}
             isCorrect={gameState === "correct"}
             reducedMotion={reducedMotion}
-            allWrongImages={scene.wrongImages}
+            allWrongImages={sceneWrongImages(scene)}
             correctImage={scene.correctImage}
             nextSceneMainImage={nextScene?.image}
             nextSceneCorrectImage={nextScene?.correctImage}
             focusX={focusX}
             focusY={focusY}
+            imageSize={scene.imageSize ?? { width: 720, height: 1280 }}
+            showOverlayContent={showHotspots}
+            overlayContent={
+              tapScene ? (
+                <HotspotLayer
+                  hotspots={tapScene.hotspots}
+                  disabled={isLocked || gameState !== "playing"}
+                  disabledIds={triedHotspotIds}
+                  glowId={glowId}
+                  showHotspots={showHotspots}
+                  pulse={pulseHotspots}
+                  reducedMotion={reducedMotion}
+                  onSelect={handleHotspotSelect}
+                />
+              ) : null
+            }
           />
           <div className={styles.mobilePrompt}>
             <SpeechBubble {...speechProps} isMobile />
-            {scene.task ? <p className={styles.mobileTask}>{scene.task}</p> : null}
+            {!tapScene && scene.task ? (
+              <p className={styles.mobileTask}>{scene.task}</p>
+            ) : null}
             {showTapToStart && (
               <button type="button" className={styles.tapToStart} onClick={handleTapToStart}>
                 Tap to start
@@ -638,7 +881,7 @@ export function StoryGame({
                 <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
-              <span>Munich · Scene {sceneIndex + 1} of {scenes.length}</span>
+              <span>Munich · {getSceneLabel(scenes, sceneIndex)}</span>
             </div>
             <h1 className={styles.narration}>{scene.description}</h1>
             <SpeechBubble {...speechProps} />
@@ -649,17 +892,24 @@ export function StoryGame({
             )}
           </div>
 
-          <div className={styles.answers}>
-            {scene.task && <p className={styles.task}>{scene.task}</p>}
-            <AnswerOptions
-              options={shuffledOptions}
-              selectedIndex={selectedIndex}
-              gameState={gameState}
-              muted={muted}
-              onSelect={handleAnswer}
-              onPreview={handlePreview}
-              removedOptionIds={removedOptionIds}
-            />
+          <div
+            className={`${styles.answers} ${tapScene ? styles.tapAnswers : ""}`}
+          >
+            {taskText ? <p className={styles.task}>{taskText}</p> : null}
+            {tapScene && gameState === "playing" ? (
+              <p className={styles.mobileTapTask}>{taskText}</p>
+            ) : null}
+            {choiceScene ? (
+              <AnswerOptions
+                options={shuffledOptions}
+                selectedIndex={selectedIndex}
+                gameState={gameState}
+                muted={muted}
+                onSelect={handleAnswer}
+                onPreview={handlePreview}
+                removedOptionIds={removedOptionIds}
+              />
+            ) : null}
           </div>
 
           <FeedbackBar
@@ -673,8 +923,11 @@ export function StoryGame({
             glossary={glossary}
             muted={muted}
             onWordLookedUp={markWordLookedUp}
+            playingLabel={tapScene ? taskText || "Choose an item" : "Choose your answer"}
             bonusPhrase={
-              gameState === "correct" ? scene.bonusPhrase ?? null : null
+              gameState === "correct" && choiceScene
+                ? choiceScene.bonusPhrase ?? null
+                : null
             }
           />
         </div>

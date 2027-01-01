@@ -1,12 +1,14 @@
 import { Suspense } from "react";
 import { StoryGameClient } from "./StoryGameClient";
 import type { Scene, StoryEnding, StoryWarmup } from "@/lib/types";
+import { isChoiceScene, isTapObjectsScene } from "@/lib/types";
 import { cafeStory } from "@/lib/data/cafe-story";
 import cafeEndingData from "@/lib/data/cafe-ending.json";
 import glossaryData from "@/lib/data/im-cafe/glossary.json";
 import { versionedAsset } from "@/lib/asset-versions";
 import { normalizeGlossary } from "@/lib/glossary/load-glossary";
 import type { Glossary } from "@/lib/glossary/types";
+import { validateTapObjectsScene } from "@/lib/story-progress";
 
 export const metadata = {
   title: "Im Café – Hoppla German Stories",
@@ -36,24 +38,55 @@ function versionOptionalAudio(path: string | null | undefined): string | null | 
 }
 
 function applyAssetVersions(scenes: Scene[]): Scene[] {
-  return scenes.map((scene) => ({
-    ...scene,
-    image: versionedAsset(scene.image),
-    correctImage: scene.correctImage ? versionedAsset(scene.correctImage) : null,
-    wrongImages: scene.wrongImages.map((img) =>
-      img ? versionedAsset(img) : null
-    ),
-    narratorAudio: versionOptionalAudio(scene.narratorAudio),
-    lineAudio: versionOptionalAudio(scene.lineAudio),
-    options: scene.options.map((option) => ({
-      ...option,
-      audio: versionOptionalAudio(option.audio),
-    })),
-    feedback: scene.feedback.map((item) => ({
-      ...item,
-      audio: versionOptionalAudio(item.audio),
-    })),
-  }));
+  return scenes.map((scene) => {
+    if (process.env.NODE_ENV !== "production") {
+      for (const warning of validateTapObjectsScene(scene)) {
+        console.warn(`[cafe-story] ${warning}`);
+      }
+    }
+
+    const base = {
+      ...scene,
+      image: versionedAsset(scene.image),
+      correctImage: scene.correctImage ? versionedAsset(scene.correctImage) : null,
+      narratorAudio: versionOptionalAudio(scene.narratorAudio),
+      lineAudio: versionOptionalAudio(scene.lineAudio),
+    };
+
+    if (isTapObjectsScene(scene)) {
+      return {
+        ...base,
+        type: "tapObjects" as const,
+        intro: scene.intro?.map((line) => ({
+          ...line,
+          audio: versionOptionalAudio(line.audio),
+        })),
+        hotspots: scene.hotspots.map((hotspot) => ({
+          ...hotspot,
+          reactionImage: hotspot.reactionImage
+            ? versionedAsset(hotspot.reactionImage)
+            : hotspot.reactionImage,
+          cutout: hotspot.cutout ? versionedAsset(hotspot.cutout) : hotspot.cutout,
+          audio: versionOptionalAudio(hotspot.audio),
+        })),
+      };
+    }
+
+    if (!isChoiceScene(scene)) return base as Scene;
+
+    return {
+      ...base,
+      wrongImages: scene.wrongImages.map((img) => (img ? versionedAsset(img) : null)),
+      options: scene.options.map((option) => ({
+        ...option,
+        audio: versionOptionalAudio(option.audio),
+      })),
+      feedback: scene.feedback.map((item) => ({
+        ...item,
+        audio: versionOptionalAudio(item.audio),
+      })),
+    };
+  });
 }
 
 function applyEndingVersions(ending: StoryEnding): StoryEnding {

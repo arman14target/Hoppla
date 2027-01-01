@@ -330,5 +330,44 @@
     "en": "here you go",
     "phrase": true,
     "audio": "/audio/im-cafe/words/bitte-schoen.mp3"
+  },
+  "brezel": {
+    "id": "brezel",
+    "de": "Brezel",
+    "article": "die",
+    "en": "pretzel",
+    "audio": "/audio/im-cafe/words/brezel.mp3"
+  },
+  "croissant": {
+    "id": "croissant",
+    "de": "Croissant",
+    "article": "das",
+    "en": "croissant",
+    "audio": "/audio/im-cafe/words/croissant.mp3"
+  },
+  "schokoladenkuchen": {
+    "id": "schokoladenkuchen",
+    "de": "Schokoladenkuchen",
+    "article": "der",
+    "en": "chocolate cake",
+    "audio": "/audio/im-cafe/words/schokoladenkuchen.mp3"
+  },
+  "hier": {
+    "id": "hier",
+    "de": "hier",
+    "en": "here",
+    "audio": "/audio/im-cafe/words/hier.mp3"
+  },
+  "sind": {
+    "id": "sind",
+    "de": "sind",
+    "en": "are",
+    "audio": "/audio/im-cafe/words/sind.mp3"
+  },
+  "einen-bitte": {
+    "id": "einen-bitte",
+    "de": "Einen … bitte.",
+    "en": "One … please. (ordering pattern with masculine nouns)",
+    "phrase": true
   }
 }

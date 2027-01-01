@@ -24,6 +24,16 @@ $scene-bg: #f8dfc5;
   transition: opacity 0.28s ease;
 }
 
+.cropLayer {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .image {
     transition: none;

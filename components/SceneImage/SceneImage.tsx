@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import Image from "next/image";
 import { withBasePath } from "@/lib/public-asset";
 import styles from "./SceneImage.module.scss";
@@ -19,6 +25,11 @@ type SceneImageProps = {
   nextSceneCorrectImage?: string | null;
   focusX?: number;
   focusY?: number;
+  /** Natural image size fallback when the loaded bitmap is not ready. */
+  imageSize?: { width: number; height: number } | null;
+  /** Content mapped through the same object-fit:cover crop as the image. */
+  overlayContent?: ReactNode;
+  showOverlayContent?: boolean;
 };
 
 type OverlayProbe = {
@@ -27,6 +38,29 @@ type OverlayProbe = {
   ready: boolean;
   failed: boolean;
 };
+
+type CropRect = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
+
+function computeCoverCrop(
+  frameW: number,
+  frameH: number,
+  imageW: number,
+  imageH: number,
+  focusX: number,
+  focusY: number
+): CropRect {
+  const scale = Math.max(frameW / imageW, frameH / imageH);
+  const rw = imageW * scale;
+  const rh = imageH * scale;
+  const left = (frameW - rw) * (focusX / 100);
+  const top = (frameH - rh) * (focusY / 100);
+  return { left, top, width: rw, height: rh };
+}
 
 export function SceneImage({
   mainImage,
@@ -42,13 +76,49 @@ export function SceneImage({
   nextSceneCorrectImage,
   focusX = 50,
   focusY = 45,
+  imageSize = null,
+  overlayContent = null,
+  showOverlayContent = true,
 }: SceneImageProps) {
+  const frameRef = useRef<HTMLDivElement | null>(null);
   const [probe, setProbe] = useState<OverlayProbe>({
     forImage: mainImage,
     src: mainImage,
     ready: false,
     failed: false,
   });
+  const [measuredSize, setMeasuredSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+  const [crop, setCrop] = useState<CropRect | null>(null);
+  const naturalSize = measuredSize ?? imageSize;
+
+  const updateCrop = useCallback(() => {
+    const frame = frameRef.current;
+    if (!frame || !naturalSize) return;
+    const rect = frame.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    setCrop(
+      computeCoverCrop(
+        rect.width,
+        rect.height,
+        naturalSize.width,
+        naturalSize.height,
+        focusX,
+        focusY
+      )
+    );
+  }, [naturalSize, focusX, focusY]);
+
+  useEffect(() => {
+    updateCrop();
+    const frame = frameRef.current;
+    if (!frame || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => updateCrop());
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [updateCrop, mainImage]);
 
   useEffect(() => {
     if (currentImage === mainImage) {
@@ -119,7 +189,7 @@ export function SceneImage({
   const objectPosition = `${focusX}% ${focusY}%`;
 
   return (
-    <div className={styles.scene} aria-label="Story scene">
+    <div className={styles.scene} aria-label="Story scene" ref={frameRef}>
       <Image
         src={withBasePath(mainImage)}
         alt={altText}
@@ -133,6 +203,14 @@ export function SceneImage({
           objectPosition,
         }}
         aria-hidden={showOverlay}
+        onLoadingComplete={(img) => {
+          if (img.naturalWidth && img.naturalHeight) {
+            setMeasuredSize({
+              width: img.naturalWidth,
+              height: img.naturalHeight,
+            });
+          }
+        }}
       />
       <Image
         src={withBasePath(overlaySrc)}
@@ -161,6 +239,19 @@ export function SceneImage({
           );
         }}
       />
+      {overlayContent && showOverlayContent && crop ? (
+        <div
+          className={styles.cropLayer}
+          style={{
+            left: crop.left,
+            top: crop.top,
+            width: crop.width,
+            height: crop.height,
+          }}
+        >
+          {overlayContent}
+        </div>
+      ) : null}
     </div>
   );
 }

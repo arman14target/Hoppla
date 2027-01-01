@@ -1,0 +1,96 @@
+$teal: #258f82;
+$outline: rgba(255, 253, 247, 0.55);
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 1;
+  pointer-events: auto;
+  padding: 0;
+  border: 1.5px solid $outline;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(37, 143, 130, 0.08);
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 10%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 253, 247, 0.72);
+    box-shadow: 0 0 0 2px rgba(37, 143, 130, 0.18);
+    transform: translateX(-50%);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    outline: 3px solid $teal;
+    outline-offset: 2px;
+    border-color: rgba(37, 143, 130, 0.85);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.rect {
+  border-radius: 14px;
+}
+
+.ellipse {
+  border-radius: 50%;
+}
+
+.glow {
+  border-color: $teal;
+  box-shadow:
+    0 0 0 3px rgba(37, 143, 130, 0.55),
+    0 0 18px 4px rgba(37, 143, 130, 0.45);
+  z-index: 2;
+}
+
+.tried {
+  opacity: 0.28;
+  filter: grayscale(0.4);
+  pointer-events: none;
+}
+
+.pulse {
+  animation: hotspotPulse 0.9s ease-in-out 2;
+}
+
+.reduced {
+  animation: none !important;
+}
+
+@keyframes hotspotPulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 1px rgba(37, 143, 130, 0.08);
+    border-color: $outline;
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(37, 143, 130, 0.35);
+    border-color: rgba(37, 143, 130, 0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

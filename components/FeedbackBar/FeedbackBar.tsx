@@ -19,6 +19,7 @@ type FeedbackBarProps = {
   muted?: boolean;
   onWordLookedUp?: (wordId: string) => void;
   bonusPhrase?: SceneBonusPhrase | null;
+  playingLabel?: string;
 };
 
 export function FeedbackBar({
@@ -33,6 +34,7 @@ export function FeedbackBar({
   muted,
   onWordLookedUp,
   bonusPhrase,
+  playingLabel = "Choose your answer",
 }: FeedbackBarProps) {
   if (gameState === "playing") {
     return (
@@ -42,7 +44,7 @@ export function FeedbackBar({
             <path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" />
             <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3M3 21h16" />
           </svg>
-          <span>Choose your answer</span>
+          <span>{playingLabel}</span>
         </div>
       </footer>
     );
@@ -124,7 +126,11 @@ export function FeedbackBar({
           <div>
             <h2>Not quite!</h2>
             <p>
-              {feedback?.translation && `Oops! You just said '${feedback.translation}.' `}
+              {feedback?.translation
+                ? `Oops! You just said '${feedback.translation}.' `
+                : feedback?.text
+                  ? `${feedback.text}. `
+                  : null}
               Try: <strong lang="de">{correctOption}</strong>
             </p>
             {reply ? (

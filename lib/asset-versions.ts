@@ -18,6 +18,8 @@ export const assetVersions: Record<string, string> = {
   "/scenes/im-cafe/s6-wrong-wie-heisst-du.png": "220bb1fa",
   "/scenes/im-cafe/words/hallo.webp": "cf0220fe",
   "/ui/sagi-hint.webp": "184d0ad1",
+  // Cake mini-game preview (swap when final Designer art lands).
+  "/scenes/im-cafe/s5b-main.png": "6797aa63",
   // Re-recorded café v3 clips (cafe-s3-s6 voices handoff).
   "/audio/im-cafe/s3-opt1.mp3": "dbe2c4de",
   "/audio/im-cafe/s3-opt3.mp3": "badec25d",

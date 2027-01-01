@@ -19,8 +19,9 @@ export function HeartBar({
   justLost = false,
 }: HeartBarProps) {
   const heartsPerPair = 2;
+  const pairCount = Math.max(numScenes, Math.ceil(totalHearts / heartsPerPair));
   const lostHeartIndex = justLost ? hearts : -1;
-  const pairs = Array.from({ length: numScenes }, (_, pairIndex) => {
+  const pairs = Array.from({ length: pairCount }, (_, pairIndex) => {
     return Array.from({ length: heartsPerPair }, (_, heartInPair) => {
       const heartIndex = pairIndex * heartsPerPair + heartInPair;
       return heartIndex < hearts;
@@ -29,7 +30,7 @@ export function HeartBar({
 
   return (
     <div
-      className={[styles.bar, numScenes > 2 ? styles.compact : ""].filter(Boolean).join(" ")}
+      className={[styles.bar, pairCount > 2 ? styles.compact : ""].filter(Boolean).join(" ")}
       role="img"
       aria-label={`${hearts} of ${totalHearts} hearts remaining`}
     >

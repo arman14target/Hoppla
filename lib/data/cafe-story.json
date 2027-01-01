@@ -516,6 +516,140 @@
       }
     },
     {
+      "id": "im-cafe-5b",
+      "type": "tapObjects",
+      "parentSceneId": "im-cafe-5",
+      "title": "Choose your cake",
+      "description": "Sago and Sagi stand in front of the café's glass cake counter.",
+      "image": "/scenes/im-cafe/s5b-main.png",
+      "imageSize": {
+        "width": 720,
+        "height": 1280
+      },
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "intro": [
+        {
+          "speaker": "Waiter",
+          "germanLine": "Hier sind die Kuchen.",
+          "englishHint": "Here are the cakes.",
+          "audio": "/audio/im-cafe/s5b-waiter.mp3"
+        }
+      ],
+      "speaker": "Sago",
+      "germanLine": "Einen Apfelkuchen, bitte.",
+      "englishHint": "An apple cake, please.",
+      "lineAudio": "/audio/im-cafe/s5b-order.mp3",
+      "narratorAudio": null,
+      "task": "Tap what Sago ordered.",
+      "replay": {
+        "audioOnly": true,
+        "task": "Listen and tap the right item."
+      },
+      "hint": {
+        "effect": "glow",
+        "highlight": "apfelkuchen"
+      },
+      "correctImage": "/scenes/im-cafe/s5b-correct.png",
+      "slideTarget": {
+        "x": 50,
+        "y": 78
+      },
+      "hotspots": [
+        {
+          "id": "apfelkuchen",
+          "label": {
+            "de": "der Apfelkuchen",
+            "en": "apple cake"
+          },
+          "glossaryId": "apfelkuchen",
+          "shape": "rect",
+          "x": 11,
+          "y": 32,
+          "w": 40,
+          "h": 14,
+          "correct": true,
+          "reactionImage": "/scenes/im-cafe/s5b-correct.png",
+          "cutout": "/scenes/im-cafe/s5b-item-apfelkuchen.webp",
+          "audio": "/audio/im-cafe/s5b-reply-apfelkuchen.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ein Apfelkuchen. Bitte schön!",
+            "englishHint": "An apple cake. Here you go!",
+            "showOnScreen": true
+          }
+        },
+        {
+          "id": "brezel",
+          "label": {
+            "de": "die Brezel",
+            "en": "pretzel"
+          },
+          "glossaryId": "brezel",
+          "shape": "ellipse",
+          "x": 53,
+          "y": 31,
+          "w": 37,
+          "h": 14,
+          "correct": false,
+          "reactionImage": "/scenes/im-cafe/s5b-wrong-brezel.png",
+          "audio": "/audio/im-cafe/s5b-reply-brezel.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Eine Brezel? Bitte schön!",
+            "englishHint": "A pretzel? Here you go!",
+            "showOnScreen": true
+          }
+        },
+        {
+          "id": "croissant",
+          "label": {
+            "de": "das Croissant",
+            "en": "croissant"
+          },
+          "glossaryId": "croissant",
+          "shape": "ellipse",
+          "x": 10,
+          "y": 50,
+          "w": 40,
+          "h": 14,
+          "correct": false,
+          "reactionImage": "/scenes/im-cafe/s5b-wrong-croissant.png",
+          "audio": "/audio/im-cafe/s5b-reply-croissant.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ein Croissant? Bitte schön!",
+            "englishHint": "A croissant? Here you go!",
+            "showOnScreen": true
+          }
+        },
+        {
+          "id": "schokoladenkuchen",
+          "label": {
+            "de": "der Schokoladenkuchen",
+            "en": "chocolate cake"
+          },
+          "glossaryId": "schokoladenkuchen",
+          "shape": "rect",
+          "x": 53,
+          "y": 50,
+          "w": 38,
+          "h": 14,
+          "correct": false,
+          "reactionImage": "/scenes/im-cafe/s5b-wrong-schokoladenkuchen.png",
+          "audio": "/audio/im-cafe/s5b-reply-schokoladenkuchen.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ein Schokoladenkuchen? Bitte schön!",
+            "englishHint": "A chocolate cake? Here you go!",
+            "showOnScreen": true
+          }
+        }
+      ]
+    },
+    {
       "id": "im-cafe-6",
       "title": "Bezahlen (Paying)",
       "description": "Empty cups and plates. Sago reaches for his wallet.",

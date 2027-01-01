@@ -1,6 +1,15 @@
 import type { Scene, StoryEnding } from "@/lib/types";
+import { isTapObjectsScene } from "@/lib/types";
 
 export function sceneIntroQueue(scene: Scene) {
+  if (isTapObjectsScene(scene)) {
+    const intro = (scene.intro ?? []).map((line, index, arr) => ({
+      src: line.audio,
+      pauseAfterMs: index < arr.length - 1 || scene.lineAudio ? 200 : 0,
+    }));
+    return [...intro, { src: scene.lineAudio, pauseAfterMs: 0 }];
+  }
+
   return [
     { src: scene.narratorAudio, pauseAfterMs: 200 },
     { src: scene.lineAudio, pauseAfterMs: 0 },
@@ -8,6 +17,15 @@ export function sceneIntroQueue(scene: Scene) {
 }
 
 export function scenePreloadPaths(scene: Scene): Array<string | null | undefined> {
+  if (isTapObjectsScene(scene)) {
+    return [
+      scene.narratorAudio,
+      scene.lineAudio,
+      ...(scene.intro ?? []).map((line) => line.audio),
+      ...scene.hotspots.map((hotspot) => hotspot.audio),
+    ];
+  }
+
   return [
     scene.narratorAudio,
     scene.lineAudio,
