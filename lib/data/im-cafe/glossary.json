@@ -1,0 +1,334 @@
+{
+  "12": {
+    "id": "12",
+    "de": "12",
+    "en": "twelve",
+    "audio": "/audio/im-cafe/words/12.mp3"
+  },
+  "50": {
+    "id": "50",
+    "de": "50",
+    "en": "fifty",
+    "audio": "/audio/im-cafe/words/50.mp3"
+  },
+  "hallo": {
+    "id": "hallo",
+    "de": "Hallo",
+    "en": "hello",
+    "audio": "/audio/im-cafe/words/hallo.mp3",
+    "image": "/scenes/im-cafe/words/hallo.webp"
+  },
+  "tschuess": {
+    "id": "tschuess",
+    "de": "Tschüss",
+    "en": "bye",
+    "audio": "/audio/im-cafe/words/tschuess.mp3"
+  },
+  "danke": {
+    "id": "danke",
+    "de": "Danke",
+    "en": "thank you / thanks",
+    "audio": "/audio/im-cafe/words/danke.mp3"
+  },
+  "fuer": {
+    "id": "fuer",
+    "de": "Für",
+    "en": "for",
+    "audio": "/audio/im-cafe/words/fuer.mp3"
+  },
+  "zwei": {
+    "id": "zwei",
+    "de": "zwei",
+    "en": "two",
+    "audio": "/audio/im-cafe/words/zwei.mp3"
+  },
+  "personen": {
+    "id": "personen",
+    "de": "Personen",
+    "article": "die",
+    "en": "people",
+    "audio": "/audio/im-cafe/words/personen.mp3"
+  },
+  "ja": {
+    "id": "ja",
+    "de": "Ja",
+    "en": "yes",
+    "audio": "/audio/im-cafe/words/ja.mp3"
+  },
+  "bitte": {
+    "id": "bitte",
+    "de": "bitte",
+    "en": "please",
+    "audio": "/audio/im-cafe/words/bitte.mp3"
+  },
+  "nein": {
+    "id": "nein",
+    "de": "Nein",
+    "en": "no",
+    "audio": "/audio/im-cafe/words/nein.mp3"
+  },
+  "zehn": {
+    "id": "zehn",
+    "de": "zehn",
+    "en": "ten",
+    "audio": "/audio/im-cafe/words/zehn.mp3"
+  },
+  "ich": {
+    "id": "ich",
+    "de": "ich",
+    "en": "I",
+    "audio": "/audio/im-cafe/words/ich.mp3"
+  },
+  "bin": {
+    "id": "bin",
+    "de": "bin",
+    "en": "am",
+    "audio": "/audio/im-cafe/words/bin.mp3"
+  },
+  "was": {
+    "id": "was",
+    "de": "Was",
+    "en": "what",
+    "audio": "/audio/im-cafe/words/was.mp3"
+  },
+  "moechtet": {
+    "id": "moechtet",
+    "de": "möchtet",
+    "en": "would like (you, plural)",
+    "audio": "/audio/im-cafe/words/moechtet.mp3"
+  },
+  "ihr": {
+    "id": "ihr",
+    "de": "ihr",
+    "en": "you (plural, informal)",
+    "audio": "/audio/im-cafe/words/ihr.mp3"
+  },
+  "trinken": {
+    "id": "trinken",
+    "de": "trinken",
+    "en": "to drink",
+    "audio": "/audio/im-cafe/words/trinken.mp3"
+  },
+  "einen": {
+    "id": "einen",
+    "de": "einen",
+    "en": "a / an",
+    "audio": "/audio/im-cafe/words/einen.mp3"
+  },
+  "kaffee": {
+    "id": "kaffee",
+    "de": "Kaffee",
+    "article": "der",
+    "en": "coffee",
+    "audio": "/audio/im-cafe/words/kaffee.mp3",
+    "image": "/scenes/im-cafe/words/kaffee.webp"
+  },
+  "ein": {
+    "id": "ein",
+    "de": "ein",
+    "en": "a / an",
+    "audio": "/audio/im-cafe/words/ein.mp3"
+  },
+  "tee": {
+    "id": "tee",
+    "de": "Tee",
+    "article": "der",
+    "en": "tea",
+    "audio": "/audio/im-cafe/words/tee.mp3",
+    "image": "/scenes/im-cafe/words/tee.webp"
+  },
+  "kuchen": {
+    "id": "kuchen",
+    "de": "Kuchen",
+    "article": "der",
+    "en": "cake",
+    "audio": "/audio/im-cafe/words/kuchen.mp3",
+    "image": "/scenes/im-cafe/words/kuchen.webp"
+  },
+  "und": {
+    "id": "und",
+    "de": "Und",
+    "en": "and",
+    "audio": "/audio/im-cafe/words/und.mp3"
+  },
+  "du": {
+    "id": "du",
+    "de": "du",
+    "en": "you (singular, informal)",
+    "audio": "/audio/im-cafe/words/du.mp3"
+  },
+  "sagi": {
+    "id": "sagi",
+    "de": "Sagi",
+    "en": "Sagi (name)",
+    "audio": "/audio/im-cafe/words/sagi.mp3"
+  },
+  "moechtest": {
+    "id": "moechtest",
+    "de": "möchtest",
+    "en": "would like (you, singular)",
+    "audio": "/audio/im-cafe/words/moechtest.mp3"
+  },
+  "teller": {
+    "id": "teller",
+    "de": "Teller",
+    "article": "der",
+    "en": "plate",
+    "audio": "/audio/im-cafe/words/teller.mp3"
+  },
+  "tisch": {
+    "id": "tisch",
+    "de": "Tisch",
+    "article": "der",
+    "en": "table",
+    "audio": "/audio/im-cafe/words/tisch.mp3"
+  },
+  "hund": {
+    "id": "hund",
+    "de": "Hund",
+    "article": "der",
+    "en": "dog",
+    "audio": "/audio/im-cafe/words/hund.mp3"
+  },
+  "auch": {
+    "id": "auch",
+    "de": "auch",
+    "en": "also / too",
+    "audio": "/audio/im-cafe/words/auch.mp3"
+  },
+  "gern": {
+    "id": "gern",
+    "de": "gern",
+    "en": "gladly / with pleasure",
+    "audio": "/audio/im-cafe/words/gern.mp3"
+  },
+  "apfelkuchen": {
+    "id": "apfelkuchen",
+    "de": "Apfelkuchen",
+    "article": "der",
+    "en": "apple cake",
+    "audio": "/audio/im-cafe/words/apfelkuchen.mp3"
+  },
+  "muede": {
+    "id": "muede",
+    "de": "müde",
+    "en": "tired",
+    "audio": "/audio/im-cafe/words/muede.mp3"
+  },
+  "bezahlen": {
+    "id": "bezahlen",
+    "de": "bezahlen",
+    "en": "to pay",
+    "audio": "/audio/im-cafe/words/bezahlen.mp3"
+  },
+  "der": {
+    "id": "der",
+    "de": "der",
+    "en": "the",
+    "audio": "/audio/im-cafe/words/der.mp3"
+  },
+  "die": {
+    "id": "die",
+    "de": "die",
+    "en": "the",
+    "audio": "/audio/im-cafe/words/die.mp3"
+  },
+  "rechnung": {
+    "id": "rechnung",
+    "de": "Rechnung",
+    "article": "die",
+    "en": "bill",
+    "audio": "/audio/im-cafe/words/rechnung.mp3",
+    "image": "/scenes/im-cafe/words/rechnung.webp"
+  },
+  "euro": {
+    "id": "euro",
+    "de": "Euro",
+    "article": "der",
+    "en": "euro",
+    "audio": "/audio/im-cafe/words/euro.mp3"
+  },
+  "noch": {
+    "id": "noch",
+    "de": "noch",
+    "en": "another / more",
+    "audio": "/audio/im-cafe/words/noch.mp3"
+  },
+  "speisekarte": {
+    "id": "speisekarte",
+    "de": "Speisekarte",
+    "article": "die",
+    "en": "menu",
+    "audio": "/audio/im-cafe/words/speisekarte.mp3"
+  },
+  "guten-tag": {
+    "id": "guten-tag",
+    "de": "Guten Tag",
+    "en": "good day / hello",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/guten-tag.mp3"
+  },
+  "gute-nacht": {
+    "id": "gute-nacht",
+    "de": "Gute Nacht",
+    "en": "good night",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/gute-nacht.mp3"
+  },
+  "danke-schoen": {
+    "id": "danke-schoen",
+    "de": "Danke schön",
+    "en": "thank you very much",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/danke-schoen.mp3"
+  },
+  "fuer-zwei": {
+    "id": "fuer-zwei",
+    "de": "für zwei",
+    "en": "for two",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/fuer-zwei.mp3"
+  },
+  "ich-haette-gern": {
+    "id": "ich-haette-gern",
+    "de": "Ich hätte gern…",
+    "en": "I'd like…",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/ich-haette-gern.mp3"
+  },
+  "ja-gern": {
+    "id": "ja-gern",
+    "de": "Ja, gern",
+    "en": "yes, please",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/ja-gern.mp3"
+  },
+  "die-rechnung-bitte": {
+    "id": "die-rechnung-bitte",
+    "de": "Die Rechnung, bitte",
+    "en": "the bill, please",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/die-rechnung-bitte.mp3"
+  },
+  "das-macht": {
+    "id": "das-macht",
+    "de": "Das macht",
+    "en": "that will be / that costs",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/das-macht.mp3"
+  },
+  "guten-morgen": {
+    "id": "guten-morgen",
+    "de": "Guten Morgen",
+    "en": "good morning",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/guten-morgen.mp3"
+  },
+  "bitte-schoen": {
+    "id": "bitte-schoen",
+    "de": "Bitte schön",
+    "en": "here you go",
+    "phrase": true,
+    "audio": "/audio/im-cafe/words/bitte-schoen.mp3"
+  }
+}

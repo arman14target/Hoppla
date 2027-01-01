@@ -1,4 +1,9 @@
+"use client";
+
 import { isPlayableAudio } from "@/lib/types";
+import type { Glossary } from "@/lib/glossary/types";
+import { TappableText } from "@/components/TappableText";
+import { SagiHintButton } from "@/components/SagiHintButton";
 import styles from "./SpeechBubble.module.scss";
 
 type SpeechBubbleProps = {
@@ -12,6 +17,13 @@ type SpeechBubbleProps = {
   muted?: boolean;
   replayDisabled?: boolean;
   onReplay?: () => void;
+  glossary?: Glossary | null;
+  onWordLookedUp?: (wordId: string) => void;
+  highlightWordId?: string | null;
+  sagiHintIcon?: string;
+  sagiHintUsed?: boolean;
+  sagiHintDisabled?: boolean;
+  onSagiHint?: () => void;
 };
 
 export function SpeechBubble({
@@ -25,11 +37,19 @@ export function SpeechBubble({
   muted,
   replayDisabled,
   onReplay,
+  glossary = null,
+  onWordLookedUp,
+  highlightWordId = null,
+  sagiHintIcon,
+  sagiHintUsed,
+  sagiHintDisabled,
+  onSagiHint,
 }: SpeechBubbleProps) {
   const bubbleClass = isMobile
     ? `${styles.speech} ${styles.mobile}`
     : styles.speech;
   const canReplay = Boolean(onReplay && isPlayableAudio(lineAudio));
+  const showSagiHint = Boolean(onSagiHint && sagiHintIcon);
 
   return (
     <div className={bubbleClass}>
@@ -57,6 +77,15 @@ export function SpeechBubble({
             </svg>
           </button>
         )}
+        {showSagiHint ? (
+          <SagiHintButton
+            iconSrc={sagiHintIcon!}
+            used={sagiHintUsed}
+            disabled={sagiHintDisabled}
+            onHint={onSagiHint!}
+            compact={isMobile}
+          />
+        ) : null}
         <button
           type="button"
           className={styles.hint}
@@ -69,7 +98,15 @@ export function SpeechBubble({
           <span>English hint</span>
         </button>
       </div>
-      <p lang="de">{germanLine}</p>
+      <p lang="de">
+        <TappableText
+          text={germanLine}
+          glossary={glossary}
+          muted={muted}
+          onWordLookedUp={onWordLookedUp}
+          highlightWordId={highlightWordId}
+        />
+      </p>
       {showHint && englishHint && (
         <div className={styles.translation} lang="en">
           {englishHint}

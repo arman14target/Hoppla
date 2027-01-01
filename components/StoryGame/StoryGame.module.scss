@@ -115,6 +115,15 @@ $chapter-color: #ad5e46;
   display: none;
 }
 
+.boot {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: $muted;
+  font-size: 16px;
+  font-weight: 800;
+}
+
 @media (max-width: 600px) {
   .locked {
     height: 100vh;

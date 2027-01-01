@@ -46,6 +46,23 @@ export type SceneFocus = {
   y: number;
 };
 
+export type SceneHint = {
+  /** Glossary word id to highlight in the speech line when the hint is used. */
+  highlight?: string;
+  removeOptionIds: string[];
+};
+
+export type StoryWarmup = {
+  words: string[];
+  skippable?: boolean;
+};
+
+export type CafeStoryData = {
+  glossary?: string;
+  warmup?: StoryWarmup;
+  scenes: Scene[];
+};
+
 export type Scene = {
   id: string;
   title: string;
@@ -64,6 +81,8 @@ export type Scene = {
   options: SceneOption[];
   correctIndex: number;
   feedback: SceneFeedback[];
+  /** Optional Sagi hint; missing → any two wrong answers, no highlight. */
+  hint?: SceneHint;
 };
 
 export type StoryEndingLine = {

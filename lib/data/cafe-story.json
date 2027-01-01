@@ -1,560 +1,615 @@
-[
-  {
-    "id": "im-cafe-1",
-    "title": "Hallo!",
-    "description": "Sago and Sagi walk into a cozy Munich café. A friendly waiter waves from the counter.",
-    "image": "/scenes/im-cafe/s1-main.png",
-    "correctImage": "/scenes/im-cafe/s1-correct.png",
-    "wrongImages": [
-      null,
-      "/scenes/im-cafe/s1-wrong-gute-nacht.png",
-      "/scenes/im-cafe/s1-wrong-tschuess.png",
-      "/scenes/im-cafe/s1-wrong-danke.png"
+{
+  "glossary": "/data/im-cafe/glossary.json",
+  "warmup": {
+    "words": [
+      "hallo",
+      "kaffee",
+      "tee",
+      "kuchen",
+      "rechnung"
     ],
-    "speaker": "Waiter",
-    "germanLine": "Hallo! Guten Tag!",
-    "englishHint": "Hello! Good day!",
-    "task": "Your task is to say hello back.",
-    "answerSpeaker": "sago",
-    "narratorAudio": "/audio/im-cafe/s1-narrator.mp3",
-    "lineAudio": "/audio/im-cafe/s1-waiter.mp3",
-    "options": [
-      {
-        "id": "opt1",
-        "text": "Hallo! Guten Tag!",
-        "audio": "/audio/im-cafe/s1-opt1.mp3"
-      },
-      {
-        "id": "opt2",
-        "text": "Gute Nacht!",
-        "audio": "/audio/im-cafe/s1-opt2.mp3"
-      },
-      {
-        "id": "opt3",
-        "text": "Tschüss!",
-        "audio": "/audio/im-cafe/s1-opt3.mp3"
-      },
-      {
-        "id": "opt4",
-        "text": "Danke schön!",
-        "audio": "/audio/im-cafe/s1-opt4.mp3"
-      }
-    ],
-    "correctIndex": 0,
-    "feedback": [
-      {
-        "translation": "",
-        "text": "The waiter smiles.",
-        "audio": "/audio/im-cafe/s1-reply-opt1.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Schön, dass ihr da seid!",
-          "englishHint": "Nice to have you here!",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "Good night!",
-        "text": "The waiter looks out the window at the bright sun, and Sagi facepalms.",
-        "audio": "/audio/im-cafe/s1-reply-opt2.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Gute Nacht? Es ist Mittag!",
-          "englishHint": "Good night? It's noon!",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "Bye!",
-        "text": "Sago turns around and walks out, and Sagi pulls him back by the shirt.",
-        "audio": "/audio/im-cafe/s1-reply-opt3.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Äh… bitte?",
-          "englishHint": "Uh… pardon?",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "Thank you!",
-        "text": "The waiter looks around confused, because he hasn't given them anything.",
-        "audio": "/audio/im-cafe/s1-reply-opt4.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Bitte? Ich habe noch nichts gebracht.",
-          "englishHint": "Sorry? I haven't brought anything yet.",
-          "showOnScreen": false
-        }
-      }
-    ],
-    "focus": {
-      "x": 50,
-      "y": 32
-    }
+    "skippable": true
   },
-  {
-    "id": "im-cafe-2",
-    "title": "Der Tisch (The Table)",
-    "description": "The waiter holds up two fingers.",
-    "image": "/scenes/im-cafe/s2-main.png",
-    "correctImage": "/scenes/im-cafe/s2-correct.png",
-    "wrongImages": [
-      null,
-      "/scenes/im-cafe/s2-wrong-zehn.png",
-      "/scenes/im-cafe/s2-wrong-ich-bin-zwei.png",
-      "/scenes/im-cafe/s2-wrong-nein-danke.png"
-    ],
-    "speaker": "Waiter",
-    "germanLine": "Für zwei Personen?",
-    "englishHint": "For two people?",
-    "task": "",
-    "answerSpeaker": "sago",
-    "narratorAudio": "/audio/im-cafe/s2-narrator.mp3",
-    "lineAudio": "/audio/im-cafe/s2-waiter.mp3",
-    "options": [
-      {
-        "id": "opt1",
-        "text": "Ja, für zwei, bitte.",
-        "audio": "/audio/im-cafe/s2-opt1.mp3"
+  "scenes": [
+    {
+      "id": "im-cafe-1",
+      "title": "Hallo!",
+      "description": "Sago and Sagi walk into a cozy Munich café. A friendly waiter waves from the counter.",
+      "image": "/scenes/im-cafe/s1-main.png",
+      "correctImage": "/scenes/im-cafe/s1-correct.png",
+      "wrongImages": [
+        null,
+        "/scenes/im-cafe/s1-wrong-gute-nacht.png",
+        "/scenes/im-cafe/s1-wrong-tschuess.png",
+        "/scenes/im-cafe/s1-wrong-danke.png"
+      ],
+      "speaker": "Waiter",
+      "germanLine": "Hallo! Guten Tag!",
+      "englishHint": "Hello! Good day!",
+      "task": "Your task is to say hello back.",
+      "answerSpeaker": "sago",
+      "narratorAudio": "/audio/im-cafe/s1-narrator.mp3",
+      "lineAudio": "/audio/im-cafe/s1-waiter.mp3",
+      "options": [
+        {
+          "id": "opt1",
+          "text": "Hallo! Guten Tag!",
+          "audio": "/audio/im-cafe/s1-opt1.mp3"
+        },
+        {
+          "id": "opt2",
+          "text": "Gute Nacht!",
+          "audio": "/audio/im-cafe/s1-opt2.mp3"
+        },
+        {
+          "id": "opt3",
+          "text": "Tschüss!",
+          "audio": "/audio/im-cafe/s1-opt3.mp3"
+        },
+        {
+          "id": "opt4",
+          "text": "Danke schön!",
+          "audio": "/audio/im-cafe/s1-opt4.mp3"
+        }
+      ],
+      "correctIndex": 0,
+      "feedback": [
+        {
+          "translation": "",
+          "text": "The waiter smiles.",
+          "audio": "/audio/im-cafe/s1-reply-opt1.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Schön, dass ihr da seid!",
+            "englishHint": "Nice to have you here!",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "Good night!",
+          "text": "The waiter looks out the window at the bright sun, and Sagi facepalms.",
+          "audio": "/audio/im-cafe/s1-reply-opt2.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Gute Nacht? Es ist Mittag!",
+            "englishHint": "Good night? It's noon!",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "Bye!",
+          "text": "Sago turns around and walks out, and Sagi pulls him back by the shirt.",
+          "audio": "/audio/im-cafe/s1-reply-opt3.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Äh… bitte?",
+            "englishHint": "Uh… pardon?",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "Thank you!",
+          "text": "The waiter looks around confused, because he hasn't given them anything.",
+          "audio": "/audio/im-cafe/s1-reply-opt4.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Bitte? Ich habe noch nichts gebracht.",
+            "englishHint": "Sorry? I haven't brought anything yet.",
+            "showOnScreen": false
+          }
+        }
+      ],
+      "focus": {
+        "x": 50,
+        "y": 32
       },
-      {
-        "id": "opt2",
-        "text": "Nein, für zehn.",
-        "audio": "/audio/im-cafe/s2-opt2.mp3"
-      },
-      {
-        "id": "opt3",
-        "text": "Ja, ich bin zwei.",
-        "audio": "/audio/im-cafe/s2-opt3.mp3"
-      },
-      {
-        "id": "opt4",
-        "text": "Nein, danke.",
-        "audio": "/audio/im-cafe/s2-opt4.mp3"
+      "hint": {
+        "highlight": "hallo",
+        "removeOptionIds": [
+          "opt3",
+          "opt4"
+        ]
       }
-    ],
-    "correctIndex": 0,
-    "feedback": [
-      {
-        "translation": "Yes, for two, please.",
-        "text": "He leads them to a small table by the window.",
-        "audio": "/audio/im-cafe/s2-reply-opt1.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Kommt mit, bitte!",
-          "englishHint": "Come with me, please!",
-          "showOnScreen": false
+    },
+    {
+      "id": "im-cafe-2",
+      "title": "Der Tisch (The Table)",
+      "description": "The waiter holds up two fingers.",
+      "image": "/scenes/im-cafe/s2-main.png",
+      "correctImage": "/scenes/im-cafe/s2-correct.png",
+      "wrongImages": [
+        null,
+        "/scenes/im-cafe/s2-wrong-zehn.png",
+        "/scenes/im-cafe/s2-wrong-ich-bin-zwei.png",
+        "/scenes/im-cafe/s2-wrong-nein-danke.png"
+      ],
+      "speaker": "Waiter",
+      "germanLine": "Für zwei Personen?",
+      "englishHint": "For two people?",
+      "task": "",
+      "answerSpeaker": "sago",
+      "narratorAudio": "/audio/im-cafe/s2-narrator.mp3",
+      "lineAudio": "/audio/im-cafe/s2-waiter.mp3",
+      "options": [
+        {
+          "id": "opt1",
+          "text": "Ja, für zwei, bitte.",
+          "audio": "/audio/im-cafe/s2-opt1.mp3"
+        },
+        {
+          "id": "opt2",
+          "text": "Nein, für zehn.",
+          "audio": "/audio/im-cafe/s2-opt2.mp3"
+        },
+        {
+          "id": "opt3",
+          "text": "Ja, ich bin zwei.",
+          "audio": "/audio/im-cafe/s2-opt3.mp3"
+        },
+        {
+          "id": "opt4",
+          "text": "Nein, danke.",
+          "audio": "/audio/im-cafe/s2-opt4.mp3"
         }
+      ],
+      "correctIndex": 0,
+      "feedback": [
+        {
+          "translation": "Yes, for two, please.",
+          "text": "He leads them to a small table by the window.",
+          "audio": "/audio/im-cafe/s2-reply-opt1.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Kommt mit, bitte!",
+            "englishHint": "Come with me, please!",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "No, for ten.",
+          "text": "He pushes together a giant table, and Sago and Sagi sit alone at the end, looking tiny.",
+          "audio": "/audio/im-cafe/s2-reply-opt2.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Zehn Personen?!",
+            "englishHint": "Ten people?!",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "Yes, I am two.",
+          "text": "The waiter looks Sago up and down, and Sagi gives him a deadpan stare.",
+          "audio": "/audio/im-cafe/s2-reply-opt3.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Zwei… Jahre?",
+            "englishHint": "Two… years old?",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "No, thanks.",
+          "text": "The waiter shrugs and walks away, leaving them standing awkwardly.",
+          "audio": "/audio/im-cafe/s2-reply-opt4.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Hm. Okay…",
+            "englishHint": "Hm. Okay…",
+            "showOnScreen": false
+          }
+        }
+      ],
+      "focus": {
+        "x": 52,
+        "y": 30
       },
-      {
-        "translation": "No, for ten.",
-        "text": "He pushes together a giant table, and Sago and Sagi sit alone at the end, looking tiny.",
-        "audio": "/audio/im-cafe/s2-reply-opt2.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Zehn Personen?!",
-          "englishHint": "Ten people?!",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "Yes, I am two.",
-        "text": "The waiter looks Sago up and down, and Sagi gives him a deadpan stare.",
-        "audio": "/audio/im-cafe/s2-reply-opt3.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Zwei… Jahre?",
-          "englishHint": "Two… years old?",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "No, thanks.",
-        "text": "The waiter shrugs and walks away, leaving them standing awkwardly.",
-        "audio": "/audio/im-cafe/s2-reply-opt4.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Hm. Okay…",
-          "englishHint": "Hm. Okay…",
-          "showOnScreen": false
-        }
+      "hint": {
+        "highlight": "zwei",
+        "removeOptionIds": [
+          "opt2",
+          "opt3"
+        ]
       }
-    ],
-    "focus": {
-      "x": 52,
-      "y": 30
+    },
+    {
+      "id": "im-cafe-3",
+      "title": "Kaffee (Coffee)",
+      "description": "They're sitting with menus. The waiter has his notepad out.",
+      "image": "/scenes/im-cafe/s3-main.png",
+      "correctImage": "/scenes/im-cafe/s3-correct.png",
+      "wrongImages": [
+        null,
+        "/scenes/im-cafe/s3-wrong-ich-bin-ein-kaffee.png",
+        "/scenes/im-cafe/s3-wrong-bahnhof.png",
+        "/scenes/im-cafe/s3-wrong-tschuess.png"
+      ],
+      "speaker": "Waiter",
+      "germanLine": "Was möchtet ihr trinken?",
+      "englishHint": "What would you like to drink?",
+      "task": "Your task is to help Sago order a coffee.",
+      "answerSpeaker": "sago",
+      "narratorAudio": "/audio/im-cafe/s3-narrator.mp3",
+      "lineAudio": "/audio/im-cafe/s3-waiter.mp3",
+      "options": [
+        {
+          "id": "opt1",
+          "text": "Ich hätte gern einen Kaffee, bitte.",
+          "audio": "/audio/im-cafe/s3-opt1.mp3"
+        },
+        {
+          "id": "opt2",
+          "text": "Ich bin ein Kaffee.",
+          "audio": "/audio/im-cafe/s3-opt2.mp3"
+        },
+        {
+          "id": "opt3",
+          "text": "Wo ist der Bahnhof?",
+          "audio": "/audio/im-cafe/s3-opt3.mp3"
+        },
+        {
+          "id": "opt4",
+          "text": "Tschüss, danke!",
+          "audio": "/audio/im-cafe/s3-opt4.mp3"
+        }
+      ],
+      "correctIndex": 0,
+      "feedback": [
+        {
+          "translation": "I'd like a coffee, please.",
+          "text": "",
+          "audio": "/audio/im-cafe/s3-reply-opt1.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Einen Kaffee. Gern!",
+            "englishHint": "A coffee. Certainly!",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "I am a coffee.",
+          "text": "Sago appears with a coffee cup on his head, and the waiter's pen freezes.",
+          "audio": "/audio/im-cafe/s3-reply-opt2.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Äh… ein Kaffee?",
+            "englishHint": "Uh… a coffee?",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "Where is the train station?",
+          "text": "The waiter points to the door, and Sago almost gets up.",
+          "audio": "/audio/im-cafe/s3-reply-opt3.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Der Bahnhof? Da draußen!",
+            "englishHint": "The train station? Out there!",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "Bye, thanks!",
+          "text": "The waiter closes his notepad and leaves.",
+          "audio": "/audio/im-cafe/s3-reply-opt4.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Okay… Tschüss!",
+            "englishHint": "Okay… bye!",
+            "showOnScreen": false
+          }
+        }
+      ],
+      "focus": {
+        "x": 50,
+        "y": 32
+      },
+      "hint": {
+        "highlight": "trinken",
+        "removeOptionIds": [
+          "opt3",
+          "opt4"
+        ]
+      }
+    },
+    {
+      "id": "im-cafe-4",
+      "title": "Tee für Sagi (Tea for Sagi)",
+      "description": "Sagi is thinking, with a little teacup in a thought bubble.",
+      "image": "/scenes/im-cafe/s4-main.png",
+      "correctImage": "/scenes/im-cafe/s4-correct.png",
+      "wrongImages": [
+        null,
+        "/scenes/im-cafe/s4-wrong-teller.png",
+        "/scenes/im-cafe/s4-wrong-tisch.png",
+        "/scenes/im-cafe/s4-wrong-hund.png"
+      ],
+      "speaker": "Waiter",
+      "germanLine": "Und du, Sagi? Was möchtest du?",
+      "englishHint": "And you, Sagi? What would you like?",
+      "task": "Your task is to help Sagi order tea.",
+      "answerSpeaker": "sagi",
+      "narratorAudio": "/audio/im-cafe/s4-narrator.mp3",
+      "lineAudio": "/audio/im-cafe/s4-waiter.mp3",
+      "options": [
+        {
+          "id": "opt1",
+          "text": "Einen Tee, bitte.",
+          "audio": "/audio/im-cafe/s4-opt1.mp3"
+        },
+        {
+          "id": "opt2",
+          "text": "Einen Teller, bitte.",
+          "audio": "/audio/im-cafe/s4-opt2.mp3"
+        },
+        {
+          "id": "opt3",
+          "text": "Einen Tisch, bitte.",
+          "audio": "/audio/im-cafe/s4-opt3.mp3"
+        },
+        {
+          "id": "opt4",
+          "text": "Einen Hund, bitte.",
+          "audio": "/audio/im-cafe/s4-opt4.mp3"
+        }
+      ],
+      "correctIndex": 0,
+      "feedback": [
+        {
+          "translation": "A tea, please.",
+          "text": "",
+          "audio": "/audio/im-cafe/s4-reply-opt1.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ein Tee für dich. Bitte schön!",
+            "englishHint": "A tea for you. Here you go!",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "A plate, please.",
+          "text": "The waiter brings an empty plate, and Sagi looks very disappointed.",
+          "audio": "/audio/im-cafe/s4-reply-opt2.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ein Teller. Bitte schön.",
+            "englishHint": "A plate. Here you go.",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "A table, please.",
+          "text": "A second table gets squeezed in next to theirs.",
+          "audio": "/audio/im-cafe/s4-reply-opt3.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Noch ein Tisch? Okay…",
+            "englishHint": "Another table? Okay…",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "A dog, please.",
+          "text": "The waiter brings a dachshund. Sago is thrilled, and Sagi is not.",
+          "audio": "/audio/im-cafe/s4-reply-opt4.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ein Hund? Äh… bitte schön.",
+            "englishHint": "A dog? Uh… here you go.",
+            "showOnScreen": false
+          }
+        }
+      ],
+      "focus": {
+        "x": 50,
+        "y": 30
+      },
+      "hint": {
+        "highlight": "moechtest",
+        "removeOptionIds": [
+          "opt3",
+          "opt4"
+        ]
+      }
+    },
+    {
+      "id": "im-cafe-5",
+      "title": "Kuchen? (Cake?)",
+      "description": "The waiter shows them a glass case full of cakes.",
+      "image": "/scenes/im-cafe/s5-main.png",
+      "correctImage": "/scenes/im-cafe/s5-correct.png",
+      "wrongImages": [
+        null,
+        "/scenes/im-cafe/s5-wrong-zehn-kuchen.png",
+        "/scenes/im-cafe/s5-wrong-muede.png",
+        "/scenes/im-cafe/s5-wrong-kalt.png"
+      ],
+      "speaker": "Waiter",
+      "germanLine": "Möchtet ihr auch Kuchen?",
+      "englishHint": "Would you also like cake?",
+      "task": "",
+      "answerSpeaker": "sago",
+      "narratorAudio": "/audio/im-cafe/s5-narrator.mp3",
+      "lineAudio": "/audio/im-cafe/s5-waiter.mp3",
+      "options": [
+        {
+          "id": "opt1",
+          "text": "Ja, gern! Einen Apfelkuchen, bitte.",
+          "audio": "/audio/im-cafe/s5-opt1.mp3"
+        },
+        {
+          "id": "opt2",
+          "text": "Ja, zehn Kuchen, bitte!",
+          "audio": "/audio/im-cafe/s5-opt2.mp3"
+        },
+        {
+          "id": "opt3",
+          "text": "Nein, ich bin müde.",
+          "audio": "/audio/im-cafe/s5-opt3.mp3"
+        },
+        {
+          "id": "opt4",
+          "text": "Der Kuchen ist kalt.",
+          "audio": "/audio/im-cafe/s5-opt4.mp3"
+        }
+      ],
+      "correctIndex": 0,
+      "feedback": [
+        {
+          "translation": "Yes, please! An apple cake, please.",
+          "text": "",
+          "audio": "/audio/im-cafe/s5-reply-opt1.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Gern! Ein Stück Apfelkuchen.",
+            "englishHint": "Certainly! A slice of apple cake.",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "Yes, ten cakes, please!",
+          "text": "The table is buried in cakes. Sago is happy, and Sagi is shocked.",
+          "audio": "/audio/im-cafe/s5-reply-opt2.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Zehn Kuchen?!",
+            "englishHint": "Ten cakes?!",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "No, I'm tired.",
+          "text": "The waiter brings Sago a pillow, and he falls asleep on the table.",
+          "audio": "/audio/im-cafe/s5-reply-opt3.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Schlafen? Hier im Café?",
+            "englishHint": "Sleeping? Here in the café?",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "The cake is cold.",
+          "text": "Sago does his freezing shiver face, and the waiter is offended.",
+          "audio": "/audio/im-cafe/s5-reply-opt4.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Kalt?! Der Kuchen ist frisch!",
+            "englishHint": "Cold?! The cake is fresh!",
+            "showOnScreen": false
+          }
+        }
+      ],
+      "focus": {
+        "x": 48,
+        "y": 32
+      },
+      "hint": {
+        "highlight": "kuchen",
+        "removeOptionIds": [
+          "opt2",
+          "opt3"
+        ]
+      }
+    },
+    {
+      "id": "im-cafe-6",
+      "title": "Bezahlen (Paying)",
+      "description": "Empty cups and plates. Sago reaches for his wallet.",
+      "image": "/scenes/im-cafe/s6-main.png",
+      "correctImage": "/scenes/im-cafe/s6-correct.png",
+      "wrongImages": [
+        null,
+        "/scenes/im-cafe/s6-wrong-noch-kaffee.png",
+        "/scenes/im-cafe/s6-wrong-guten-morgen.png",
+        "/scenes/im-cafe/s6-wrong-wie-heisst-du.png"
+      ],
+      "speaker": "Waiter",
+      "germanLine": "War alles gut?",
+      "englishHint": "Was everything good?",
+      "task": "Your task is to ask for the bill.",
+      "answerSpeaker": "sago",
+      "narratorAudio": "/audio/im-cafe/s6-narrator.mp3",
+      "lineAudio": "/audio/im-cafe/s6-waiter.mp3",
+      "options": [
+        {
+          "id": "opt1",
+          "text": "Die Rechnung, bitte.",
+          "audio": "/audio/im-cafe/s6-opt1.mp3"
+        },
+        {
+          "id": "opt2",
+          "text": "Noch einen Kaffee, bitte.",
+          "audio": "/audio/im-cafe/s6-opt2.mp3"
+        },
+        {
+          "id": "opt3",
+          "text": "Guten Morgen!",
+          "audio": "/audio/im-cafe/s6-opt3.mp3"
+        },
+        {
+          "id": "opt4",
+          "text": "Wie heißt du?",
+          "audio": "/audio/im-cafe/s6-opt4.mp3"
+        }
+      ],
+      "correctIndex": 0,
+      "feedback": [
+        {
+          "translation": "The bill, please.",
+          "text": "",
+          "audio": "/audio/im-cafe/s6-reply-opt1.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Das macht 12 Euro 50.",
+            "englishHint": "That's 12.50 euros.",
+            "showOnScreen": true
+          }
+        },
+        {
+          "translation": "Another coffee, please.",
+          "text": "Sago gets jittery, with shaky eyes and trembling hands.",
+          "audio": "/audio/im-cafe/s6-reply-opt2.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Noch ein Kaffee? Wirklich?",
+            "englishHint": "Another coffee? Really?",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "Good morning!",
+          "text": "The waiter checks the clock, and Sagi hides behind the menu.",
+          "audio": "/audio/im-cafe/s6-reply-opt3.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Guten Morgen? Es ist Nachmittag!",
+            "englishHint": "Good morning? It's afternoon!",
+            "showOnScreen": false
+          }
+        },
+        {
+          "translation": "What's your name?",
+          "text": "He smiles and leaves without bringing the bill.",
+          "audio": "/audio/im-cafe/s6-reply-opt4.mp3",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ich heiße Max.",
+            "englishHint": "My name is Max.",
+            "showOnScreen": true
+          }
+        }
+      ],
+      "focus": {
+        "x": 50,
+        "y": 22
+      },
+      "hint": {
+        "highlight": "bezahlen",
+        "removeOptionIds": [
+          "opt3",
+          "opt4"
+        ]
+      }
     }
-  },
-  {
-    "id": "im-cafe-3",
-    "title": "Kaffee (Coffee)",
-    "description": "They're sitting with menus. The waiter has his notepad out.",
-    "image": "/scenes/im-cafe/s3-main.png",
-    "correctImage": "/scenes/im-cafe/s3-correct.png",
-    "wrongImages": [
-      null,
-      "/scenes/im-cafe/s3-wrong-ich-bin-ein-kaffee.png",
-      "/scenes/im-cafe/s3-wrong-bahnhof.png",
-      "/scenes/im-cafe/s3-wrong-tschuess.png"
-    ],
-    "speaker": "Waiter",
-    "germanLine": "Was möchtet ihr trinken?",
-    "englishHint": "What would you like to drink?",
-    "task": "Your task is to help Sago order a coffee.",
-    "answerSpeaker": "sago",
-    "narratorAudio": "/audio/im-cafe/s3-narrator.mp3",
-    "lineAudio": "/audio/im-cafe/s3-waiter.mp3",
-    "options": [
-      {
-        "id": "opt1",
-        "text": "Ich hätte gern einen Kaffee, bitte.",
-        "audio": "/audio/im-cafe/s3-opt1.mp3"
-      },
-      {
-        "id": "opt2",
-        "text": "Ich bin ein Kaffee.",
-        "audio": "/audio/im-cafe/s3-opt2.mp3"
-      },
-      {
-        "id": "opt3",
-        "text": "Wo ist der Bahnhof?",
-        "audio": "/audio/im-cafe/s3-opt3.mp3"
-      },
-      {
-        "id": "opt4",
-        "text": "Tschüss, danke!",
-        "audio": "/audio/im-cafe/s3-opt4.mp3"
-      }
-    ],
-    "correctIndex": 0,
-    "feedback": [
-      {
-        "translation": "I'd like a coffee, please.",
-        "text": "",
-        "audio": "/audio/im-cafe/s3-reply-opt1.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Einen Kaffee. Gern!",
-          "englishHint": "A coffee. Certainly!",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "I am a coffee.",
-        "text": "Sago appears with a coffee cup on his head, and the waiter's pen freezes.",
-        "audio": "/audio/im-cafe/s3-reply-opt2.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Äh… ein Kaffee?",
-          "englishHint": "Uh… a coffee?",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "Where is the train station?",
-        "text": "The waiter points to the door, and Sago almost gets up.",
-        "audio": "/audio/im-cafe/s3-reply-opt3.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Der Bahnhof? Da draußen!",
-          "englishHint": "The train station? Out there!",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "Bye, thanks!",
-        "text": "The waiter closes his notepad and leaves.",
-        "audio": "/audio/im-cafe/s3-reply-opt4.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Okay… Tschüss!",
-          "englishHint": "Okay… bye!",
-          "showOnScreen": false
-        }
-      }
-    ],
-    "focus": {
-      "x": 50,
-      "y": 32
-    }
-  },
-  {
-    "id": "im-cafe-4",
-    "title": "Tee für Sagi (Tea for Sagi)",
-    "description": "Sagi is thinking, with a little teacup in a thought bubble.",
-    "image": "/scenes/im-cafe/s4-main.png",
-    "correctImage": "/scenes/im-cafe/s4-correct.png",
-    "wrongImages": [
-      null,
-      "/scenes/im-cafe/s4-wrong-teller.png",
-      "/scenes/im-cafe/s4-wrong-tisch.png",
-      "/scenes/im-cafe/s4-wrong-hund.png"
-    ],
-    "speaker": "Waiter",
-    "germanLine": "Und du, Sagi? Was möchtest du?",
-    "englishHint": "And you, Sagi? What would you like?",
-    "task": "Your task is to help Sagi order tea.",
-    "answerSpeaker": "sagi",
-    "narratorAudio": "/audio/im-cafe/s4-narrator.mp3",
-    "lineAudio": "/audio/im-cafe/s4-waiter.mp3",
-    "options": [
-      {
-        "id": "opt1",
-        "text": "Einen Tee, bitte.",
-        "audio": "/audio/im-cafe/s4-opt1.mp3"
-      },
-      {
-        "id": "opt2",
-        "text": "Einen Teller, bitte.",
-        "audio": "/audio/im-cafe/s4-opt2.mp3"
-      },
-      {
-        "id": "opt3",
-        "text": "Einen Tisch, bitte.",
-        "audio": "/audio/im-cafe/s4-opt3.mp3"
-      },
-      {
-        "id": "opt4",
-        "text": "Einen Hund, bitte.",
-        "audio": "/audio/im-cafe/s4-opt4.mp3"
-      }
-    ],
-    "correctIndex": 0,
-    "feedback": [
-      {
-        "translation": "A tea, please.",
-        "text": "",
-        "audio": "/audio/im-cafe/s4-reply-opt1.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Ein Tee für dich. Bitte schön!",
-          "englishHint": "A tea for you. Here you go!",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "A plate, please.",
-        "text": "The waiter brings an empty plate, and Sagi looks very disappointed.",
-        "audio": "/audio/im-cafe/s4-reply-opt2.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Ein Teller. Bitte schön.",
-          "englishHint": "A plate. Here you go.",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "A table, please.",
-        "text": "A second table gets squeezed in next to theirs.",
-        "audio": "/audio/im-cafe/s4-reply-opt3.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Noch ein Tisch? Okay…",
-          "englishHint": "Another table? Okay…",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "A dog, please.",
-        "text": "The waiter brings a dachshund. Sago is thrilled, and Sagi is not.",
-        "audio": "/audio/im-cafe/s4-reply-opt4.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Ein Hund? Äh… bitte schön.",
-          "englishHint": "A dog? Uh… here you go.",
-          "showOnScreen": false
-        }
-      }
-    ],
-    "focus": {
-      "x": 50,
-      "y": 30
-    }
-  },
-  {
-    "id": "im-cafe-5",
-    "title": "Kuchen? (Cake?)",
-    "description": "The waiter shows them a glass case full of cakes.",
-    "image": "/scenes/im-cafe/s5-main.png",
-    "correctImage": "/scenes/im-cafe/s5-correct.png",
-    "wrongImages": [
-      null,
-      "/scenes/im-cafe/s5-wrong-zehn-kuchen.png",
-      "/scenes/im-cafe/s5-wrong-muede.png",
-      "/scenes/im-cafe/s5-wrong-kalt.png"
-    ],
-    "speaker": "Waiter",
-    "germanLine": "Möchtet ihr auch Kuchen?",
-    "englishHint": "Would you also like cake?",
-    "task": "",
-    "answerSpeaker": "sago",
-    "narratorAudio": "/audio/im-cafe/s5-narrator.mp3",
-    "lineAudio": "/audio/im-cafe/s5-waiter.mp3",
-    "options": [
-      {
-        "id": "opt1",
-        "text": "Ja, gern! Einen Apfelkuchen, bitte.",
-        "audio": "/audio/im-cafe/s5-opt1.mp3"
-      },
-      {
-        "id": "opt2",
-        "text": "Ja, zehn Kuchen, bitte!",
-        "audio": "/audio/im-cafe/s5-opt2.mp3"
-      },
-      {
-        "id": "opt3",
-        "text": "Nein, ich bin müde.",
-        "audio": "/audio/im-cafe/s5-opt3.mp3"
-      },
-      {
-        "id": "opt4",
-        "text": "Der Kuchen ist kalt.",
-        "audio": "/audio/im-cafe/s5-opt4.mp3"
-      }
-    ],
-    "correctIndex": 0,
-    "feedback": [
-      {
-        "translation": "Yes, please! An apple cake, please.",
-        "text": "",
-        "audio": "/audio/im-cafe/s5-reply-opt1.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Gern! Ein Stück Apfelkuchen.",
-          "englishHint": "Certainly! A slice of apple cake.",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "Yes, ten cakes, please!",
-        "text": "The table is buried in cakes. Sago is happy, and Sagi is shocked.",
-        "audio": "/audio/im-cafe/s5-reply-opt2.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Zehn Kuchen?!",
-          "englishHint": "Ten cakes?!",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "No, I'm tired.",
-        "text": "The waiter brings Sago a pillow, and he falls asleep on the table.",
-        "audio": "/audio/im-cafe/s5-reply-opt3.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Schlafen? Hier im Café?",
-          "englishHint": "Sleeping? Here in the café?",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "The cake is cold.",
-        "text": "Sago does his freezing shiver face, and the waiter is offended.",
-        "audio": "/audio/im-cafe/s5-reply-opt4.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Kalt?! Der Kuchen ist frisch!",
-          "englishHint": "Cold?! The cake is fresh!",
-          "showOnScreen": false
-        }
-      }
-    ],
-    "focus": {
-      "x": 48,
-      "y": 32
-    }
-  },
-  {
-    "id": "im-cafe-6",
-    "title": "Bezahlen (Paying)",
-    "description": "Empty cups and plates. Sago reaches for his wallet.",
-    "image": "/scenes/im-cafe/s6-main.png",
-    "correctImage": "/scenes/im-cafe/s6-correct.png",
-    "wrongImages": [
-      null,
-      "/scenes/im-cafe/s6-wrong-noch-kaffee.png",
-      "/scenes/im-cafe/s6-wrong-guten-morgen.png",
-      "/scenes/im-cafe/s6-wrong-wie-heisst-du.png"
-    ],
-    "speaker": "Waiter",
-    "germanLine": "War alles gut?",
-    "englishHint": "Was everything good?",
-    "task": "Your task is to ask for the bill.",
-    "answerSpeaker": "sago",
-    "narratorAudio": "/audio/im-cafe/s6-narrator.mp3",
-    "lineAudio": "/audio/im-cafe/s6-waiter.mp3",
-    "options": [
-      {
-        "id": "opt1",
-        "text": "Die Rechnung, bitte.",
-        "audio": "/audio/im-cafe/s6-opt1.mp3"
-      },
-      {
-        "id": "opt2",
-        "text": "Noch einen Kaffee, bitte.",
-        "audio": "/audio/im-cafe/s6-opt2.mp3"
-      },
-      {
-        "id": "opt3",
-        "text": "Guten Morgen!",
-        "audio": "/audio/im-cafe/s6-opt3.mp3"
-      },
-      {
-        "id": "opt4",
-        "text": "Wie heißt du?",
-        "audio": "/audio/im-cafe/s6-opt4.mp3"
-      }
-    ],
-    "correctIndex": 0,
-    "feedback": [
-      {
-        "translation": "The bill, please.",
-        "text": "",
-        "audio": "/audio/im-cafe/s6-reply-opt1.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Das macht 12 Euro 50.",
-          "englishHint": "That's 12.50 euros.",
-          "showOnScreen": true
-        }
-      },
-      {
-        "translation": "Another coffee, please.",
-        "text": "Sago gets jittery, with shaky eyes and trembling hands.",
-        "audio": "/audio/im-cafe/s6-reply-opt2.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Noch ein Kaffee? Wirklich?",
-          "englishHint": "Another coffee? Really?",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "Good morning!",
-        "text": "The waiter checks the clock, and Sagi hides behind the menu.",
-        "audio": "/audio/im-cafe/s6-reply-opt3.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Guten Morgen? Es ist Nachmittag!",
-          "englishHint": "Good morning? It's afternoon!",
-          "showOnScreen": false
-        }
-      },
-      {
-        "translation": "What's your name?",
-        "text": "He smiles and leaves without bringing the bill.",
-        "audio": "/audio/im-cafe/s6-reply-opt4.mp3",
-        "reply": {
-          "speaker": "Waiter",
-          "germanLine": "Ich heiße Max.",
-          "englishHint": "My name is Max.",
-          "showOnScreen": true
-        }
-      }
-    ],
-    "focus": {
-      "x": 50,
-      "y": 22
-    }
-  }
-]
+  ]
+}

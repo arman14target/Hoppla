@@ -164,6 +164,15 @@ export function StoryCard({ story, featured = false }: StoryCardProps) {
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </Link>
+        {story.slug === "im-cafe" ? (
+          <Link
+            href={`/story/${story.slug}?practice=1`}
+            className={styles.practice}
+            onClick={() => audioController.unlock()}
+          >
+            Practice words
+          </Link>
+        ) : null}
       </div>
     </article>
   );

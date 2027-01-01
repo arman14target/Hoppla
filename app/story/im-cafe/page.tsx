@@ -1,9 +1,11 @@
 import { Suspense } from "react";
-import { StoryGame } from "@/components/StoryGame";
-import type { Scene, StoryEnding } from "@/lib/types";
-import cafeStoryData from "@/lib/data/cafe-story.json";
+import { StoryGameClient } from "./StoryGameClient";
+import type { Scene, StoryEnding, StoryWarmup } from "@/lib/types";
+import { cafeStory } from "@/lib/data/cafe-story";
 import cafeEndingData from "@/lib/data/cafe-ending.json";
+import glossaryData from "@/lib/data/im-cafe/glossary.json";
 import { versionedAsset } from "@/lib/asset-versions";
+import { normalizeGlossary } from "@/lib/glossary/load-glossary";
 
 export const metadata = {
   title: "Im Café – Hoppla German Stories",
@@ -46,13 +48,21 @@ function applyEndingVersions(ending: StoryEnding): StoryEnding {
 }
 
 export default function ImCafePage() {
-  const scenes = applyAssetVersions(cafeStoryData as Scene[]);
+  const scenes = applyAssetVersions(cafeStory.scenes);
   const ending = applyEndingVersions(cafeEndingData as StoryEnding);
+  const glossary = normalizeGlossary(glossaryData);
+  const warmup: StoryWarmup | undefined = cafeStory.warmup;
 
   return (
     <div data-app-shell>
       <Suspense fallback={<StoryLoader />}>
-        <StoryGame scenes={scenes} storyTitle="Im Café" ending={ending} />
+        <StoryGameClient
+          scenes={scenes}
+          storyTitle="Im Café"
+          ending={ending}
+          glossary={glossary}
+          warmup={warmup}
+        />
       </Suspense>
     </div>
   );

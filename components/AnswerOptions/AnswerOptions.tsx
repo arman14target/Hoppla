@@ -13,6 +13,8 @@ type AnswerOptionsProps = {
   muted?: boolean;
   onSelect: (index: number) => void;
   onPreview?: (index: number) => void;
+  /** Option ids removed by Sagi hint — stay in place but faded/disabled. */
+  removedOptionIds?: ReadonlySet<string> | string[];
 };
 
 export function AnswerOptions({
@@ -22,19 +24,28 @@ export function AnswerOptions({
   muted,
   onSelect,
   onPreview,
+  removedOptionIds,
 }: AnswerOptionsProps) {
+  const removed = removedOptionIds
+    ? removedOptionIds instanceof Set
+      ? removedOptionIds
+      : new Set(removedOptionIds)
+    : null;
+
   return (
     <section className={styles.options} aria-label="Choose a response">
       {options.map((option, displayIndex) => {
         const isSelected = selectedIndex === displayIndex;
         const showCorrect = gameState === "correct" && isSelected;
         const showWrong = gameState === "wrong" && isSelected;
+        const isRemoved = Boolean(removed?.has(option.id));
 
         let optionClass = styles.option;
         if (showCorrect) optionClass += ` ${styles.correct}`;
         if (showWrong) optionClass += ` ${styles.wrong}`;
+        if (isRemoved) optionClass += ` ${styles.removed}`;
 
-        const isDisabled = gameState !== "playing";
+        const isDisabled = gameState !== "playing" || isRemoved;
         const canPreview = Boolean(onPreview && isPlayableAudio(option.audio));
 
         return (
@@ -45,6 +56,8 @@ export function AnswerOptions({
               onClick={() => onSelect(displayIndex)}
               disabled={isDisabled}
               aria-pressed={isSelected}
+              aria-hidden={isRemoved || undefined}
+              tabIndex={isRemoved ? -1 : undefined}
               lang="de"
             >
               <span className={styles.key}>
