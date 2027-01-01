@@ -404,48 +404,57 @@
   "am": {
     "id": "am",
     "de": "am",
-    "en": "at / by"
+    "en": "at / by",
+    "audio": "/audio/im-cafe/words/am.mp3"
   },
   "fenster": {
     "id": "fenster",
     "de": "Fenster",
     "article": "das",
-    "en": "window"
+    "en": "window",
+    "audio": "/audio/im-cafe/words/fenster.mp3"
   },
   "frei": {
     "id": "frei",
     "de": "frei",
-    "en": "free / available"
+    "en": "free / available",
+    "audio": "/audio/im-cafe/words/frei.mp3"
   },
   "besetzt": {
     "id": "besetzt",
     "de": "besetzt",
-    "en": "occupied"
+    "en": "occupied",
+    "audio": "/audio/im-cafe/words/besetzt.mp3"
   },
   "nur": {
     "id": "nur",
     "de": "nur",
-    "en": "only"
+    "en": "only",
+    "audio": "/audio/im-cafe/words/nur.mp3"
   },
   "stuhl": {
     "id": "stuhl",
     "de": "Stuhl",
     "article": "der",
-    "en": "chair"
+    "en": "chair",
+    "audio": "/audio/im-cafe/words/stuhl.mp3"
   },
   "zu": {
     "id": "zu",
     "de": "zu",
-    "en": "too"
+    "en": "too",
+    "audio": "/audio/im-cafe/words/zu.mp3"
   },
   "klein": {
     "id": "klein",
     "de": "klein",
-    "en": "small"
+    "en": "small",
+    "audio": "/audio/im-cafe/words/klein.mp3"
   },
   "gross": {
     "id": "gross",
     "de": "groß",
-    "en": "big"
+    "en": "big",
+    "audio": "/audio/im-cafe/words/gross.mp3"
   }
 }

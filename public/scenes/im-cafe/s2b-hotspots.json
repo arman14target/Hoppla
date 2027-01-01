@@ -1,42 +1,41 @@
 {
-  "image": "/scenes/im-cafe/s2b-main.png",
+  "image": "s2b-main.png",
   "focus": {
     "x": 50,
     "y": 50
   },
-  "note": "Placeholder coordinates for review. Designer replaces this file and story JSON hotspots together.",
   "hotspots": [
     {
       "id": "fenster",
       "shape": "rect",
-      "x": 10,
-      "y": 31,
-      "w": 38,
-      "h": 21
+      "x": 11.7,
+      "y": 38.6,
+      "w": 33.1,
+      "h": 11.9
     },
     {
       "id": "besetzt",
       "shape": "rect",
-      "x": 52,
-      "y": 31,
-      "w": 38,
-      "h": 21
+      "x": 54.7,
+      "y": 30.9,
+      "w": 35.0,
+      "h": 23.3
     },
     {
       "id": "klein",
       "shape": "rect",
-      "x": 10,
-      "y": 55,
-      "w": 38,
-      "h": 20
+      "x": 10.8,
+      "y": 57.5,
+      "w": 25.0,
+      "h": 14.5
     },
     {
       "id": "gross",
       "shape": "rect",
-      "x": 52,
-      "y": 55,
-      "w": 38,
-      "h": 20
+      "x": 53.9,
+      "y": 54.2,
+      "w": 35.8,
+      "h": 19.8
     }
   ]
 }

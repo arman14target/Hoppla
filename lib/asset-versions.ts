@@ -18,9 +18,13 @@ export const assetVersions: Record<string, string> = {
   "/scenes/im-cafe/s6-wrong-wie-heisst-du.png": "220bb1fa",
   "/scenes/im-cafe/words/hallo.webp": "cf0220fe",
   "/ui/sagi-hint.webp": "184d0ad1",
-  // Table mini-game 2b — placeholder main art (layout off); finals pending.
-  "/scenes/im-cafe/s2b-main.png": "44e52154",
-  // Temporary long-table wrong image until s2b-wrong-gross.png lands.
+  // Table mini-game 2b final art (Designer handoff).
+  "/scenes/im-cafe/s2b-main.png": "90f56600",
+  "/scenes/im-cafe/s2b-correct.png": "8f8dc697",
+  "/scenes/im-cafe/s2b-wrong-besetzt.png": "283c04f0",
+  "/scenes/im-cafe/s2b-wrong-klein.png": "1a7ad8b0",
+  "/scenes/im-cafe/s2b-wrong-gross.png": "428cb54d",
+  // Scene 2 giant-table wrong image (still used by choice scene 2).
   "/scenes/im-cafe/s2-wrong-zehn.png": "3dfdec40",
   // Cake mini-game final art (Designer s5b handoff).
   "/scenes/im-cafe/s5b-main.png": "251252bf",
