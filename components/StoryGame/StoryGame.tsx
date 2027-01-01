@@ -1,7 +1,21 @@
 "use client";
 
-import { useState, useCallback, useMemo, useSyncExternalStore, useEffect, useRef } from "react";
-import type { Scene, ShuffledOption, StoryEnding as StoryEndingData } from "@/lib/types";
+import {
+  useState,
+  useCallback,
+  useMemo,
+  useSyncExternalStore,
+  useEffect,
+  useRef,
+} from "react";
+import { useRouter } from "next/navigation";
+import type {
+  Scene,
+  ShuffledOption,
+  StoryEnding as StoryEndingData,
+  StoryWarmup,
+} from "@/lib/types";
+import type { Glossary } from "@/lib/glossary/types";
 import { withBasePath } from "@/lib/public-asset";
 import { audioController } from "@/lib/audio/controller";
 import {
@@ -14,6 +28,13 @@ import {
   getMuteSnapshot,
   subscribeMute,
 } from "@/lib/audio/mute-store";
+import { imCafeMechanics } from "@/lib/data/im-cafe-mechanics";
+import {
+  getWarmupSeenServerSnapshot,
+  getWarmupSeenSnapshot,
+  markWarmupSeen,
+  subscribeWarmup,
+} from "@/lib/warmup-storage";
 import { StoryHeader } from "@/components/StoryHeader";
 import { SceneImage } from "@/components/SceneImage";
 import { SpeechBubble } from "@/components/SpeechBubble";
@@ -22,14 +43,20 @@ import { FeedbackBar } from "@/components/FeedbackBar";
 import { OutOfHeartsModal } from "@/components/OutOfHeartsModal";
 import { StoryComplete } from "@/components/StoryComplete";
 import { StoryEnding } from "@/components/StoryEnding";
+import { WordWarmup, buildWarmupWords } from "@/components/WordWarmup";
 import styles from "./StoryGame.module.scss";
 
 type GameState = "playing" | "correct" | "wrong" | "complete";
+type Screen = "warmup" | "story";
 
 type StoryGameProps = {
   scenes: Scene[];
   storyTitle: string;
   ending?: StoryEndingData;
+  glossary?: Glossary;
+  warmup?: StoryWarmup;
+  forceWarmup?: boolean;
+  storySlug?: string;
 };
 
 function shuffleArray<T>(arr: T[]): T[] {
@@ -110,8 +137,56 @@ function preloadImages(images: string[], onAllLoaded: () => void): () => void {
   };
 }
 
-export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
+function pickHintRemovals(
+  scene: Scene,
+  shuffled: ShuffledOption[],
+  configuredIds?: string[]
+): string[] {
+  const wrong = shuffled.filter((option) => option.originalIndex !== scene.correctIndex);
+  if (configuredIds && configuredIds.length > 0) {
+    const present = configuredIds.filter((id) =>
+      wrong.some((option) => option.id === id)
+    );
+    if (present.length >= 2) return present.slice(0, 2);
+    if (present.length === 1) {
+      const extra = wrong.find((option) => option.id !== present[0]);
+      return extra ? [present[0], extra.id] : present;
+    }
+  }
+  return wrong.slice(0, 2).map((option) => option.id);
+}
+
+export function StoryGame({
+  scenes,
+  storyTitle,
+  ending,
+  glossary = {},
+  warmup,
+  forceWarmup = false,
+  storySlug = "im-cafe",
+}: StoryGameProps) {
+  const router = useRouter();
   const totalHearts = scenes.length * 2;
+  const warmupStorageKey = imCafeMechanics.storageKey;
+  const warmupEnabled = Boolean(warmup?.words?.length);
+  const warmupSkippable = warmup?.skippable !== false;
+  const persistedWarmupSeen =
+    useSyncExternalStore(
+      subscribeWarmup,
+      () => getWarmupSeenSnapshot(warmupStorageKey),
+      getWarmupSeenServerSnapshot
+    ) === "1";
+  const [sessionWarmupDone, setSessionWarmupDone] = useState(false);
+  const [practiceMode, setPracticeMode] = useState(forceWarmup);
+  // Re-enter practice only when URL asks and this session has not just finished warm-up.
+  if (forceWarmup && !practiceMode && !sessionWarmupDone) {
+    setPracticeMode(true);
+  }
+  const screen: Screen =
+    warmupEnabled &&
+    (practiceMode || (!persistedWarmupSeen && !sessionWarmupDone))
+      ? "warmup"
+      : "story";
   const [sceneIndex, setSceneIndex] = useState(0);
   const [hearts, setHearts] = useState(totalHearts);
   const [gameState, setGameState] = useState<GameState>("playing");
@@ -125,6 +200,9 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
   }));
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [heartJustLost, setHeartJustLost] = useState(false);
+  const [hintUsedByScene, setHintUsedByScene] = useState<Record<string, true>>({});
+  const [removedByScene, setRemovedByScene] = useState<Record<string, string[]>>({});
+  const [lookedUpWords, setLookedUpWords] = useState<Set<string>>(() => new Set());
   const introPlayedRef = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
   const muted = useSyncExternalStore(subscribeMute, getMuteSnapshot, getMuteServerSnapshot);
@@ -134,9 +212,13 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
 
   const scene = scenes[sceneIndex];
   const nextScene = sceneIndex < scenes.length - 1 ? scenes[sceneIndex + 1] : null;
-  // Progress advances on Continue / story end — not while correct feedback is showing.
   const completedScenes = gameState === "complete" ? scenes.length : sceneIndex;
   const isLastScene = sceneIndex === scenes.length - 1;
+
+  const warmupWords = useMemo(
+    () => buildWarmupWords(glossary, warmup?.words ?? []),
+    [glossary, warmup]
+  );
 
   useEffect(() => {
     const imgs: string[] = [];
@@ -163,11 +245,13 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
       if (isLastScene && ending) {
         paths.push(...endingPreloadPaths(ending));
       }
+      paths.push(imCafeMechanics.assets.sagiPsst);
       audioController.preload(paths);
     }
   }, [scene, muted, isLastScene, ending]);
 
   useEffect(() => {
+    if (screen !== "story") return;
     if (gameState !== "playing" || muted) return;
     if (introPlayedRef.current === sceneIndex) return;
 
@@ -175,7 +259,7 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
       introPlayedRef.current = sceneIndex;
       audioController.playQueue(sceneIntroQueue(scene));
     }
-  }, [scene, sceneIndex, gameState, muted, audioUnlocked, playBlocked]);
+  }, [scene, sceneIndex, gameState, muted, audioUnlocked, playBlocked, screen]);
 
   useEffect(() => {
     if (!heartJustLost) return;
@@ -223,16 +307,42 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
     return scene.image;
   }, [gameState, selectedIndex, shuffledOptions, scene]);
 
+  const removedOptionIds = useMemo(() => {
+    const ids = removedByScene[scene.id];
+    return ids ? new Set(ids) : undefined;
+  }, [removedByScene, scene.id]);
+
+  const markWordLookedUp = useCallback((wordId: string) => {
+    setLookedUpWords((prev) => {
+      if (prev.has(wordId)) return prev;
+      const next = new Set(prev);
+      next.add(wordId);
+      return next;
+    });
+  }, []);
+
+  const finishWarmup = useCallback(() => {
+    markWarmupSeen(warmupStorageKey);
+    setSessionWarmupDone(true);
+    setPracticeMode(false);
+    (warmup?.words ?? []).forEach((wordId) => markWordLookedUp(wordId));
+    audioController.stop();
+    if (forceWarmup) {
+      router.replace(`/story/${storySlug}`);
+    }
+  }, [forceWarmup, markWordLookedUp, router, storySlug, warmupStorageKey, warmup]);
+
   const handleAnswer = useCallback(
     (displayIndex: number) => {
       if (isLocked || gameState !== "playing") return;
+      const option = shuffledOptions[displayIndex];
+      if (removedOptionIds?.has(option.id)) return;
 
       ensureShuffled();
       setIsLocked(true);
       setSelectedIndex(displayIndex);
       introPlayedRef.current = sceneIndex;
 
-      const option = shuffledOptions[displayIndex];
       const originalIndex = option.originalIndex;
       const isCorrect = originalIndex === scene.correctIndex;
       const reply = scene.feedback[originalIndex]?.audio;
@@ -259,20 +369,31 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
         }
       }
     },
-    [isLocked, gameState, shuffledOptions, scene, hearts, reducedMotion, ensureShuffled, sceneIndex]
+    [
+      isLocked,
+      gameState,
+      shuffledOptions,
+      scene,
+      hearts,
+      reducedMotion,
+      ensureShuffled,
+      sceneIndex,
+      removedOptionIds,
+    ]
   );
 
   const handlePreview = useCallback(
     (displayIndex: number) => {
       if (gameState !== "playing" || muted) return;
+      const option = shuffledOptions[displayIndex];
+      if (removedOptionIds?.has(option.id)) return;
       if (!audioController.isUnlocked()) {
         audioController.unlock();
       }
-      const option = shuffledOptions[displayIndex];
       audioController.playOne(option.audio);
       introPlayedRef.current = sceneIndex;
     },
-    [gameState, muted, shuffledOptions, sceneIndex]
+    [gameState, muted, shuffledOptions, sceneIndex, removedOptionIds]
   );
 
   const handleReplay = useCallback(() => {
@@ -289,6 +410,29 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
     audioController.playQueue(sceneIntroQueue(scene));
     introPlayedRef.current = sceneIndex;
   }, [scene, sceneIndex]);
+
+  const handleSagiHint = useCallback(() => {
+    if (hintUsedByScene[scene.id] || gameState !== "playing") return;
+    ensureShuffled();
+
+    const configured = scene.hint?.removeOptionIds;
+    const removals = pickHintRemovals(scene, shuffledOptions, configured);
+
+    setHintUsedByScene((prev) => ({ ...prev, [scene.id]: true }));
+    setRemovedByScene((prev) => ({ ...prev, [scene.id]: removals }));
+
+    if (!muted) {
+      if (!audioController.isUnlocked()) audioController.unlock();
+      audioController.playOne(imCafeMechanics.assets.sagiPsst);
+    }
+  }, [
+    hintUsedByScene,
+    scene,
+    gameState,
+    ensureShuffled,
+    shuffledOptions,
+    muted,
+  ]);
 
   const handleContinue = useCallback(() => {
     audioController.stop();
@@ -340,7 +484,28 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
     setIsTransitioning(false);
     introPlayedRef.current = null;
     setShuffleCache({ map: {}, version: Date.now() });
+    setHintUsedByScene({});
+    setRemovedByScene({});
+    setLookedUpWords(new Set());
+    setSessionWarmupDone(false);
+    setPracticeMode(false);
   }, [totalHearts]);
+
+  const handlePracticeWords = useCallback(() => {
+    audioController.stop();
+    setGameState("playing");
+    setSceneIndex(0);
+    setSelectedIndex(null);
+    setShowHint(false);
+    setIsLocked(false);
+    setHintUsedByScene({});
+    setRemovedByScene({});
+    setShuffleCache({ map: {}, version: Date.now() });
+    introPlayedRef.current = null;
+    setSessionWarmupDone(false);
+    setPracticeMode(true);
+    router.replace(`/story/${storySlug}?practice=1`);
+  }, [router, storySlug]);
 
   const selectedFeedback = useMemo(() => {
     if (selectedIndex === null) return null;
@@ -357,12 +522,15 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
 
   const correctOption = scene.options[scene.correctIndex].text;
   const showTapToStart =
-    gameState === "playing" && !muted && (!audioUnlocked || playBlocked);
+    screen === "story" &&
+    gameState === "playing" &&
+    !muted &&
+    (!audioUnlocked || playBlocked);
 
   const header = (
     <StoryHeader
       storyTitle={storyTitle}
-      completedScenes={completedScenes}
+      completedScenes={screen === "warmup" ? 0 : completedScenes}
       totalScenes={scenes.length}
       hearts={hearts}
       totalHearts={totalHearts}
@@ -370,12 +538,36 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
     />
   );
 
+  if (screen === "warmup") {
+    return (
+      <div className={`${styles.container} ${styles.locked}`} data-story-locked>
+        {header}
+        <WordWarmup
+          words={warmupWords}
+          skippable={warmupSkippable}
+          matchCorrectAudio={imCafeMechanics.assets.matchCorrect}
+          matchWrongAudio={imCafeMechanics.assets.matchWrong}
+          onSkip={finishWarmup}
+          onComplete={finishWarmup}
+        />
+      </div>
+    );
+  }
+
   if (gameState === "complete") {
     return (
       <div className={styles.container}>
         {header}
         {ending ? (
-          <StoryEnding ending={ending} onPlayAgain={handleRestart} />
+          <StoryEnding
+            ending={ending}
+            onPlayAgain={handleRestart}
+            glossary={glossary}
+            lookedUpWordIds={lookedUpWords}
+            recapWordIds={imCafeMechanics.recapWordIds}
+            onWordLookedUp={markWordLookedUp}
+            onPracticeWords={handlePracticeWords}
+          />
         ) : (
           <StoryComplete onPlayAgain={handleRestart} />
         )}
@@ -396,6 +588,15 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
     muted,
     replayDisabled: showModal,
     onReplay: handleReplay,
+    glossary,
+    onWordLookedUp: markWordLookedUp,
+    highlightWordId: hintUsedByScene[scene.id]
+      ? scene.hint?.highlight ?? null
+      : null,
+    sagiHintIcon: imCafeMechanics.assets.sagiHintIcon,
+    sagiHintUsed: Boolean(hintUsedByScene[scene.id]),
+    sagiHintDisabled: gameState !== "playing" || showModal,
+    onSagiHint: handleSagiHint,
   };
 
   return (
@@ -457,6 +658,7 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
               muted={muted}
               onSelect={handleAnswer}
               onPreview={handlePreview}
+              removedOptionIds={removedOptionIds}
             />
           </div>
 
@@ -468,6 +670,9 @@ export function StoryGame({ scenes, storyTitle, ending }: StoryGameProps) {
             onContinue={handleContinue}
             onTryAgain={handleTryAgain}
             isLoading={isTransitioning}
+            glossary={glossary}
+            muted={muted}
+            onWordLookedUp={markWordLookedUp}
             bonusPhrase={
               gameState === "correct" ? scene.bonusPhrase ?? null : null
             }

@@ -46,6 +46,23 @@ export type SceneFocus = {
   y: number;
 };
 
+export type SceneHint = {
+  /** Glossary word id to highlight in the speech line when the hint is used. */
+  highlight?: string;
+  removeOptionIds: string[];
+};
+
+export type StoryWarmup = {
+  words: string[];
+  skippable?: boolean;
+};
+
+export type CafeStoryData = {
+  glossary?: string;
+  warmup?: StoryWarmup;
+  scenes: Scene[];
+};
+
 export type SceneBonusPhrase = {
   german: string;
   english: string;
@@ -69,6 +86,8 @@ export type Scene = {
   options: SceneOption[];
   correctIndex: number;
   feedback: SceneFeedback[];
+  /** Optional Sagi hint; missing → any two wrong answers, no highlight. */
+  hint?: SceneHint;
   /** Optional polite phrase shown after a correct answer (no audio). */
   bonusPhrase?: SceneBonusPhrase;
 };

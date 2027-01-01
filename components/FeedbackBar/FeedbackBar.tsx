@@ -1,4 +1,8 @@
+"use client";
+
 import type { SceneBonusPhrase, SceneFeedback } from "@/lib/types";
+import type { Glossary } from "@/lib/glossary/types";
+import { TappableText } from "@/components/TappableText";
 import styles from "./FeedbackBar.module.scss";
 
 type GameState = "playing" | "correct" | "wrong" | "complete";
@@ -11,6 +15,9 @@ type FeedbackBarProps = {
   onContinue: () => void;
   onTryAgain: () => void;
   isLoading?: boolean;
+  glossary?: Glossary | null;
+  muted?: boolean;
+  onWordLookedUp?: (wordId: string) => void;
   bonusPhrase?: SceneBonusPhrase | null;
 };
 
@@ -22,6 +29,9 @@ export function FeedbackBar({
   onContinue,
   onTryAgain,
   isLoading,
+  glossary = null,
+  muted,
+  onWordLookedUp,
   bonusPhrase,
 }: FeedbackBarProps) {
   if (gameState === "playing") {
@@ -67,7 +77,16 @@ export function FeedbackBar({
             {reply ? (
               <p className={styles.reply}>
                 <strong>{reply.speaker}:</strong>{" "}
-                <span lang="de">&ldquo;{reply.germanLine}&rdquo;</span>
+                <span lang="de">
+                  &ldquo;
+                  <TappableText
+                    text={reply.germanLine}
+                    glossary={glossary}
+                    muted={muted}
+                    onWordLookedUp={onWordLookedUp}
+                  />
+                  &rdquo;
+                </span>
                 {reply.englishHint ? (
                   <span className={styles.replyHint}> {reply.englishHint}</span>
                 ) : null}
@@ -111,7 +130,16 @@ export function FeedbackBar({
             {reply ? (
               <p className={styles.reply}>
                 <strong>{reply.speaker}:</strong>{" "}
-                <span lang="de">&ldquo;{reply.germanLine}&rdquo;</span>
+                <span lang="de">
+                  &ldquo;
+                  <TappableText
+                    text={reply.germanLine}
+                    glossary={glossary}
+                    muted={muted}
+                    onWordLookedUp={onWordLookedUp}
+                  />
+                  &rdquo;
+                </span>
                 {reply.englishHint ? (
                   <span className={styles.replyHint}> {reply.englishHint}</span>
                 ) : null}

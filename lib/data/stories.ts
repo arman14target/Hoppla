@@ -1,5 +1,5 @@
 import type { Scene, StoryEnding } from "@/lib/types";
-import cafeStoryData from "./cafe-story.json";
+import { cafeScenes } from "./cafe-story";
 import cafeEndingData from "./cafe-ending.json";
 
 export type StoryStatus = "available" | "comingSoon";
@@ -29,7 +29,7 @@ export const stories: StoryMeta[] = [
     status: "available",
     estimatedMinutes: 5,
     description: "Join Sago and Sagi for their first coffee in Munich. Help them order, chat and pay.",
-    scenes: cafeStoryData as Scene[],
+    scenes: cafeScenes,
     ending: cafeEndingData as StoryEnding,
   },
   {

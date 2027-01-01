@@ -24,6 +24,14 @@ export const assetVersions: Record<string, string> = {
   "/audio/im-cafe/s6-opt4.mp3": "667c2a5b",
   "/audio/im-cafe/s6-reply-opt4.mp3": "5c125f77",
   "/audio/im-cafe/s6-waiter.mp3": "b74f29c3",
+  // Word clips that Voice Studio may re-record later (same filenames).
+  "/audio/im-cafe/words/12.mp3": "57380a6b",
+  "/audio/im-cafe/words/zehn.mp3": "71042bb5",
+  "/audio/im-cafe/words/ihr.mp3": "1d5411d6",
+  "/audio/im-cafe/words/sagi.mp3": "c5af0202",
+  "/audio/im-cafe/words/muede.mp3": "f3b3025c",
+  "/audio/im-cafe/words/euro.mp3": "05f9d42d",
+  "/audio/ui/sagi-psst.mp3": "23b69ded",
 };
 
 /**

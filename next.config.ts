@@ -17,8 +17,10 @@ const nextConfig: NextConfig = {
     localPatterns: [
       { pathname: "/scenes/**" },
       { pathname: "/thumbnails/**" },
+      { pathname: "/ui/**" },
       { pathname: "/Hoppla/scenes/**" },
       { pathname: "/Hoppla/thumbnails/**" },
+      { pathname: "/Hoppla/ui/**" },
     ],
   },
   cacheComponents: !isGitHubPages,

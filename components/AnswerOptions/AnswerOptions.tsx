@@ -13,6 +13,8 @@ type AnswerOptionsProps = {
   muted?: boolean;
   onSelect: (index: number) => void;
   onPreview?: (index: number) => void;
+  /** Option ids removed by Sagi hint — stay in place but faded/disabled. */
+  removedOptionIds?: ReadonlySet<string> | string[];
 };
 
 export function AnswerOptions({
@@ -22,30 +24,44 @@ export function AnswerOptions({
   muted,
   onSelect,
   onPreview,
+  removedOptionIds,
 }: AnswerOptionsProps) {
+  const removed = removedOptionIds
+    ? removedOptionIds instanceof Set
+      ? removedOptionIds
+      : new Set(removedOptionIds)
+    : null;
+
   return (
     <section className={styles.options} aria-label="Choose a response">
       {options.map((option, displayIndex) => {
         const isSelected = selectedIndex === displayIndex;
         const showCorrect = gameState === "correct" && isSelected;
         const showWrong = gameState === "wrong" && isSelected;
-        const isLocked = gameState !== "playing";
+        const isRemoved = Boolean(removed?.has(option.id));
+        const isLocked = gameState !== "playing" || isRemoved;
         const canPreview = Boolean(onPreview && isPlayableAudio(option.audio));
 
         let cardClass = styles.card;
         if (showCorrect) cardClass += ` ${styles.correct}`;
         if (showWrong) cardClass += ` ${styles.wrong}`;
         if (isLocked) cardClass += ` ${styles.locked}`;
+        if (isRemoved) cardClass += ` ${styles.removed}`;
         if (canPreview) cardClass += ` ${styles.withPreview}`;
 
         return (
-          <div key={option.id} className={cardClass}>
+          <div
+            key={option.id}
+            className={cardClass}
+            aria-hidden={isRemoved || undefined}
+          >
             <button
               type="button"
               className={styles.option}
               onClick={() => onSelect(displayIndex)}
               disabled={isLocked}
               aria-pressed={isSelected}
+              tabIndex={isRemoved ? -1 : undefined}
               lang="de"
             >
               <span className={styles.key}>
@@ -69,6 +85,7 @@ export function AnswerOptions({
                 className={styles.preview}
                 aria-label={`Play audio: ${option.text}`}
                 disabled={isLocked || muted}
+                tabIndex={isRemoved ? -1 : undefined}
                 onClick={(event) => {
                   event.stopPropagation();
                   onPreview?.(displayIndex);
