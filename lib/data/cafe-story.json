@@ -227,9 +227,9 @@
         "y": 50
       },
       "speaker": "Sagi",
-      "germanLine": "Sago, ist der Tisch am Fenster frei?",
-      "englishHint": "Sago, is the table by the window free?",
-      "lineAudio": "/audio/im-cafe/s2b-prompt.mp3",
+      "germanLine": "Sago, ist ein Tisch für zwei frei?",
+      "englishHint": "Sago, is there a free table for two?",
+      "lineAudio": null,
       "narratorAudio": null,
       "task": "Tap the table Sagi wants.",
       "replay": {
@@ -256,12 +256,12 @@
           "h": 14.1,
           "correct": true,
           "reactionImage": null,
-          "audio": "/audio/im-cafe/s2b-reply-fenster.mp3",
-          "feedbackText": "frei means free; am Fenster means by the window; das Fenster means window",
+          "audio": null,
+          "feedbackText": "frei means free",
           "reply": {
             "speaker": "Waiter",
-            "germanLine": "Ja! Der Tisch am Fenster ist frei. Bitte schön!",
-            "englishHint": "Yes! The table by the window is free. Here you go!",
+            "germanLine": "Ja! Der Tisch ist frei. Bitte schön!",
+            "englishHint": "Yes! The table is free. Here you go!",
             "showOnScreen": true
           }
         },

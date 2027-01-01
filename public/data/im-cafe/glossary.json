@@ -401,19 +401,6 @@
     "phrase": true,
     "audio": "/audio/im-cafe/words/bitte-schoen.mp3"
   },
-  "am": {
-    "id": "am",
-    "de": "am",
-    "en": "at / by",
-    "audio": "/audio/im-cafe/words/am.mp3"
-  },
-  "fenster": {
-    "id": "fenster",
-    "de": "Fenster",
-    "article": "das",
-    "en": "window",
-    "audio": "/audio/im-cafe/words/fenster.mp3"
-  },
   "frei": {
     "id": "frei",
     "de": "frei",

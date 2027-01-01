@@ -71,7 +71,6 @@ export const imCafeMechanics = {
     "Die Rechnung, bitte.": "die-rechnung-bitte",
     "der Tisch": "tisch",
     "der Stuhl": "stuhl",
-    "das Fenster": "fenster",
     frei: "frei",
     besetzt: "besetzt",
     "der Apfelkuchen": "apfelkuchen",
