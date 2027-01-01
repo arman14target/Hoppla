@@ -156,7 +156,7 @@
       "feedback": [
         {
           "translation": "Yes, for two, please.",
-          "text": "He leads them to a small table by the window.",
+          "text": "He invites them to follow him into the café.",
           "audio": "/audio/im-cafe/s2-reply-opt1.mp3",
           "reply": {
             "speaker": "Waiter",
@@ -210,6 +210,131 @@
           "opt3"
         ]
       }
+    },
+    {
+      "id": "im-cafe-2b",
+      "type": "tapObjects",
+      "parentSceneId": "im-cafe-2",
+      "title": "Table for two",
+      "description": "Sago and Sagi look at four tables in the café.",
+      "image": "/scenes/im-cafe/s2b-main.png",
+      "imageSize": {
+        "width": 720,
+        "height": 1280
+      },
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "speaker": "Sagi",
+      "germanLine": "Sago, ist ein Tisch für zwei am Fenster frei?",
+      "englishHint": "Sago, is there a free table for two by the window?",
+      "lineAudio": null,
+      "narratorAudio": null,
+      "task": "Tap the table Sagi wants.",
+      "replay": {
+        "audioOnly": true,
+        "task": "Listen and tap the right table."
+      },
+      "hint": {
+        "effect": "glow",
+        "highlight": "frei"
+      },
+      "correctImage": null,
+      "hotspots": [
+        {
+          "id": "fenster",
+          "label": {
+            "de": "der Tisch",
+            "en": "table"
+          },
+          "glossaryId": "tisch",
+          "shape": "rect",
+          "x": 10,
+          "y": 31,
+          "w": 38,
+          "h": 21,
+          "correct": true,
+          "reactionImage": null,
+          "audio": null,
+          "feedbackText": "frei means free; das Fenster means window",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Ja! Der Tisch am Fenster ist frei. Bitte schön!",
+            "englishHint": "Yes! The table by the window is free. Here you go!",
+            "showOnScreen": true
+          }
+        },
+        {
+          "id": "besetzt",
+          "label": {
+            "de": "der Tisch",
+            "en": "table"
+          },
+          "glossaryId": "tisch",
+          "shape": "rect",
+          "x": 52,
+          "y": 31,
+          "w": 38,
+          "h": 21,
+          "correct": false,
+          "reactionImage": null,
+          "audio": null,
+          "feedbackText": "besetzt means occupied",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Nein! Der Tisch ist besetzt.",
+            "englishHint": "No! The table is occupied.",
+            "showOnScreen": true
+          }
+        },
+        {
+          "id": "klein",
+          "label": {
+            "de": "der Tisch",
+            "en": "table"
+          },
+          "glossaryId": "tisch",
+          "shape": "rect",
+          "x": 10,
+          "y": 55,
+          "w": 38,
+          "h": 20,
+          "correct": false,
+          "reactionImage": null,
+          "audio": null,
+          "feedbackText": "zu klein means too small; der Stuhl means chair",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Nur ein Stuhl? Der Tisch ist zu klein!",
+            "englishHint": "Only one chair? The table is too small!",
+            "showOnScreen": true
+          }
+        },
+        {
+          "id": "gross",
+          "label": {
+            "de": "der Tisch",
+            "en": "table"
+          },
+          "glossaryId": "tisch",
+          "shape": "rect",
+          "x": 52,
+          "y": 55,
+          "w": 38,
+          "h": 20,
+          "correct": false,
+          "reactionImage": "/scenes/im-cafe/s2-wrong-zehn.png",
+          "audio": null,
+          "feedbackText": "zu groß means too big for two people",
+          "reply": {
+            "speaker": "Waiter",
+            "germanLine": "Nein! Der Tisch ist zu groß.",
+            "englishHint": "No! The table is too big.",
+            "showOnScreen": true
+          }
+        }
+      ]
     },
     {
       "id": "im-cafe-3",

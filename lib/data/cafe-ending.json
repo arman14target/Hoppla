@@ -29,6 +29,16 @@
   ],
   "vocabularyGroups": [
     {
+      "title": "Finding a table",
+      "words": [
+        "der Tisch",
+        "der Stuhl",
+        "das Fenster",
+        "frei",
+        "besetzt"
+      ]
+    },
+    {
       "title": "From the cake counter",
       "words": [
         "die Brezel",

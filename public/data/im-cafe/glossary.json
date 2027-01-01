@@ -400,5 +400,52 @@
     "en": "here you go",
     "phrase": true,
     "audio": "/audio/im-cafe/words/bitte-schoen.mp3"
+  },
+  "am": {
+    "id": "am",
+    "de": "am",
+    "en": "at / by"
+  },
+  "fenster": {
+    "id": "fenster",
+    "de": "Fenster",
+    "article": "das",
+    "en": "window"
+  },
+  "frei": {
+    "id": "frei",
+    "de": "frei",
+    "en": "free / available"
+  },
+  "besetzt": {
+    "id": "besetzt",
+    "de": "besetzt",
+    "en": "occupied"
+  },
+  "nur": {
+    "id": "nur",
+    "de": "nur",
+    "en": "only"
+  },
+  "stuhl": {
+    "id": "stuhl",
+    "de": "Stuhl",
+    "article": "der",
+    "en": "chair"
+  },
+  "zu": {
+    "id": "zu",
+    "de": "zu",
+    "en": "too"
+  },
+  "klein": {
+    "id": "klein",
+    "de": "klein",
+    "en": "small"
+  },
+  "gross": {
+    "id": "gross",
+    "de": "groß",
+    "en": "big"
   }
 }

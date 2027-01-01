@@ -44,6 +44,20 @@ export const imCafeMechanics = {
     s5bReplyBrezel: "/audio/im-cafe/s5b-reply-brezel.mp3",
     s5bReplyCroissant: "/audio/im-cafe/s5b-reply-croissant.mp3",
     s5bReplySchokoladenkuchen: "/audio/im-cafe/s5b-reply-schokoladenkuchen.mp3",
+    /** Table mini-game (2b) — placeholder main art; finals pending. */
+    s2bMain: "/scenes/im-cafe/s2b-main.png",
+    s2bCorrect: "/scenes/im-cafe/s2b-correct.png",
+    s2bWrongBesetzt: "/scenes/im-cafe/s2b-wrong-besetzt.png",
+    s2bWrongKlein: "/scenes/im-cafe/s2b-wrong-klein.png",
+    /** Temporary long-table fallback until Designer delivers s2b-wrong-gross.png. */
+    s2bWrongGross: "/scenes/im-cafe/s2-wrong-zehn.png",
+    s2bWrongGrossFinal: "/scenes/im-cafe/s2b-wrong-gross.png",
+    s2bPromptAudio: "/audio/im-cafe/s2b-prompt.mp3",
+    s2bReplyFenster: "/audio/im-cafe/s2b-reply-fenster.mp3",
+    s2bReplyBesetzt: "/audio/im-cafe/s2b-reply-besetzt.mp3",
+    s2bReplyKlein: "/audio/im-cafe/s2b-reply-klein.mp3",
+    s2bReplyGross: "/audio/im-cafe/s2b-reply-gross.mp3",
+    s2bHotspots: "/scenes/im-cafe/s2b-hotspots.json",
   },
   /** Map ending "New words" labels → glossary ids. */
   recapWordIds: {
@@ -57,6 +71,11 @@ export const imCafeMechanics = {
     "einen Kaffee / Tee / Kuchen": "kaffee",
     "Ja, gern!": "ja-gern",
     "Die Rechnung, bitte.": "die-rechnung-bitte",
+    "der Tisch": "tisch",
+    "der Stuhl": "stuhl",
+    "das Fenster": "fenster",
+    frei: "frei",
+    besetzt: "besetzt",
     "der Apfelkuchen": "apfelkuchen",
     "die Brezel": "brezel",
     "das Croissant": "croissant",
