@@ -6,9 +6,9 @@ import {
   useMemo,
   useSyncExternalStore,
   useEffect,
+  useLayoutEffect,
   useRef,
 } from "react";
-import { useRouter } from "next/navigation";
 import type {
   ChoiceScene,
   Hotspot,
@@ -37,12 +37,6 @@ import {
   subscribeMute,
 } from "@/lib/audio/mute-store";
 import { imCafeMechanics } from "@/lib/data/im-cafe-mechanics";
-import {
-  getWarmupSeenServerSnapshot,
-  getWarmupSeenSnapshot,
-  markWarmupSeen,
-  subscribeWarmup,
-} from "@/lib/warmup-storage";
 import {
   getStoryCompletedServerSnapshot,
   getStoryCompletedSnapshot,
@@ -75,8 +69,6 @@ type StoryGameProps = {
   ending?: StoryEndingData;
   glossary?: Glossary;
   warmup?: StoryWarmup;
-  forceWarmup?: boolean;
-  storySlug?: string;
 };
 
 function shuffleArray<T>(arr: T[]): T[] {
@@ -195,21 +187,10 @@ export function StoryGame({
   ending,
   glossary = {},
   warmup,
-  forceWarmup = false,
-  storySlug = "im-cafe",
 }: StoryGameProps) {
-  const router = useRouter();
   const totalHearts = getHeartCountFromScenes(scenes);
-  const warmupStorageKey = imCafeMechanics.storageKey;
   const completedStorageKey = imCafeMechanics.completedStorageKey;
   const warmupEnabled = Boolean(warmup?.words?.length);
-  const warmupSkippable = warmup?.skippable !== false;
-  const persistedWarmupSeen =
-    useSyncExternalStore(
-      subscribeWarmup,
-      () => getWarmupSeenSnapshot(warmupStorageKey),
-      getWarmupSeenServerSnapshot
-    ) === "1";
   const persistedStoryCompleted =
     useSyncExternalStore(
       subscribeStoryCompleted,
@@ -217,16 +198,10 @@ export function StoryGame({
       getStoryCompletedServerSnapshot
     ) === "1";
   const [sessionWarmupDone, setSessionWarmupDone] = useState(false);
-  const [practiceMode, setPracticeMode] = useState(forceWarmup);
+  const [warmupRound, setWarmupRound] = useState(0);
   const [audioOnlyMode] = useState(persistedStoryCompleted);
-  if (forceWarmup && !practiceMode && !sessionWarmupDone) {
-    setPracticeMode(true);
-  }
   const screen: Screen =
-    warmupEnabled &&
-    (practiceMode || (!persistedWarmupSeen && !sessionWarmupDone))
-      ? "warmup"
-      : "story";
+    warmupEnabled && !sessionWarmupDone ? "warmup" : "story";
   const [sceneIndex, setSceneIndex] = useState(0);
   const [hearts, setHearts] = useState(totalHearts);
   const [gameState, setGameState] = useState<GameState>("playing");
@@ -440,15 +415,10 @@ export function StoryGame({
   }, []);
 
   const finishWarmup = useCallback(() => {
-    markWarmupSeen(warmupStorageKey);
     setSessionWarmupDone(true);
-    setPracticeMode(false);
     (warmup?.words ?? []).forEach((wordId) => markWordLookedUp(wordId));
     audioController.stop();
-    if (forceWarmup) {
-      router.replace(`/story/${storySlug}`);
-    }
-  }, [forceWarmup, markWordLookedUp, router, storySlug, warmupStorageKey, warmup]);
+  }, [markWordLookedUp, warmup]);
 
   const handleAnswer = useCallback(
     (displayIndex: number) => {
@@ -663,13 +633,14 @@ export function StoryGame({
     setIsLocked(false);
   }, []);
 
-  const handleRestart = useCallback(() => {
+  const resetPlaySession = useCallback(() => {
     audioController.stop();
     setSceneIndex(0);
     setHearts(totalHearts);
     setGameState("playing");
     setSelectedIndex(null);
     setSelectedHotspotId(null);
+    setCutoutSlideDone(true);
     setShowHint(false);
     setShowModal(false);
     setIsLocked(false);
@@ -680,10 +651,22 @@ export function StoryGame({
     setHintUsedByScene({});
     setRemovedByScene({});
     setDisabledHotspotIds({});
+    setHotspotPulseDone({});
+    setTextRevealedByScene({});
     setLookedUpWords(new Set());
     setSessionWarmupDone(false);
-    setPracticeMode(false);
+    setWarmupRound((round) => round + 1);
   }, [totalHearts]);
+
+  const handleRestart = resetPlaySession;
+
+  // Cache Components keep this page alive with Activity. Reset so the next
+  // visit starts with warmup instead of restoring a finished warm-up.
+  useLayoutEffect(() => {
+    return () => {
+      resetPlaySession();
+    };
+  }, [resetPlaySession]);
 
   const handlePracticeWords = useCallback(() => {
     audioController.stop();
@@ -699,9 +682,8 @@ export function StoryGame({
     setShuffleCache({ map: {}, version: Date.now() });
     introPlayedRef.current = null;
     setSessionWarmupDone(false);
-    setPracticeMode(true);
-    router.replace(`/story/${storySlug}?practice=1`);
-  }, [router, storySlug]);
+    setWarmupRound((round) => round + 1);
+  }, []);
 
   const selectedFeedback = useMemo((): SceneFeedback | null => {
     if (tapScene && selectedHotspot) {
@@ -770,11 +752,10 @@ export function StoryGame({
       <div className={`${styles.container} ${styles.locked}`} data-story-locked>
         {header}
         <WordWarmup
+          key={warmupRound}
           words={warmupWords}
-          skippable={warmupSkippable}
           matchCorrectAudio={imCafeMechanics.assets.matchCorrect}
           matchWrongAudio={imCafeMechanics.assets.matchWrong}
-          onSkip={finishWarmup}
           onComplete={finishWarmup}
         />
       </div>

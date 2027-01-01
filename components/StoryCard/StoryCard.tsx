@@ -166,7 +166,7 @@ export function StoryCard({ story, featured = false }: StoryCardProps) {
         </Link>
         {story.slug === "im-cafe" ? (
           <Link
-            href={`/story/${story.slug}?practice=1`}
+            href={`/story/${story.slug}`}
             className={styles.practice}
             onClick={() => audioController.unlock()}
           >

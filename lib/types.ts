@@ -54,7 +54,6 @@ export type SceneHint = {
 
 export type StoryWarmup = {
   words: string[];
-  skippable?: boolean;
 };
 
 export type CafeStoryData = {

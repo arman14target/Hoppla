@@ -22,7 +22,6 @@ export const pendingWordRerecords = [
 ] as const;
 
 export const imCafeMechanics = {
-  storageKey: "hoppla:warmup-seen:im-cafe",
   completedStorageKey: "hoppla:story-completed:im-cafe",
   assets: {
     sagiHintIcon: versionedAsset("/ui/sagi-hint.webp"),
